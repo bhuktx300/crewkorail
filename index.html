@@ -437,6 +437,23 @@
 
 
   .rt-trn{background:none;border:none;padding:0;font:inherit;color:var(--wk-fg);font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+  /* ── 폰 달력(.ics) 저장 ── */
+  .ics-btn{border-color:rgba(150,196,255,.48);background:rgba(96,156,255,.22)}
+  .ics-btn:active{background:rgba(96,156,255,.34)}
+  .ics-btn b{max-width:none}
+  .ics-box{display:flex;flex-direction:column;gap:8px;padding:2px 4px 0}
+  .ics-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);background:var(--card2);border-radius:11px}
+  .ics-k{font-size:11px;font-weight:800;color:var(--tx3);letter-spacing:-.01em;flex:0 0 auto}
+  .ics-row>b{font-size:13px;font-weight:800;color:var(--tx);text-align:right}
+  .ics-tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ics-v{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--tx2)}
+  .ics-v input{width:18px;height:18px;margin:0;accent-color:#2563eb}
+  .ics-sel{font:inherit;font-size:12.5px;font-weight:700;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--tx);max-width:64%}
+  .ics-get{width:100%;margin-top:4px;padding:13px 12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ics-get:active{background:#1d4ed8}
+  .ics-note{margin:2px 2px 0;font-size:11.5px;line-height:1.6;color:var(--tx3);font-weight:600;text-align:center}
+  .ics-fine{margin:11px 2px 0;font-size:10.5px;line-height:1.55;color:var(--tx3);font-weight:600;text-align:center}
 </style>
 </head>
 <body>
@@ -452,6 +469,9 @@
     <div class="hero-tools">
       <button type="button" class="crew-btn" id="crew-btn" aria-haspopup="dialog" aria-label="승무원 선택">
         <span class="cb-ic" aria-hidden="true">👤</span><b id="crew-name">–</b><span class="cv" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" class="crew-btn ics-btn" id="ics-btn" aria-haspopup="dialog" aria-label="폰 달력에 저장">
+        <span class="cb-ic" aria-hidden="true">📅</span><b>달력 저장</b>
       </button>
       <div class="mode-sw" role="group" aria-label="보기 전환">
         <button type="button" class="on" data-mode="cal">달력</button>
@@ -568,6 +588,35 @@
       <input type="search" class="cm-search" id="who-q" placeholder="이름으로 검색 (예: 박상재, 양해용, 김용구)" autocomplete="off">
       <div class="cm-list" id="who-list"></div>
       <p class="cm-note" id="who-note">선택한 이름은 이 기기에 저장돼 다음에 열어도 그대로예요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="ics-modal" role="dialog" aria-modal="true" aria-labelledby="ics-title">
+  <div class="modal-box">
+    <div class="modal-hd"><h2 id="ics-title">📅 폰 달력에 저장</h2><button type="button" class="modal-x" id="ics-close" aria-label="닫기">✕</button></div>
+    <div class="modal-sub" id="ics-sub">박상재 · 2026년 12월</div>
+    <div class="modal-body">
+      <div class="ics-box">
+        <div class="ics-row"><span class="ics-k">대상</span><b id="ics-who">박상재 · 2026년 12월</b></div>
+        <label class="ics-row ics-tap" for="ics-off">
+          <span class="ics-k">휴일 포함</span>
+          <span class="ics-v"><input type="checkbox" id="ics-off"><span>휴일(S)도 함께 등록</span></span>
+        </label>
+        <div class="ics-row">
+          <label class="ics-k" for="ics-alarm">출무 알림</label>
+          <select id="ics-alarm" class="ics-sel">
+            <option value="0" selected>알림 없음</option>
+            <option value="30">출무 30분 전</option>
+            <option value="60">출무 1시간 전</option>
+            <option value="90">출무 1시간 30분 전</option>
+            <option value="120">출무 2시간 전</option>
+          </select>
+        </div>
+        <button type="button" class="ics-get" id="ics-get">📅 캘린더 파일(.ics) 받기</button>
+        <p class="ics-note">다운로드된 파일을 열면 삼성 캘린더·구글 캘린더에 모든 일정이 한 번에 들어가요.</p>
+      </div>
+      <p class="ics-fine" id="ics-fine">근무 0일 · 휴일 0일</p>
     </div>
   </div>
 </div>
@@ -2175,11 +2224,222 @@
     });
   }
 
+  /* ══════════ 폰 달력(.ics) 내보내기 ══════════ */
+  var ICS_MONTH_LABEL = YEAR + "년 " + MONTH + "월";
+  var icsBg = document.getElementById("ics-modal");
+
+  function icsPad(n) { return (n < 10 ? "0" : "") + n; }
+  /* RFC 5545 TEXT 이스케이프: \ ; , 그리고 줄바꿈은 \n */
+  function icsEsc(v) {
+    return String(v == null ? "" : v)
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r\n|\r|\n/g, "\\n");
+  }
+  function icsYmd(y, m, d) { return String(y) + icsPad(m) + icsPad(d); }
+  /* 출무 시각 HH:MM → YYYYMMDDTHHMM00 (TZID=Asia/Seoul 로컬 시각) */
+  function icsLocal(y, m, d, hhmm) {
+    var sp = String(hhmm || "00:00").split(":");
+    var hh = +sp[0] || 0, mm = +sp[1] || 0;
+    return icsYmd(y, m, d) + "T" + icsPad(hh) + icsPad(mm) + "00";
+  }
+  /* 날짜 +n일 (12월 31일 → 다음 해 1월 1일까지 정확히) */
+  function icsAddDays(y, m, d, n) {
+    var t = new Date(Date.UTC(y, m - 1, d + n));
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+  }
+  function icsStamp() {
+    var t = new Date();
+    return String(t.getUTCFullYear()) + icsPad(t.getUTCMonth() + 1) + icsPad(t.getUTCDate()) + "T" +
+      icsPad(t.getUTCHours()) + icsPad(t.getUTCMinutes()) + icsPad(t.getUTCSeconds()) + "Z";
+  }
+  function icsHash(s) {
+    var h = 0; s = String(s == null ? "" : s);
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  function icsMemoOf(person, d) {
+    try { return localStorage.getItem("memo_" + person + "_" + YEAR + "_" + icsPad(MONTH) + "_" + icsPad(d)) || ""; }
+    catch (e) { return ""; }
+  }
+  function icsSummaryOf(day) {
+    var d = destOf(day.dia);
+    return "[" + (day.dia || "승무") + "] " + ((d && d[0]) ? d[0] : "승무");
+  }
+  function icsDescOf(day, person) {
+    var out = [], trs = (day.trains || []).filter(Boolean);
+    if (trs.length) out.push("열차번호: " + trs.join(", "));
+    var d = destOf(day.dia);
+    if (d && d[0]) out.push("운행구간: " + d[0]);
+    if (day.st && day.en) {
+      var nx = String(day.en) < String(day.st);
+      out.push("사업시간: " + (day.hrs || "") + " (출무 " + day.st + " ~ 퇴근 " + (nx ? "익일 " : "") + day.en + ")");
+    } else if (day.hrs) {
+      out.push("사업시간: " + day.hrs);
+    }
+    if (day.km) out.push("사업거리: " + day.km + "km");
+    var memo = String(icsMemoOf(person, day.d) || "").trim();
+    if (memo) out.push("메모: " + memo);
+    return out.join("\n");
+  }
+
+  /* opts: { includeOff:bool, alarmMin:0|30|60|90|120 } */
+  function buildICS(person, days, opts) {
+    opts = opts || {};
+    var alarmMin = +opts.alarmMin || 0;
+    var name = crewDisplay(person || activePerson);
+    var tag = icsHash(name);
+    var stamp = icsStamp();
+    var L = [];
+    L.push("BEGIN:VCALENDAR");
+    L.push("VERSION:2.0");
+    L.push("PRODID:-//BugoCrew//DutySchedule//KO");
+    L.push("CALSCALE:GREGORIAN");
+    L.push("METHOD:PUBLISH");
+    L.push("X-WR-CALNAME:" + icsEsc("부고승소 12월 교번표 (" + name + ")"));
+    L.push("X-WR-TIMEZONE:Asia/Seoul");
+    L.push("BEGIN:VTIMEZONE");
+    L.push("TZID:Asia/Seoul");
+    L.push("BEGIN:STANDARD");
+    L.push("DTSTART:19700101T000000");
+    L.push("TZOFFSETFROM:+0900");
+    L.push("TZOFFSETTO:+0900");
+    L.push("TZNAME:KST");
+    L.push("END:STANDARD");
+    L.push("END:VTIMEZONE");
+
+    (days || []).forEach(function (day) {
+      if (!day || !day.d) return;
+      if (day.t === "work" && day.st) {
+        var ed = (day.cls === 2 || String(day.en) < String(day.st))
+          ? icsAddDays(YEAR, MONTH, day.d, 1)
+          : { y: YEAR, m: MONTH, d: day.d };
+        L.push("BEGIN:VEVENT");
+        L.push("UID:bugo-" + tag + "-" + icsYmd(YEAR, MONTH, day.d) + "@bugo-duty");
+        L.push("DTSTAMP:" + stamp);
+        L.push("DTSTART;TZID=Asia/Seoul:" + icsLocal(YEAR, MONTH, day.d, day.st));
+        L.push("DTEND;TZID=Asia/Seoul:" + icsLocal(ed.y, ed.m, ed.d, day.en || day.st));
+        L.push("SUMMARY:" + icsEsc(icsSummaryOf(day)));
+        L.push("DESCRIPTION:" + icsEsc(icsDescOf(day, person || activePerson)));
+        if (alarmMin > 0) {
+          L.push("BEGIN:VALARM");
+          L.push("ACTION:DISPLAY");
+          L.push("TRIGGER:-PT" + alarmMin + "M");
+          L.push("DESCRIPTION:출무 알림");
+          L.push("END:VALARM");
+        }
+        L.push("END:VEVENT");
+      } else if (opts.includeOff && day.t === "off") {
+        var nx = icsAddDays(YEAR, MONTH, day.d, 1);
+        L.push("BEGIN:VEVENT");
+        L.push("UID:bugo-" + tag + "-" + icsYmd(YEAR, MONTH, day.d) + "-off@bugo-duty");
+        L.push("DTSTAMP:" + stamp);
+        L.push("DTSTART;VALUE=DATE:" + icsYmd(YEAR, MONTH, day.d));
+        L.push("DTEND;VALUE=DATE:" + icsYmd(nx.y, nx.m, nx.d));
+        L.push("SUMMARY:휴일 (S)");
+        L.push("TRANSP:TRANSPARENT");
+        L.push("END:VEVENT");
+      }
+    });
+
+    L.push("END:VCALENDAR");
+    return L.join("\r\n") + "\r\n";
+  }
+
+  function icsFileName(person) {
+    var nm = crewDisplay(person || activePerson).replace(/[\\/:*?"<>|]/g, "");
+    return "부고승소_12월_교번표_" + nm + ".ics";
+  }
+
+  function downloadICS(person, days, opts) {
+    var text = buildICS(person, days || DATA, opts || readIcsOpts());
+    var fname = icsFileName(person);
+    try {
+      var blob = new Blob([text], { type: "text/calendar;charset=utf-8" });
+      if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+        window.navigator.msSaveOrOpenBlob(blob, fname);
+        return true;
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = fname; a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {}
+      }, 1500);
+      return true;
+    } catch (e) {
+      try {
+        window.open("data:text/calendar;charset=utf-8," + encodeURIComponent(text), "_blank");
+        return true;
+      } catch (e2) { return false; }
+    }
+  }
+
+  function readIcsOpts() {
+    var off = document.getElementById("ics-off");
+    var al = document.getElementById("ics-alarm");
+    return { includeOff: !!(off && off.checked), alarmMin: +(al && al.value) || 0 };
+  }
+  function icsTargetLabel() { return crewDisplay(activePerson) + " · " + ICS_MONTH_LABEL; }
+  function renderIcsCounts() {
+    var w = 0, o = 0;
+    DATA.forEach(function (day) { if (day.t === "work") w++; else if (day.t === "off") o++; });
+    var fine = document.getElementById("ics-fine");
+    if (fine) {
+      var opts = readIcsOpts();
+      fine.textContent = "근무 " + w + "일" + (opts.includeOff ? " + 휴일 " + o + "일" : " (휴일 " + o + "일은 빼고)") +
+        " · 밤에 끝나는 박사업은 다음 날 퇴근 시각까지로 잡혀요";
+    }
+  }
+  function openICS() {
+    var label = icsTargetLabel();
+    var sub = document.getElementById("ics-sub");
+    if (sub) sub.textContent = label;
+    var who = document.getElementById("ics-who");
+    if (who) who.textContent = label;
+    renderIcsCounts();
+    if (icsBg) icsBg.classList.add("on");
+  }
+  function closeICS() { if (icsBg) icsBg.classList.remove("on"); }
+
+  function bindICS() {
+    var btn = document.getElementById("ics-btn");
+    if (btn) btn.addEventListener("click", openICS);
+    var x = document.getElementById("ics-close");
+    if (x) x.addEventListener("click", closeICS);
+    if (icsBg) icsBg.addEventListener("click", function (e) { if (e.target === icsBg) closeICS(); });
+    var off = document.getElementById("ics-off");
+    if (off) off.addEventListener("change", renderIcsCounts);
+    var get = document.getElementById("ics-get");
+    if (get) get.addEventListener("click", function () {
+      var ok = downloadICS(activePerson, DATA, readIcsOpts());
+      if (ok) { closeICS(); return; }
+      var fine = document.getElementById("ics-fine");
+      if (fine) fine.textContent = "캘린더 파일을 만들지 못했어요. 잠시 뒤 다시 한 번 눌러 주세요.";
+    });
+  }
+
+  /* 공개 훅 — 다른 도구·검증에서 바로 쓸 수 있게 (화면 동작에는 영향 없음) */
+  window.BugoICS = {
+    build: buildICS,
+    filename: icsFileName,
+    download: downloadICS,
+    daysFor: function (name) {
+      var keep = activePerson, out = buildCrewData(name);
+      activePerson = keep;
+      return out;
+    }
+  };
+
   (function boot() {
     var q = queryCrew();
     var saved = savedCrew();
     var key = resolveCrew(q) || resolveCrew(saved) || DEFAULT_CREW;
     bindWho();
+    bindICS();
     setCrew(key);
     select(getKstDay(), false);
     if (!q && !saved) openWho(true);
