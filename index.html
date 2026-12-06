@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부고승소 12월 교번표</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="부고승소 교번표">
+<meta name="application-name" content="부고승소 교번표">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#243043">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23243043'/%3E%3Crect x='12' y='20' width='40' height='22' rx='5' fill='%23fff'/%3E%3Crect x='16' y='25' width='12' height='8' rx='2' fill='%232563eb'/%3E%3Ccircle cx='22' cy='48' r='4' fill='%23fff'/%3E%3Ccircle cx='42' cy='48' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#f1f3f7; --card:#ffffff; --card2:#f6f7fa; --line:#e4e8ee;
+    --tx:#171a1f; --tx2:#4f5866; --tx3:#8a94a3;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.14);
+    --red:#d92d20; --sat:#1a6dde; --amber:#f59e0b;
+
+    --wk-soft:#eef4ff; --wk-chip:#d6e5ff; --wk-fg:#1656c0;
+    --ng-soft:#f4f0ff; --ng-chip:#e1d8ff; --ng-fg:#5a37c4;
+    --of-soft:#e9f8f1; --of-chip:#c6eeda; --of-fg:#087a55;
+    --cl-soft:#f0f2f5; --cl-chip:#e1e6ec; --cl-fg:#5a6472;
+    --lv-soft:#fff6e8; --lv-chip:#ffe6bf; --lv-fg:#a15c00;
+    --hero1:#243043; --hero2:#2f3f58;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1116; --card:#181b21; --card2:#1f232b; --line:#2a2f38;
+      --tx:#eef1f5; --tx2:#b4bdc9; --tx3:#7e8794;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7);
+      --red:#ff7b6e; --sat:#7aaaff; --amber:#fbbf24;
+
+      --wk-soft:#16233a; --wk-chip:#1e3a63; --wk-fg:#8fb9ff;
+      --ng-soft:#211c33; --ng-chip:#332b57; --ng-fg:#b6a4ff;
+      --of-soft:#122a22; --of-chip:#1a4436; --of-fg:#5fd9a9;
+      --cl-soft:#1b1f26; --cl-chip:#262c36; --cl-fg:#9aa4b2;
+      --lv-soft:#2c2213; --lv-chip:#4a3617; --lv-fg:#f0bb6a;
+      --hero1:#191f2b; --hero2:#222c3e;
+    }
+  }
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--tx);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%;
+    padding:16px 13px calc(26px + env(safe-area-inset-bottom));
+    line-height:1.45;
+  }
+  .wrap{max-width:1140px;margin:0 auto}
+
+  /* ── 요약 배너 ── */
+  .hero{
+    position:relative;
+    background:linear-gradient(155deg,var(--hero1),var(--hero2));
+    color:#fff;border-radius:20px;padding:17px 17px 15px;
+    box-shadow:0 10px 26px -16px rgba(10,20,40,.8);
+  }
+  .hero-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .hero-tools .mode-sw{margin-left:auto}
+  .crew-btn{
+    display:inline-flex;align-items:center;gap:6px;min-width:0;
+    padding:6px 11px 6px 9px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.11);color:#fff;
+    font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .crew-btn:active{background:rgba(255,255,255,.2)}
+  .crew-btn .cb-ic{font-size:13px;line-height:1;opacity:.9}
+  .crew-btn b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+  .crew-btn .cv{font-size:9px;opacity:.72;line-height:1}
+  .cm-item .cm-on{font-size:10px;font-weight:800;color:var(--of-fg);margin-left:6px}
+  .cm-side{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .eyebrow{font-size:11.5px;letter-spacing:.08em;color:rgba(255,255,255,.62);font-weight:600}
+  .hero h1{margin:2px 0 0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+  .stat{background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:9px 12px 10px}
+  .stat .k{display:block;font-size:11px;color:rgba(255,255,255,.66);font-weight:600;margin-bottom:1px}
+  .stat b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:19px;font-weight:600;letter-spacing:-.03em}
+  .stat small{font-size:10.5px;font-weight:600;opacity:.65;margin-left:2px}
+  .tally{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .pill{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:-.01em}
+  .pill.wk{background:rgba(110,168,255,.19);color:#b2cdfd}
+  .pill.ng{background:rgba(160,132,255,.2);color:#cbbdff}
+  .pill.of{background:rgba(90,216,166,.17);color:#86e7bf}
+  .pill.cl{background:rgba(255,255,255,.12);color:#ccd4e0}
+  .pill.lv{background:rgba(240,187,106,.2);color:#f4d39a}
+
+  /* ── 필터 ── */
+  .chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:13px 1px 10px;padding:1px 0 3px}
+  .chip{
+    display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:0;
+    border:1px solid var(--line);background:var(--card);color:var(--tx2);
+    font:inherit;font-size:11.5px;font-weight:700;padding:7px 1px;border-radius:10px;cursor:pointer;white-space:nowrap;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip i{display:none}
+  .chip[aria-pressed="true"]{background:var(--tx);color:var(--card);border-color:var(--tx)}
+  .chip-enroute{text-decoration:none;display:inline-flex;align-items:center;color:var(--wk-fg);border-color:#93c5fd;background:var(--wk-soft)}
+  @media (prefers-color-scheme:dark){.chip-enroute{color:#93c5fd;border-color:#1e40af;background:#172554}}
+  .chip[aria-pressed="true"] i{opacity:1}
+
+  /* ── 달력 ── */
+  .layout{display:grid;gap:14px}
+  .cal-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 8px 8px;box-shadow:var(--shadow)}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;padding:0 3px 9px;font-size:10.5px;color:var(--tx3);font-weight:600}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:8px;height:8px;border-radius:3px}
+  .legend .l-wk{background:var(--wk-chip)}
+  .legend .l-ng{background:var(--ng-chip)}
+  .legend .l-of{background:var(--of-chip)}
+  .legend .l-cl{background:var(--cl-chip)}
+  .legend .l-lv{background:var(--lv-chip)}
+  .wday{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 0 6px}
+  .wday span{text-align:center;font-size:11.5px;font-weight:700;color:var(--tx3)}
+  .wday span:first-child{color:var(--red)}
+  .wday span:last-child{color:var(--sat)}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+
+  .cell{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;
+    min-height:76px;padding:5px 2px 6px;
+    border:0;border-radius:11px;background:var(--card2);font:inherit;color:var(--tx2);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:opacity .18s,transform .12s,box-shadow .12s;
+  }
+  .cell.blank{background:transparent;pointer-events:none;box-shadow:none}
+  .cell.work{background:var(--wk-soft)}
+  .cell.night{background:var(--ng-soft)}
+  .cell.off{background:var(--of-soft)}
+  .cell.close{background:var(--cl-soft)}
+  .cell.leave{background:var(--lv-soft)}
+  .cell:active{transform:scale(.965)}
+  .cell.sel{box-shadow:0 0 0 2px var(--tx);transform:translateY(-1px)}
+  .cell.dim{opacity:.26}
+  .cell .dn{font-size:12.5px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--tx)}
+  .cell .dn.sun{color:var(--red)}
+  .cell .dn.sat{color:var(--sat)}
+  .lb{
+    max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap;
+    font-size:9px;font-weight:800;letter-spacing:-.04em;padding:2px 4px;border-radius:5px;
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+  }
+  .cell.work .lb{background:var(--wk-chip);color:var(--wk-fg)}
+  .cell.night .lb{background:var(--ng-chip);color:var(--ng-fg)}
+  .sb{font-size:13px;font-weight:800;padding:3px 8px;border-radius:7px;line-height:1.1}
+  .cell.off .sb{background:var(--of-chip);color:var(--of-fg)}
+  .cell.close .sb{background:var(--cl-chip);color:var(--cl-fg)}
+  .cell.leave .sb{background:var(--lv-chip);color:var(--lv-fg)}
+  .tm{max-width:100%;overflow:hidden;white-space:nowrap;font-size:9px;font-weight:600;color:var(--tx3);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .dot{position:absolute;left:0;right:0;bottom:4px;text-align:center;pointer-events:none;white-space:nowrap;font-style:normal;font-size:11.5px;font-weight:900;line-height:1.1;letter-spacing:-0.8px;color:#dc2626}
+  .dot::after{content:"소집교육"}
+  .cell.work .dot,.cell.night .dot{top:3px;right:3px;bottom:auto;left:auto;text-align:right;font-size:8px;letter-spacing:-0.5px}
+  .cell.sub .dot{right:auto;left:3px;text-align:left}
+
+  @media (max-width:365px){
+    body{padding-left:9px;padding-right:9px}
+    .cal-card{padding:9px 5px 6px}
+    .grid{gap:3px}
+    .cell{min-height:66px;padding:4px 2px 5px}
+    .cell .dn{font-size:12px}
+    .lb{font-size:8.5px;padding:2px 3px}
+    .tm{font-size:8.5px}
+  }
+
+  /* ── 상세 패널 ── */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 15px 15px;box-shadow:var(--shadow)}
+  .empty{text-align:center;padding:22px 8px 20px;color:var(--tx3)}
+  .empty .em{font-size:26px;display:block;margin-bottom:8px;opacity:.75}
+  .empty p{margin:0;font-size:12.5px;line-height:1.6}
+  .empty b{color:var(--tx2)}
+  .p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .p-date{font-size:19px;font-weight:800;letter-spacing:-.02em}
+  .p-date .w{font-size:13px;font-weight:700;color:var(--tx3);margin-left:2px}
+  .p-sub{font-size:11.5px;color:var(--tx3);font-weight:600;margin-top:2px}
+  .badge{flex:0 0 auto;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .badge.work{background:var(--wk-chip);color:var(--wk-fg)}
+  .badge.night{background:var(--ng-chip);color:var(--ng-fg)}
+  .badge.off{background:var(--of-chip);color:var(--of-fg)}
+  .badge.close{background:var(--cl-chip);color:var(--cl-fg)}
+  .badge.leave{background:var(--lv-chip);color:var(--lv-fg)}
+  dl.kv{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:13px 0 0}
+  dl.kv>div{background:var(--card2);border-radius:10px;padding:7px 10px 8px}
+  dl.kv>div.full{grid-column:1/-1}
+  dl.kv dt{font-size:10.5px;font-weight:700;color:var(--tx3);margin:0 0 1px}
+  dl.kv dd{margin:0;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .plus{font-size:10px;font-weight:700;color:var(--tx3);margin-left:3px;vertical-align:1px}
+  .note{margin:11px 0 0;font-size:12px;color:var(--tx3);line-height:1.6}
+
+  .segs{margin:11px 0 0;padding:10px 12px 8px;background:var(--card2);border-radius:11px}
+  .segs .sh{display:block;font-size:10.5px;font-weight:800;color:var(--tx3);margin:0 0 5px;letter-spacing:-.01em}
+  .segs .s{font-size:12.5px;color:var(--tx2);line-height:1.62;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .segs .s.tk{color:var(--tx);font-weight:700}
+  .segs .s.pg{color:var(--tx3)}
+  .segs .s.op{color:var(--tx3)}
+
+  .memo{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+  .memo-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .memo-top label{font-size:12px;font-weight:800;color:var(--tx2)}
+  .memo-top label span{font-weight:600;color:var(--tx3);font-size:11px}
+  #saved{font-size:11px;font-weight:700;color:var(--of-fg);opacity:0;transition:opacity .25s}
+  #saved.on{opacity:1}
+  textarea{
+    width:100%;min-height:94px;resize:vertical;
+    border:1px solid var(--line);background:var(--card2);color:var(--tx);
+    border-radius:12px;padding:10px 12px;font:inherit;font-size:13.5px;line-height:1.55;
+    outline:none;-webkit-appearance:none;
+  }
+  textarea::placeholder{color:var(--tx3)}
+  textarea:focus{border-color:var(--tx3);box-shadow:0 0 0 3px rgba(128,140,160,.16)}
+
+  /* ── 하단 ── */
+  .foot{margin-top:16px}
+  .fine{margin:9px 4px 0;text-align:center;font-size:10.5px;color:var(--tx3);line-height:1.7}
+  .fine b{font-weight:700;color:var(--tx2)}
+
+  @media (min-width:760px){
+    body{padding:22px 20px calc(30px + env(safe-area-inset-bottom))}
+    .layout{grid-template-columns:minmax(0,1fr) 362px;gap:16px;align-items:start}
+    .panel{position:sticky;top:18px}
+    .cal-card{padding:14px 12px 12px}
+    .cell{min-height:88px;gap:4px;padding:7px 4px 8px}
+    .cell .dn{font-size:14px}
+    .cell .lb{font-size:11px;padding:2px 6px}
+    .cell .tm{font-size:9.5px}
+    .sb{font-size:14px}
+    .hero{padding:20px 22px 17px}
+    .hero h1{font-size:25px}
+    .stat b{font-size:22px}
+  }
+
+  /* 열번 모드: 칸 안에서 줄바꿈해서 전부 보이게 */
+  .cell .tm.tr-mode{
+    font-size:8.5px;font-weight:800;letter-spacing:-.03em;color:var(--tx);
+    white-space:normal;word-break:break-all;line-height:1.22;text-align:center;
+  }
+  .cell.night .tm.tr-mode{color:var(--ng-fg)}
+  @media (min-width:760px){
+    .cell .tm.tr-mode{font-size:11px;line-height:1.3}
+  }
+
+  .cell.sub{box-shadow:inset 0 0 0 1.5px rgba(220,38,38,.55)}
+  .cell.sub.sel{box-shadow:0 0 0 2px var(--tx), inset 0 0 0 1.5px rgba(220,38,38,.55)}
+  .cell.sub .lb{background:#fee2e2;color:#b91c1c}
+  .cell.sub .dn{color:#dc2626}
+  .cell .sub-s{position:absolute;top:4px;right:5px;font-size:9px;font-weight:900;color:#dc2626;line-height:1}
+  .legend .l-sub{background:#dc2626}
+  @media (prefers-color-scheme:dark){
+    .cell.sub .lb{background:rgba(239,68,68,.24);color:#fca5a5}
+    .cell.sub .dn,.cell .sub-s{color:#f87171}
+  }
+
+
+  .cell .hr{font-size:9px;font-weight:700;color:var(--tx3);line-height:1;font-variant-numeric:tabular-nums;margin-top:-1px}
+  .cell .dest{font-size:9.5px;font-weight:800;color:#000000;line-height:1.15;letter-spacing:-0.3px;margin-top:1px}
+  @media (prefers-color-scheme:dark){.cell .dest{color:#f8fafc}}
+  .cell .tm.km-mode{font-size:9.5px;font-weight:800;color:var(--tx);letter-spacing:-0.3px}
+  .dist-bar{display:none;flex-direction:column;gap:4px;margin:0 2px 8px;padding:9px 11px;border-radius:10px;background:var(--wk-soft);color:var(--tx);font-size:12px;font-weight:700}
+  .dist-row{display:flex;justify-content:space-between;align-items:center}
+  .dist-bar.on{display:flex}
+  .dist-bar b{color:var(--wk-fg);font-variant-numeric:tabular-nums}
+  @media (prefers-color-scheme:dark){.dist-bar b{color:#7eb6ff}}
+
+
+  .tbl-wrap{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px}
+  .tbl-wrap.on{display:block}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.ktbl{width:100%;border-collapse:collapse;font-size:12px;text-align:center;font-variant-numeric:tabular-nums;min-width:340px}
+  table.ktbl th{padding:9px 4px;background:var(--wk-soft);color:var(--tx2);font-weight:800;font-size:11px;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.ktbl td{padding:9px 4px;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:600}
+  table.ktbl tr:last-child td{border-bottom:none}
+  table.ktbl tr.is-today{background:rgba(37,99,235,.09);outline:1.5px solid var(--wk-chip);outline-offset:-1.5px}
+  table.ktbl td.sat{color:#2563eb;font-weight:700}
+  table.ktbl td.sun{color:#dc2626;font-weight:700}
+  table.ktbl .dia-lnk{background:none;border:none;padding:2px 4px;font:inherit;font-weight:800;color:var(--wk-fg);text-decoration:underline;cursor:pointer}
+  table.ktbl td.hy{color:#dc2626;font-weight:800}
+  table.ktbl td.hn{color:var(--tx3)}
+  .modal-bg{display:none;position:fixed;inset:0;z-index:999;background:rgba(15,23,42,.55);backdrop-filter:blur(2px);align-items:center;justify-content:center;padding:16px}
+  .modal-bg.on{display:flex}
+  .modal-box{width:100%;max-width:460px;max-height:84vh;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.28);overflow:hidden}
+  .modal-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .modal-hd h2{margin:0;font-size:16px;font-weight:800}
+  .modal-x{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font-size:16px;font-weight:700;cursor:pointer}
+  .modal-sub{padding:10px 16px 4px;font-size:13px;font-weight:800;color:var(--wk-fg)}
+  .modal-body{padding:8px 12px 16px;overflow-y:auto}
+  table.mtbl{width:100%;border-collapse:collapse;font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+  table.mtbl th{padding:8px 3px;background:var(--wk-soft);color:var(--tx2);font-size:11px;font-weight:800;border-bottom:1px solid var(--line)}
+  table.mtbl td{padding:8px 3px;border-bottom:1px solid var(--line);font-weight:600}
+  table.mtbl tr.drv td{background:rgba(37,99,235,.06);font-weight:800}
+  table.mtbl td.knd{color:var(--wk-fg);font-weight:800}
+  .trn-lnk{background:var(--wk-soft);color:var(--wk-fg);border:0;border-radius:6px;padding:2px 7px;font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+  .trn-note{padding:8px 16px 12px;font-size:11px;color:var(--tx3);border-top:1px solid var(--line)}
+  .dia-sum{margin:0 16px 14px;padding:11px 13px;border-radius:12px;background:var(--wk-soft);border:1px solid var(--line);font-size:12px;line-height:1.55;color:var(--wk-fg)}
+  .dia-sum-hd{font-size:11px;font-weight:700;color:var(--tx2);margin-bottom:3px}
+  .dia-sum-bd{font-weight:800}
+  .panel .dia-sum{margin:11px 0 0;padding:10px 12px;border-radius:11px}
+  #train-modal{z-index:1005}
+  .dia-open-btn{display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:7px 11px;border-radius:9px;border:1px solid var(--wk-fg);background:var(--wk-soft);color:var(--wk-fg);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+
+  /* ── 기본승무원행로표(동력차) ── */
+  #diagram-modal{z-index:1006;--dg-ink:#1f2937;--dg-soft:#6b7280;--dg-tm:#4b5563;--dg-sheet:#ffffff}
+  @media (prefers-color-scheme:dark){ #diagram-modal{--dg-ink:#e6ecf5;--dg-soft:#9aa4b2;--dg-tm:#c3cbd6;--dg-sheet:#12161c} }
+  .dg-box{max-width:540px}
+  .dg-body{padding:9px 12px 14px;overflow-y:auto;overflow-x:hidden}
+  .dg-form{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-bottom:9px;font-size:11.5px}
+  .dg-frow{display:flex;gap:6px;align-items:baseline;border-bottom:1px dotted var(--line);padding:3px 0;min-width:0}
+  .dg-frow span{color:var(--tx3);font-weight:700;font-size:10px;white-space:nowrap}
+  .dg-frow b{font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dg-chart{background:var(--dg-sheet);border:1px solid var(--line);border-radius:12px;padding:4px 0 2px;margin-bottom:7px}
+  .dg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .dg-svg{display:block;margin:0 auto;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+  .dg-svg .dg-st{font-size:12px;font-weight:800;fill:var(--dg-ink)}
+  .dg-svg .dgl{stroke:var(--dg-ink);stroke-width:1.7;stroke-linecap:round}
+  .dg-svg .dgl.dash{stroke-dasharray:4 3}
+  .dg-svg .dg-c{stroke:var(--dg-soft);stroke-width:1;fill:none}
+  .dg-svg .dg-tick{stroke:var(--dg-ink);stroke-width:1.1}
+  .dg-svg .dg-tn{font-size:11px;font-weight:800;fill:var(--dg-ink)}
+  .dg-svg .dg-tm{font-size:10.5px;font-weight:700;fill:var(--dg-tm);font-variant-numeric:tabular-nums}
+  .dg-svg .dg-wt{font-size:9.5px;font-weight:700;fill:var(--dg-soft)}
+  .dg-svg .dg-kd{font-size:10.5px;font-weight:800;fill:var(--dg-tm)}
+  .dg-svg .dg-mk circle{fill:none;stroke:var(--dg-ink);stroke-width:1.3}
+  .dg-svg .dg-mk circle.on{fill:var(--dg-ink);stroke:none}
+  .dg-svg .dg-mk path{stroke:var(--dg-ink);stroke-width:1.2;fill:none}
+  .dg-svg .dg-mk rect{fill:none;stroke:var(--dg-ink);stroke-width:1.3}
+  .dg-legend{display:flex;flex-wrap:wrap;gap:10px;margin:0 2px 8px;font-size:10px;font-weight:700;color:var(--tx3)}
+  .dg-legend i{font-style:normal;color:var(--dg-ink);font-weight:800}
+  table.dg-t{width:100%;border-collapse:collapse;font-size:11.5px;text-align:center;font-variant-numeric:tabular-nums;border:1px solid var(--line)}
+  table.dg-t th,table.dg-t td{border:1px solid var(--line);padding:5px 2px;line-height:1.2}
+  table.dg-t th{background:var(--wk-soft);color:var(--tx2);font-size:10px;font-weight:800}
+  table.dg-t th.g1,table.dg-t th.g2{color:var(--wk-fg);font-size:10.5px}
+  table.dg-t td{font-weight:800;color:var(--tx);font-size:11.5px}
+  table.dg-t td.dg0{color:var(--tx3);font-weight:700}
+  .dg-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .dg-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:var(--wk-soft);border:1px solid var(--line);color:var(--wk-fg);font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+  .dg-pill span{color:var(--tx2);font-weight:700}
+  .dg-acts{display:flex;gap:8px;margin-top:12px}
+  .dg-alt{flex:1;padding:10px;border-radius:11px;border:1px solid var(--wk-fg);background:var(--wk-soft);color:var(--wk-fg);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .dg-empty{margin:0;padding:20px 6px;text-align:center;color:var(--tx3);font-size:12px;font-weight:700}
+  #dia-modal .dia-altwrap{padding:0 16px 12px}
+  @media (prefers-color-scheme:dark){ .dg-alt,.dg-pill,#diagram-modal .modal-sub{color:#7eb6ff} }
+  @media (prefers-color-scheme:dark){
+    table.ktbl .dia-lnk,.modal-sub,table.mtbl td.knd,.dia-open-btn,.trn-lnk,.dia-sum{color:#7eb6ff}
+    table.ktbl td.sat{color:#7eb6ff}
+  }
+
+
+  .mode-sw{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px;margin-left:6px}
+  .mode-sw button{border:none;background:transparent;color:var(--tx2);font:inherit;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .mode-sw button.on{background:#16a34a;color:#fff;box-shadow:0 1px 4px rgba(22,163,74,.28)}
+  .spec-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--wk-soft);border-bottom:1px solid var(--line);font-size:12px;font-weight:800;color:var(--tx)}
+  .spec-head span b{color:#dc2626}
+  table.ktbl tr.is-hol td{color:#dc2626}
+  table.ktbl tr.is-hol .dia-lnk{color:#dc2626}
+  table.ktbl tfoot td{background:var(--wk-soft);font-weight:800;border-top:1.5px solid var(--line);border-bottom:none;padding:10px 4px}
+
+  /* ── 승무표 (전체 승무근무표 + 동료검색) ── */
+  .mode-sw{margin-left:0}
+  .mode-sw button{font-size:14px;padding:7px 11px;letter-spacing:-.02em}
+  @media (max-width:400px){ .mode-sw button{font-size:13px;padding:6px 9px} }
+  #roster-view{display:none}
+  #roster-view.on{display:block}
+  .rt-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 11px;box-shadow:var(--shadow);margin-bottom:9px}
+  .rt-badge{font-size:11px;font-weight:800;padding:5px 9px;border-radius:8px;background:var(--wk-chip);color:var(--wk-fg);white-space:nowrap}
+  .rt-date{display:flex;align-items:center;gap:3px;margin-left:auto}
+  .rt-nav{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:inherit;font-size:12px;font-weight:800;cursor:pointer;padding:0}
+  .rt-sel{font:inherit;font-size:13px;font-weight:800;padding:5px 6px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-variant-numeric:tabular-nums}
+  .rt-pick{display:inline-flex;align-items:center;gap:3px;font:inherit;font-size:13px;font-weight:800;padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--tx);cursor:pointer;font-variant-numeric:tabular-nums}
+  .rt-pick .cv{font-size:9px;color:var(--tx3)}
+  .rt-nav[disabled]{opacity:.35;cursor:default}
+  .cal-hd2{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 4px}
+  .cal-hd2 b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+  .cal-nav{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:0}
+  .cal-nav[disabled]{opacity:.3;cursor:default}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:2px 12px 14px}
+  .cal-wd{text-align:center;font-size:10.5px;font-weight:800;color:var(--tx3);padding:3px 0 5px}
+  .cal-wd.sun{color:#dc2626}
+  .cal-wd.sat{color:#2563eb}
+  .cal-d{position:relative;height:38px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--tx3);font:inherit;font-size:13px;font-weight:700;cursor:default;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center}
+  .cal-d.has{color:var(--tx);font-weight:800;cursor:pointer;background:var(--card2);border-color:var(--line)}
+  .cal-d.has.sun{color:#dc2626}
+  .cal-d.has.sat{color:#2563eb}
+  .cal-d.sel{background:var(--wk-chip);border-color:var(--wk-fg);color:var(--wk-fg);box-shadow:inset 0 0 0 1.5px var(--wk-fg)}
+  .cal-d.sel.sun,.cal-d.sel.sat{color:var(--wk-fg)}
+  .cal-d.out{visibility:hidden}
+  .cal-note{padding:0 14px 12px;font-size:10.5px;font-weight:700;color:var(--tx3);line-height:1.45}
+  .rt-search{flex:1 1 100%;padding:9px 12px;border:none;border-radius:11px;background:#f97316;color:#fff;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(249,115,22,.30)}
+  .rt-search:active{transform:scale(.99)}
+  @media (min-width:520px){ .rt-search{flex:0 0 auto;margin-left:2px} }
+  .rt-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 1px 9px}
+  .rt-chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:3px 5px 3px 9px;border-radius:999px;border:1.5px solid;background:var(--card)}
+  .rt-chip b{font-weight:800}
+  .rt-chip button{border:none;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:900;cursor:pointer;line-height:1;padding:0 2px;opacity:.75}
+  .rt-count{font-size:11px;font-weight:800;color:var(--tx3);margin-left:auto;white-space:nowrap}
+  .rt-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:7px 8px 9px;box-shadow:var(--shadow)}
+  .rt-row,.rt-head{display:grid;grid-template-columns:58px 38px 44px 38px 44px minmax(0,1fr);gap:3px;align-items:center}
+  .rt-head{padding:4px 7px 6px;font-size:10.5px;font-weight:800;color:var(--tx3);letter-spacing:-.02em}
+  .rt-head span:nth-child(3),.rt-head span:nth-child(5){color:var(--tx2)}
+  .rt-row{position:relative;padding:8px 7px;border-radius:9px;background:var(--card2);margin-bottom:3px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--tx)}
+  .rt-row .dia{font-weight:800;font-size:12px;text-align:left;background:none;border:none;padding:0;font-family:inherit;color:var(--tx);letter-spacing:-.02em;text-align:left}
+  .rt-row .dia.link{color:var(--wk-fg);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .rt-row i{font-style:normal;text-align:center;font-weight:700;font-size:12px;color:var(--tx2)}
+  .rt-row i.tm{font-weight:800;color:var(--tx)}
+  .rt-row .crew{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end}
+  .rt-row .nm{font-weight:800;font-size:12px;color:#b45309;white-space:nowrap}
+  .rt-row .nm.pill{color:#fff;padding:2px 8px;border-radius:999px;font-size:11.5px}
+  .rt-row.me{background:rgba(37,99,235,.10);box-shadow:inset 0 0 0 1.5px #2563eb}
+  .rt-row.me .nm{color:#1d4ed8;font-weight:900}
+  .rt-row.me .dia{color:#1d4ed8}
+  .rt-row.pick{box-shadow:inset 0 0 0 1.5px var(--rc)}
+  .rt-empty{padding:18px 8px;text-align:center;font-size:12px;color:var(--tx3)}
+  .rt-foot{display:flex;justify-content:space-between;gap:8px;padding:7px 4px 0;font-size:10.5px;color:var(--tx3);font-weight:700}
+  @media (prefers-color-scheme:dark){
+    .rt-row .nm{color:#fbbf24}
+    .rt-row.me{background:rgba(96,165,250,.16);box-shadow:inset 0 0 0 1.5px #60a5fa}
+    .rt-row.me .nm,.rt-row.me .dia{color:#93c5fd}
+    .rt-row .dia.link{color:#8fb9ff}
+  }
+  @media (min-width:760px){
+    .rt-row,.rt-head{grid-template-columns:72px 48px 56px 48px 56px minmax(0,1fr)}
+    .rt-row{padding:9px 10px;font-size:13px}
+    .rt-row .nm{font-size:12.5px}
+  }
+  .cm-list{display:flex;flex-direction:column;gap:2px}
+  .cm-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;border:1px solid transparent;background:var(--card2);cursor:pointer;font:inherit;text-align:left;color:var(--tx);width:100%}
+  .cm-item.on{border-color:var(--tx3)}
+  .cm-dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;border:1.5px solid var(--line)}
+  .cm-nm{font-size:13px;font-weight:800}
+  .cm-sub{font-size:10.5px;font-weight:700;color:var(--tx3);margin-left:auto;text-align:right}
+  .cm-note{padding:6px 4px 0;font-size:10.5px;line-height:1.6;color:var(--tx3);font-weight:600}
+  .cm-warn{margin:8px 0 0;padding:8px 10px;border-radius:9px;background:rgba(217,45,32,.10);color:var(--red);font-size:11.5px;font-weight:800;display:none}
+  .cm-warn.on{display:block}
+  .cm-search{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font:inherit;font-size:13.5px;margin-bottom:8px;outline:none}
+
+
+  .rt-trn{background:none;border:none;padding:0;font:inherit;color:var(--wk-fg);font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">2026 · DECEMBER · 부고승소</div>
+        <h1 id="hero-title">12월 교번표</h1>
+      </div>
+    </div>
+    <div class="hero-tools">
+      <button type="button" class="crew-btn" id="crew-btn" aria-haspopup="dialog" aria-label="승무원 선택">
+        <span class="cb-ic" aria-hidden="true">👤</span><b id="crew-name">–</b><span class="cv" aria-hidden="true">▾</span>
+      </button>
+      <div class="mode-sw" role="group" aria-label="보기 전환">
+        <button type="button" class="on" data-mode="cal">달력</button>
+        <button type="button" data-mode="tbl">표</button>
+        <button type="button" data-mode="roster">승무표</button>
+        <button type="button" data-mode="spec">명세서</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="k">총 사업시간</span><b id="s-hours">–</b></div>
+      <div class="stat"><span class="k">총 사업거리</span><b id="s-km">–</b><small>km</small></div>
+    </div>
+    <div class="tally">
+      <span class="pill wk" id="t-work">사업 –</span>
+      <span class="pill cl" id="t-close">박사업 –</span>
+      <span class="pill cl" id="t-rest">박사업~ –</span>
+      <span class="pill of" id="t-off">휴일 –</span>
+      <span class="pill lv" id="t-leave">휴가 –</span>
+    </div>
+  </header>
+
+  <div class="chips" role="group" aria-label="근무 종류 필터">
+    <button class="chip" data-f="all" aria-pressed="true">전체</button>
+    <button class="chip" data-f="work" aria-pressed="false">근무</button>
+    <a class="chip chip-enroute" href="https://xcrew.korail.com" target="_blank" rel="noopener">도중출무</a>
+    <button class="chip" data-f="off" aria-pressed="false">휴일</button>
+    <button class="chip" data-f="trains" aria-pressed="false">열번</button>
+    <button class="chip" data-f="dist" aria-pressed="false">거리</button>
+  </div>
+
+  <section class="tbl-wrap" id="table-view"><div class="tbl-scroll"><table class="ktbl" id="ktbl"></table></div></section>
+  <section class="tbl-wrap" id="spec-view"><div class="spec-head" id="spec-head"></div><div class="tbl-scroll"><table class="ktbl" id="stbl"></table></div></section>
+  <section id="alarm-view"></section>
+
+  <section id="roster-view">
+    <div class="rt-bar">
+      <span class="rt-badge">부고승소</span>
+      <div class="rt-date">
+        <button type="button" class="rt-nav" id="rt-prev" aria-label="이전 날짜">◀</button>
+        <button type="button" class="rt-pick" id="rt-day" aria-label="날짜 선택"><span class="rt-tx">26.12.04</span><span class="cv">▾</span></button>
+        <button type="button" class="rt-nav" id="rt-next" aria-label="다음 날짜">▶</button>
+      </div>
+      <button type="button" class="rt-search" id="rt-open">동료검색</button>
+    </div>
+    <div class="rt-chips" id="rt-chips"></div>
+    <div class="rt-card">
+      <div class="rt-head"><span>다이아</span><span>열번1</span><span>출근</span><span>열번2</span><span>퇴근</span><span style="text-align:right">승무원</span></div>
+      <div id="rt-body"></div>
+      <div class="rt-foot"><span id="rt-total"></span><span id="rt-src">XRois 승무근무표현황 · 2026.12</span></div>
+    </div>
+  </section>
+
+  <main class="layout" id="cal-layout">
+    <section class="cal-card">
+      <div class="legend">
+        <span><i class="l-wk"></i>주간사업</span>
+        <span><i class="l-ng"></i>박사업</span>
+        <span><i class="l-of"></i>휴일 S</span>
+        <span><i class="l-cl"></i>박사업 ~</span>
+        <span><i class="l-lv"></i>돌봄휴가</span>
+        <span><i class="l-sub"></i>휴일충당 S</span>
+      </div>
+      <div class="dist-bar" id="dist-bar"><div class="dist-row"><span>총 사업거리 <b id="db-total">–</b></span><span id="db-avg" style="font-size:11px;color:var(--tx3)"></span></div><div class="dist-row"><span>휴일충당 제외 <b id="db-base">–</b></span><span id="db-sub" style="font-size:11px;color:var(--tx3)"></span></div></div>
+      <div class="wday" aria-hidden="true">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="empty">
+        <span class="em">🗓️</span>
+        <p><b>날짜를 눌러보세요.</b><br>다이아·열차·출퇴근 시각과<br>그 날의 메모를 볼 수 있어요.</p>
+      </div>
+    </aside>
+  </main>
+
+  <div class="foot">
+    <p class="fine">
+      2026년 12월 1일 ~ 31일 · 부고승소 <b id="fine-name">–</b> <b>XRois 승무근무표</b> 기준<br>
+      달력·표·승무표·명세서 모두 선택한 승무원 기준으로 자동 계산돼요
+    </p>
+  </div>
+
+</div>
+
+<div class="modal-bg" id="crew-modal" role="dialog" aria-modal="true" aria-labelledby="c-title">
+  <div class="modal-box">
+    <div class="modal-hd"><h2 id="c-title">동료검색</h2><button type="button" class="modal-x" id="c-close" aria-label="닫기">✕</button></div>
+    <div class="modal-sub" id="c-sub"></div>
+    <div class="modal-body">
+      <input type="search" class="cm-search" id="c-q" placeholder="이름으로 검색 (예: 장우영)" autocomplete="off">
+      <div class="cm-list" id="c-list"></div>
+      <p class="cm-warn" id="c-warn">최대 6명까지 선택할 수 있습니다</p>
+      <p class="cm-note" id="c-note"></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="cal-modal" role="dialog" aria-modal="true" aria-labelledby="cal-title">
+  <div class="modal-box">
+    <div class="modal-hd"><h2 id="cal-title">승무표 날짜</h2><button type="button" class="modal-x" id="cal-close" aria-label="닫기">✕</button></div>
+    <div class="cal-hd2"><button type="button" class="cal-nav" id="cal-prev" aria-label="이전 달">◀</button><b id="cal-ym"></b><button type="button" class="cal-nav" id="cal-next" aria-label="다음 달">▶</button></div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <p class="cal-note">진한 날짜만 승무표가 있어요. 화살표로는 하루씩 넘기고, 가운데 날짜를 누르면 달력에서 골라요.</p>
+  </div>
+</div>
+
+<div class="modal-bg" id="who-modal" role="dialog" aria-modal="true" aria-labelledby="who-title">
+  <div class="modal-box">
+    <div class="modal-hd"><h2 id="who-title">승무원 선택</h2><button type="button" class="modal-x" id="who-close" aria-label="닫기">✕</button></div>
+    <div class="modal-sub" id="who-sub">부고승소 · 내 이름을 고르면 내 교번표로 바뀝니다</div>
+    <div class="modal-body">
+      <input type="search" class="cm-search" id="who-q" placeholder="이름으로 검색 (예: 박상재, 양해용, 김용구)" autocomplete="off">
+      <div class="cm-list" id="who-list"></div>
+      <p class="cm-note" id="who-note">선택한 이름은 이 기기에 저장돼 다음에 열어도 그대로예요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="dia-modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal-box">
+    <div class="modal-hd"><h2 id="m-title">승무다이아 조회</h2><button type="button" class="modal-x" id="m-close" aria-label="닫기">✕</button></div>
+    <div class="modal-sub" id="m-sub"></div>
+    <div class="modal-body"><table class="mtbl" id="mtbl"></table></div>
+    <div class="dia-sum" id="m-sum" style="display:none"></div>
+    <div class="dia-altwrap"><button type="button" class="dg-alt" id="m-to-diagram" style="display:none">행로표 보기</button></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="diagram-modal" role="dialog" aria-modal="true" aria-labelledby="dg-title">
+  <div class="modal-box dg-box">
+    <div class="modal-hd"><h2 id="dg-title">기본승무원행로표(동력차)</h2><button type="button" class="modal-x" id="dg-close" aria-label="닫기">✕</button></div>
+    <div class="modal-sub" id="dg-sub"></div>
+    <div class="modal-body dg-body">
+      <div class="dg-form" id="dg-form"></div>
+      <div class="dg-chart"><div class="dg-scroll" id="dg-chart"></div></div>
+      <div class="dg-legend"><span><i>─</i> 운전</span><span><i>══</i> 편승</span><span><i>┄</i> 승무지도</span><span><i>⊗</i> 입환</span><span><i>●</i> 감시</span><span><i>│</i> 대기·승계</span></div>
+      <div id="dg-table"></div>
+      <div class="dg-acts"><button type="button" class="dg-alt" id="dg-to-table">다이아 상세 표로 보기</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="train-modal" role="dialog" aria-modal="true" aria-labelledby="tm-title">
+  <div class="modal-box">
+    <div class="modal-hd"><h2 id="tm-title">열차 정차역 조회</h2><button type="button" class="modal-x" id="tm-close" aria-label="닫기">✕</button></div>
+    <div class="modal-sub" id="tm-sub"></div>
+    <div class="modal-body"><table class="mtbl" id="tmtbl"></table></div>
+    <div class="trn-note" id="tm-note">코레일 공식 KTX 시간표(2026.11.1. 기준) · 대표 시각(출발·종착) 표기</div>
+  </div>
+</div>
+
+<script src="roster.js"></script>
+<script src="stops.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var YEAR = 2026, MONTH = 12;
+  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+  //  t: work(사업) | close(박사업) | off(휴일) | leave(유급휴가)
+  //  cls: 1=주간사업, 2=박사업 / hrs: 사업시간 / st~en: 출무~퇴근 / km: 사업거리
+  //  trains: 그 다이아에 들어간 열번 전부 (운전+편승) / segs: 구간별 상세
+  /* 교번 DATA는 선택한 승무원 이름으로 buildCrewData()가 만들어 채운다 (맨 아래 부팅 참고) */
+  var DATA = [];
+
+  var grid = document.getElementById("grid");
+  var panel = document.getElementById("panel");
+  var current = null;
+  var filter = "all";
+  function getKstDay() {
+    var nowKst = new Date(Date.now() + 9 * 3600000);
+    return (nowKst.getUTCFullYear() === 2026 && nowKst.getUTCMonth() === 11) ? nowKst.getUTCDate() : 1;
+  }
+
+  /* ── 저장 ── */
+  function keyOf(d) { return "memo_" + activePerson + "_2026_12_" + String(d).padStart(2, "0"); }
+  function readMemo(d) {
+    try { return localStorage.getItem(keyOf(d)) || ""; } catch (e) { return ""; }
+  }
+  function writeMemo(d, v) {
+    try {
+      if (v.trim() === "") localStorage.removeItem(keyOf(d));
+      else localStorage.setItem(keyOf(d), v);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ── 요일/색 ── */
+  function weekday(d) { return new Date(YEAR, MONTH - 1, d).getDay(); }
+  function typeClass(day) {
+    if (day.t === "work") return day.cls === 2 ? "night" : "work";
+    return day.t; // off | close | leave
+  }
+  function typeLabel(day) {
+    if (day.t === "work") return day.cls === 2 ? "박사업" : "주간사업";
+    if (day.t === "close") return "박사업";
+    if (day.t === "leave") return "유급휴가";
+    return "휴일";
+  }
+  function hasNextDayEnd(day) {
+    return !!(day.t === "work" && day.en < day.st);
+  }
+
+  /* ── 상단 요약 ── */
+  function renderStats() {
+    var mins = 0, km = 0, w = 0, c = 0, o = 0, l = 0, r = 0;
+    DATA.forEach(function (day) {
+      if (day.t === "work") {
+        w++;
+        var p = day.hrs.split(":");
+        mins += (+p[0]) * 60 + (+p[1]);
+        km += day.km;
+        if (day.cls === 2) c++;
+      } else if (day.t === "close") { r++; }
+      else if (day.t === "leave") l++;
+      else o++;
+    });
+    var h = Math.floor(mins / 60), m = mins % 60;
+    document.getElementById("s-hours").textContent = h + ":" + String(m).padStart(2, "0");
+    document.getElementById("s-km").textContent = km.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    document.getElementById("t-work").textContent = "사업 " + w + "일";
+    document.getElementById("t-close").textContent = "박사업 " + c + "일";
+    document.getElementById("t-off").textContent = "휴일 " + o + "일";
+    var trl = document.getElementById("t-rest");
+    if (trl) { trl.textContent = "박사업~ " + r + "일"; trl.style.display = r ? "" : "none"; }
+    var tlv = document.getElementById("t-leave");
+    if (tlv) { tlv.textContent = "휴가 " + l + "일"; tlv.style.display = l ? "" : "none"; }
+  }
+
+  /* ── 달력 ── */
+  function trainsOf(day) {
+    if (!day.trains) return [];
+    return day.trains;
+  }
+
+  var DEST_MAP = {
+    "K5041": ["부전↔영주", "영주"],
+    "K5002": ["부산↔서울", "서울"],
+    "K5802": ["부산 입환", "입환"],
+    "K5112": ["부산↔수서", "수서"],
+    "K5011": ["부산↔서울", "서울"],
+    "K5806": ["부산 입환", "입환"],
+    "K5712": ["동대구→포항→부전", "포항"],
+    "K5009": ["부산↔서울", "서울"],
+    "K5911": ["부산 비상대기", "비상"],
+    "K5105": ["부산↔서울", "서울"],
+    "K5015": ["부산→서울→동대구", "서울·대구"],
+    "K5110": ["부산↔서울", "서울"],
+    "K5093": ["동대구↔울산기지", "울산"],
+    "K5006": ["부산↔수서", "수서"]
+  };
+  var destCache = {};
+  /* 승무표에 없는 다이아도 행로 스텝에서 '가장 먼 역'을 찾아 행선지를 만든다 */
+  function destOf(dia) {
+    if (!dia) return null;
+    if (DEST_MAP[dia]) return DEST_MAP[dia];
+    if (destCache[dia] !== undefined) return destCache[dia];
+    var steps = (typeof DIA_STEPS !== "undefined" && DIA_STEPS[dia]) ? DIA_STEPS[dia] : [];
+    var stops = [], pseudo = "", first = "";
+    steps.forEach(function (s) {
+      var k = s[0];
+      if (k === "운전" || k === "편승") {
+        if (s[2] && !first) first = s[2];
+        if (s[4] && stops.indexOf(s[4]) < 0) stops.push(s[4]);
+      } else if (k === "입환") { pseudo = pseudo || "입환"; }
+      else if (k === "비상") { pseudo = pseudo || "비상"; }
+    });
+    if (!stops.length && pseudo) {
+      destCache[dia] = [pseudo === "입환" ? "입환 근무" : "비상 대기", pseudo];
+      return destCache[dia];
+    }
+    var LOCAL = { "부산": 1, "부전": 1, "가야": 1, "부산기지": 1 };
+    var pick = "", best = -1;
+    stops.forEach(function (st) {
+      if (LOCAL[st]) return;
+      var dist = distFromBusan(st);
+      if (dist > best) { best = dist; pick = st; }
+    });
+    if (!pick) { destCache[dia] = null; return null; }
+    var label = pick.replace(/^S/, "");
+    destCache[dia] = [(first && !LOCAL[first] ? first : "부산") + "↔" + label, label];
+    return destCache[dia];
+  }
+  function distFromBusan(st) {
+    var adj = {}, seen = { "부산": 0 }, q = ["부산"];
+    Object.keys(SEG_KM).forEach(function (k) {
+      var p = k.split("|"), a = p[0], b = p[1], d = SEG_KM[k];
+      (adj[a] = adj[a] || []).push([b, d]);
+      (adj[b] = adj[b] || []).push([a, d]);
+    });
+    while (q.length) {
+      var v = q.shift();
+      (adj[v] || []).forEach(function (e) {
+        var w = seen[v] + e[1];
+        if (seen[e[0]] == null || w < seen[e[0]]) { seen[e[0]] = w; q.push(e[0]); }
+      });
+    }
+    return seen[st] == null ? 0 : seen[st];
+  }
+  function renderGrid() {
+    var first = weekday(1);
+    var total = first + DATA.length;
+    var cells = Math.ceil(total / 7) * 7;
+    var html = "";
+
+    for (var i = 0; i < first; i++) html += '<div class="cell blank"></div>';
+
+    DATA.forEach(function (day) {
+      var w = weekday(day.d);
+      var tc = typeClass(day);
+      var dnCls = (w === 0 || day.d === 25) ? " sun" : (w === 6 ? " sat" : "");
+      var aria = "12월 " + day.d + "일 " + WD[w] + "요일, " + typeLabel(day);
+      var inner;
+
+      if (day.t === "work") {
+        var trArr = trainsOf(day);
+        var trTxt = trArr.join("·");
+        aria += " " + day.dia + ", 출무 " + day.st + ", 퇴근 " + day.en + (trTxt ? ", 열번 " + trTxt : "");
+        var kmTxt = day.km > 0 ? (day.km.toFixed(1) + "km") : "0km";
+        inner = '<span class="lb">' + day.dia + '</span><span class="tm" data-st="' + day.st + '" data-tr="' + trTxt + '" data-km="' + kmTxt + '">' + day.st + '</span><span class="hr">' + day.en + '</span>' + (destOf(day.dia) ? '<span class="dest">' + destOf(day.dia)[1] + "</span>" : "");
+      } else if (day.t === "close") {
+        var prev = day.d > 1 ? DATA[day.d - 2] : null;
+        var closeTm = day.pe || ((prev && prev.t === "work") ? prev.en : "박사업");
+        inner = '<span class="sb">~</span><span class="tm">' + closeTm + '</span>';
+      } else if (day.t === "leave") {
+        inner = '<span class="sb">휴가</span><span class="tm">돌봄</span>';
+      } else {
+        inner = '<span class="sb">S</span><span class="tm">휴일</span>';
+      }
+
+      html += '<button type="button" class="cell ' + tc + (day.sub ? " sub" : "") + '" data-d="' + day.d + '" aria-label="' + aria + '">' +
+                '<span class="dn' + dnCls + '">' + day.d + "</span>" +
+                (day.sub ? '<span class="sub-s">S</span>' : "") +
+                inner +
+                (readMemo(day.d) ? '<i class="dot"></i>' : "") +
+              "</button>";
+    });
+
+    for (var j = total; j < cells; j++) html += '<div class="cell blank"></div>';
+
+    grid.innerHTML = html;
+  }
+
+  function applyFilter() {
+    var isTrains = filter === "trains";
+    var isDist = filter === "dist";
+    var db = document.getElementById("dist-bar");
+    if (db) {
+      db.classList.toggle("on", isDist);
+      if (isDist) {
+        var tot = 0, cnt = 0, base = 0, bcnt = 0, subKm = 0, scnt = 0;
+        DATA.forEach(function(x){
+          if (x.t === "work") {
+            tot += x.km; cnt++;
+            if (x.sub) { subKm += x.km; scnt++; }
+            else { base += x.km; bcnt++; }
+          }
+        });
+        var fmt = function(v){ return v.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " km"; };
+        document.getElementById("db-total").textContent = fmt(tot);
+        document.getElementById("db-avg").textContent = "총 " + cnt + "일 · 일평균 " + (tot / cnt).toFixed(1) + " km";
+        document.getElementById("db-base").textContent = fmt(base);
+        document.getElementById("db-sub").textContent = "기본 " + bcnt + "일 (충당 " + scnt + "일 " + fmt(subKm) + ")";
+      }
+    }
+    Array.prototype.forEach.call(grid.querySelectorAll(".cell[data-d]"), function (cell) {
+      var d = +cell.dataset.d;
+      var day = DATA[d - 1];
+      var match;
+      if (isTrains || isDist) match = (day.t === "work");
+      else if (filter === "all") match = true;
+      else if (filter === "off") match = (day.t === "off" || day.t === "leave" || !!day.sub || !!day.origOff);
+      else if (filter === "close") match = (day.t === "work" && day.cls === 2);
+      else match = (day.t === filter);
+      cell.classList.toggle("dim", !match);
+      var tmEl = cell.querySelector(".tm[data-tr]");
+      var hrEl = cell.querySelector(".hr");
+      if (tmEl) {
+        if (isTrains) tmEl.textContent = tmEl.dataset.tr;
+        else if (isDist) tmEl.textContent = tmEl.dataset.km;
+        else tmEl.textContent = tmEl.dataset.st;
+        tmEl.classList.toggle("tr-mode", isTrains);
+        tmEl.classList.toggle("km-mode", isDist);
+      }
+      var dstEl = cell.querySelector(".dest");
+      if (hrEl) hrEl.style.display = (isTrains || isDist) ? "none" : "";
+      if (dstEl) dstEl.style.display = (isTrains || isDist) ? "none" : "";
+    });
+  }
+
+  /* ── 상세 ── */
+  function segClass(s) {
+    if (/^운전/.test(s)) return "s tk";
+    if (/^편승/.test(s)) return "s pg";
+    return "s op";
+  }
+
+  function renderPanel(d) {
+    var day = DATA[d - 1];
+    var w = weekday(d);
+    var tc = typeClass(day);
+    var html = "";
+
+    html += '<div class="p-head"><div>' +
+              '<div class="p-date">12월 ' + d + '일 <span class="w">(' + WD[w] + ')</span></div>' +
+              '<div class="p-sub">2026년 · ' + typeLabel(day) + (day.sub ? " · 휴일근무 충당(원래 S)" : "") + "</div>" +
+            '</div><span class="badge ' + tc + '">' + typeLabel(day) + "</span></div>";
+
+    if (day.t === "work") {
+      var trArr = trainsOf(day);
+      html += '<dl class="kv">' +
+                "<div><dt>다이아</dt><dd>" + day.dia + "</dd></div>" + (destOf(day.dia) ? '<div class="full"><dt>행선지</dt><dd>' + destOf(day.dia)[0] + "</dd></div>" : "") +
+                "<div><dt>사업시간</dt><dd>" + day.hrs + "</dd></div>" +
+                (trArr.length
+                  ? '<div class="full"><dt>열번</dt><dd>' + trArr.join(" · ") + "</dd></div>"
+                  : "") +
+                "<div><dt>출무</dt><dd>" + day.st + "</dd></div>" +
+                "<div><dt>퇴근</dt><dd>" + day.en + (hasNextDayEnd(day) ? '<span class="plus">+1일</span>' : "") + "</dd></div>" +
+                '<div class="full"><dt>사업거리</dt><dd>' + day.km.toFixed(1) + " km</dd></div>" +
+              "</dl>";
+
+      if (day.segs && day.segs.length) {
+        html += '<div class="segs"><span class="sh">운행 구간 · 열번</span>' +
+                  day.segs.map(function (s) { return '<div class="' + segClass(s) + '">' + s + "</div>"; }).join("") +
+                "</div>";
+      }
+
+      var dsum = diaSumOf(day.dia);
+      if (dsum) {
+        html += '<div class="dia-sum">' +
+                  '<div class="dia-sum-hd">' + dsum.hd + '</div>' +
+                  '<div class="dia-sum-bd">' + dsum.bd + '</div>' +
+                '</div>';
+      }
+
+      if (day.dia === "K5911") {
+        html += '<p class="note">비상 대기 다이아예요. 열차 운전 없이 부산에서 대기합니다.</p>';
+      } else if (day.cls === 2) {
+        html += '<p class="note">박사업 — ' + day.st + " 출무, 다음 날 " + day.en + " 퇴근이에요.</p>";
+      } else if (hasNextDayEnd(day)) {
+        html += '<p class="note">' + day.en + " 퇴근은 다음 날이에요.</p>";
+      }
+    } else if (day.t === "close") {
+      var prevDay = d > 1 ? DATA[d - 2] : null;
+      if (day.pe) {
+        html += '<dl class="kv"><div><dt>구분</dt><dd>박사업 (~)</dd></div><div><dt>종료시각</dt><dd>' + day.pe + '</dd></div><div class="full"><dt>연결 다이아</dt><dd>' + day.pn + "</dd></div></dl>" +
+                '<p class="note">전날 ' + day.pn + " 근무를 " + day.pe + "에 마치고 쉬는 날이에요.</p>";
+      } else if (prevDay && prevDay.t === "work") {
+        html += '<dl class="kv"><div><dt>구분</dt><dd>박사업 (~)</dd></div><div><dt>종료시각</dt><dd>' + prevDay.en + '</dd></div><div class="full"><dt>연결 다이아</dt><dd>' + prevDay.dia + " (" + prevDay.st + " 출무)</dd></div></dl>" +
+                '<p class="note">전날 ' + prevDay.dia + " 박사업을 " + prevDay.en + "에 마치고 쉬는 날이에요.</p>";
+      } else {
+        html += '<dl class="kv"><div class="full"><dt>구분</dt><dd>박사업 (~)</dd></div></dl>' +
+                '<p class="note">전날 박사업을 마치고 쉬는 날이에요.</p>';
+      }
+    } else if (day.t === "leave") {
+      html += '<dl class="kv"><div class="full"><dt>구분</dt><dd>유급 가족돌봄휴가 (추가 1일)</dd></div></dl>' +
+              '<p class="note">근무 없이 유급으로 쉬는 날이에요.</p>';
+    } else {
+      html += '<dl class="kv"><div class="full"><dt>구분</dt><dd>휴일 (S)</dd></div></dl>' +
+              '<p class="note">근무가 없는 휴일이에요.</p>';
+    }
+
+    if (day.dia && DIA_STEPS[day.dia]) { html += '<button type="button" class="dia-open-btn" data-open-diagram="' + day.dia + '" data-open-d="' + day.d + '">행로표 보기</button>'; }
+    html += '<div class="memo">' +
+              '<div class="memo-top"><label for="memo">메모 <span>· 이 날만 저장돼요</span></label><span id="saved">저장됨</span></div>' +
+              '<textarea id="memo" rows="4" placeholder="이 날 메모를 적어두세요. 입력하면 바로 저장돼요."></textarea>' +
+            "</div>";
+
+    panel.innerHTML = html;
+    var ta = document.getElementById("memo");
+    ta.value = readMemo(d);
+    bindMemo(ta, d);
+  }
+
+  function bindMemo(ta, d) {
+    var badge = document.getElementById("saved");
+    var hideTimer = null;
+    ta.addEventListener("input", function () {
+      var ok = writeMemo(d, ta.value);
+      if (badge) {
+        badge.textContent = ok ? "저장됨" : "저장 실패";
+        badge.classList.add("on");
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () { badge.classList.remove("on"); }, 1200);
+      }
+      var cell = grid.querySelector('.cell[data-d="' + d + '"]');
+      if (!cell) return;
+      var dot = cell.querySelector(".dot");
+      if (readMemo(d)) {
+        if (!dot) {
+          dot = document.createElement("i");
+          dot.className = "dot";
+          cell.appendChild(dot);
+        }
+      } else if (dot) {
+        dot.remove();
+      }
+    });
+  }
+
+  function select(d, scroll) {
+    current = d;
+    Array.prototype.forEach.call(grid.querySelectorAll(".cell[data-d]"), function (c) {
+      c.classList.toggle("sel", +c.dataset.d === d);
+    });
+    renderPanel(d);
+    if (scroll && window.matchMedia("(max-width: 759px)").matches) {
+      var top = panel.getBoundingClientRect().top + window.pageYOffset - 10;
+      window.scrollTo({ top: top, behavior: "smooth" });
+    }
+  }
+
+  grid.addEventListener("click", function (e) {
+    var cell = e.target.closest(".cell[data-d]");
+    if (!cell) return;
+    var d = +cell.dataset.d;
+    var day = DATA[d - 1];
+    if (day && day.t === "work" && day.dia && typeof openDiaModal === "function") {
+      select(d, false);
+      openDiaModal(day.dia, d);
+    } else {
+      select(d, true);
+    }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (chip) {
+    chip.addEventListener("click", function () {
+      filter = chip.dataset.f;
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (c) {
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      applyFilter();
+    });
+  });
+
+  var DIA_STEPS = {"K5041": [["편승준비", "", "", "06:46", "", "07:26"], ["편승", "BUS", "부산", "07:26", "부전", "08:06"], ["편승정리", "", "", "08:06", "", "08:16"], ["승계", "", "", "08:16", "", "08:46"], ["준비", "", "", "08:46", "", "09:16"], ["운전", "708", "부전", "09:16", "영주", "11:20"], ["정리", "", "", "11:20", "", "11:30"], ["휴게", "", "", "11:30", "", "13:18"], ["승계", "", "", "13:18", "", "15:27"], ["준비", "", "", "15:27", "", "15:57"], ["운전", "711", "영주", "15:57", "부전", "18:04"], ["정리", "", "", "18:04", "", "18:14"], ["승계", "", "", "18:14", "", "18:34"], ["편승", "BUS", "부전", "18:34", "부산", "19:14"], ["편승정리", "", "", "19:14", "", "19:34"]], "K5002": [["준비", "", "", "07:49", "", "08:39"], ["운전", "18", "부산", "08:39", "서울", "11:24"], ["도보", "", "서울", "11:24", "서울", "11:29"], ["정리", "", "", "11:29", "", "11:39"], ["승계", "", "", "11:39", "", "14:23"], ["준비", "", "", "14:23", "", "14:53"], ["승계", "", "", "14:53", "", "14:58"], ["운전", "47", "서울", "14:58", "부산", "17:47"], ["정리", "", "", "17:47", "", "18:07"]], "K5802": [["준비", "", "", "09:20", "", "10:00"], ["입환", "9999", "부산", "10:00", "부산", "16:00"], ["휴게", "", "", "16:00", "", "17:00"], ["입환", "9999", "부산", "17:00", "부산", "20:00"], ["정리", "", "", "20:00", "", "20:20"]], "K5112": [["준비", "", "", "22:10", "", "23:00"], ["운전", "368", "부산", "23:00", "S수서", "01:17"], ["정리", "", "", "01:17", "", "01:27"], ["휴게", "", "", "01:27", "", "02:30"], ["승계", "", "", "02:30", "", "06:30"], ["준비", "", "", "06:30", "", "07:00"], ["승계", "", "", "07:00", "", "07:05"], ["운전", "307", "S수서", "07:05", "부산", "09:53"], ["정리", "", "", "09:53", "", "10:13"]], "K5011": [["준비", "", "", "09:38", "", "10:28"], ["운전", "30", "부산", "10:28", "서울", "13:04"], ["도보", "", "서울", "13:04", "서울", "13:09"], ["정리", "", "", "13:09", "", "13:19"], ["휴게", "", "", "13:19", "", "14:19"], ["승계", "", "", "14:19", "", "16:48"], ["준비", "", "", "16:48", "", "17:18"], ["승계", "", "", "17:18", "", "17:23"], ["운전", "59", "서울", "17:23", "부산", "20:11"], ["정리", "", "", "20:11", "", "20:31"]], "K5806": [["준비", "", "", "22:20", "", "23:00"], ["입환", "9999", "부산", "23:00", "부산", "02:30"], ["휴게", "", "", "02:30", "", "03:30"], ["승계", "", "", "03:30", "", "05:30"], ["입환", "9999", "부산", "05:30", "부산", "10:00"], ["정리", "", "", "10:00", "", "10:20"]], "K5712": [["편승준비", "", "", "15:56", "", "16:36"], ["편승", "54", "부산", "16:36", "동대구", "17:22"], ["편승정리", "", "", "17:22", "", "17:32"], ["승계", "", "", "17:32", "", "17:38"], ["준비", "", "", "17:38", "", "18:08"], ["운전", "275", "동대구", "18:08", "포항", "18:44"], ["정리", "", "", "18:44", "", "18:54"], ["휴게", "", "", "18:54", "", "19:54"], ["승계", "", "", "19:54", "", "20:27"], ["준비", "", "", "20:27", "", "20:57"], ["운전", "756", "포항", "20:57", "부전", "22:29"], ["감시", "", "", "22:29", "", "22:45"], ["운전", "J756", "부전", "22:45", "부산", "22:56"], ["감시", "", "", "22:56", "", "23:06"], ["운전", "P756", "부산", "23:06", "가야", "23:18"], ["감시", "", "", "23:18", "", "23:28"], ["운전", "H704", "가야", "23:28", "부전", "23:33"], ["입환", "9999", "부전", "23:33", "부전", "00:03"], ["정리", "", "", "00:03", "", "00:13"], ["휴게", "", "", "00:13", "", "02:17"], ["승계", "", "", "02:17", "", "05:00"], ["편승", "BUS", "부전", "05:00", "부산", "05:40"], ["편승정리", "", "", "05:40", "", "06:00"]], "K5009": [["준비", "", "", "08:47", "", "09:37"], ["운전", "26", "부산", "09:37", "서울", "12:15"], ["도보", "", "서울", "12:15", "서울", "12:20"], ["정리", "", "", "12:20", "", "12:30"], ["휴게", "", "", "12:30", "", "13:15"], ["승계", "", "", "13:15", "", "16:12"], ["준비", "", "", "16:12", "", "16:42"], ["승계", "", "", "16:42", "", "16:47"], ["운전", "55", "서울", "16:47", "부산", "19:18"], ["정리", "", "", "19:18", "", "19:38"]], "K5911": [["비상", "", "부산", "11:00", "부산", "22:00"]], "K5105": [["준비", "", "", "20:10", "", "21:00"], ["운전", "76", "부산", "21:00", "서울", "23:44"], ["도보", "", "서울", "23:44", "서울", "23:49"], ["정리", "", "", "23:49", "", "23:59"], ["휴게", "", "", "23:59", "", "01:52"], ["승계", "", "", "01:52", "", "05:13"], ["준비", "", "", "05:13", "", "05:53"], ["승계", "", "", "05:53", "", "05:58"], ["운전", "5", "서울", "05:58", "부산", "08:43"], ["정리", "", "", "08:43", "", "09:03"]], "K5015": [["준비", "", "", "11:44", "", "12:34"], ["운전", "36", "부산", "12:34", "서울", "15:00"], ["도보", "", "서울", "15:00", "서울", "15:05"], ["정리", "", "", "15:05", "", "15:15"], ["휴게", "", "", "15:15", "", "16:15"], ["승계", "", "", "16:15", "", "18:18"], ["준비", "", "", "18:18", "", "18:48"], ["승계", "", "", "18:48", "", "18:53"], ["운전", "127", "서울", "18:53", "동대구", "21:26"], ["정리", "", "", "21:26", "", "21:36"], ["승계", "", "", "21:36", "", "21:52"], ["편승", "71", "동대구", "21:52", "부산", "22:38"], ["편승정리", "", "", "22:38", "", "22:58"]], "K5110": [["준비", "", "", "21:20", "", "22:10"], ["운전", "84", "부산", "22:10", "서울", "00:42"], ["도보", "", "서울", "00:42", "서울", "00:47"], ["정리", "", "", "00:47", "", "00:57"], ["휴게", "", "", "00:57", "", "02:00"], ["승계", "", "", "02:00", "", "05:58"], ["편승", "5", "서울", "05:58", "부산", "08:43"], ["편승정리", "", "", "08:43", "", "09:03"]], "K5093": [["편승준비", "", "", "20:00", "", "20:40"], ["편승", "74", "부산", "20:40", "동대구", "21:26"], ["편승정리", "", "", "21:26", "", "21:36"], ["승계", "", "", "21:36", "", "22:00"], ["준비", "", "", "22:00", "", "22:38"], ["운전", "J953", "동대구", "22:38", "망양", "23:26"], ["감시", "", "", "23:26", "", "23:32"], ["운전", "D953", "망양", "23:32", "울산기지", "23:37"], ["입고운전", "", "", "23:37", "", "23:47"], ["입고정리", "", "", "23:47", "", "23:57"], ["휴게", "", "", "23:57", "", "02:39"], ["승계", "", "", "02:39", "", "05:05"], ["출고준비", "", "", "05:05", "", "05:35"], ["출고운전", "", "", "05:35", "", "05:45"], ["운전", "H953", "울산기지", "05:45", "망양", "05:50"], ["감시", "", "", "05:50", "", "05:56"], ["운전", "P953", "망양", "05:56", "동대구", "06:42"], ["비상", "", "", "06:42", "", "08:00"], ["정리", "", "", "08:00", "", "08:10"], ["승계", "", "", "08:10", "", "08:29"], ["편승", "9", "동대구", "08:29", "부산", "09:22"], ["편승정리", "", "", "09:22", "", "09:42"]], "K5006": [["준비", "", "", "08:23", "", "09:13"], ["운전", "318", "부산", "09:13", "S수서", "11:46"], ["정리", "", "", "11:46", "", "11:56"], ["승계", "", "", "11:56", "", "15:21"], ["준비", "", "", "15:21", "", "15:51"], ["운전", "341", "S수서", "15:51", "부산", "18:31"], ["정리", "", "", "18:31", "", "18:51"]]};
+  Object.assign(DIA_STEPS, window.EXTRA_DIA_STEPS || {});
+  var curMode = "cal";
+  var tableView = document.getElementById("table-view");
+  var specView = document.getElementById("spec-view");
+  var calLayout = document.getElementById("cal-layout");
+  var chipsBar = document.querySelector(".chips");
+  var modalBg = document.getElementById("dia-modal");
+  var diaCtx = null;
+  var WDAYS = ["일","월","화","수","목","금","토"];
+
+  function fmtMinHM(m) {
+    return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  }
+
+  function diaDateLabel(dNum, dstr) {
+    var ds = dstr || (R_BASE_MONTH + "-" + String(dNum).padStart(2, "0"));
+    return ds.slice(0, 4) + "." + ds.slice(5, 7) + "." + ds.slice(8, 10);
+  }
+  /* 다이아 요약 — 상세 조회 팝업(#m-sum)과 일일 상세 패널이 같은 계산을 함께 쓴다 */
+  function diaSumOf(dia) {
+    var all = DIA_STEPS;
+    var steps = (all && dia) ? all[dia] : null;
+    if (!steps || !steps.length) return null;
+    var byKind = {};
+    var kindOrder = [];
+    var totalBindMin = 0;
+    var nightWorkMin = 0;
+    var timelineMin = null;
+    function nightOverlap(a, b) {
+      var tot = 0;
+      [[0, 360], [1320, 1800], [2760, 3240]].forEach(function (w) {
+        var s0 = Math.max(a, w[0]), e0 = Math.min(b, w[1]);
+        if (e0 > s0) tot += (e0 - s0);
+      });
+      return tot;
+    }
+    steps.forEach(function (s) {
+      if (!(s[3] && s[5] && s[3].indexOf(":") > 0 && s[5].indexOf(":") > 0)) return;
+      var p1 = s[3].split(":"), p2 = s[5].split(":");
+      var m1 = (+p1[0]) * 60 + (+p1[1]);
+      var m2 = (+p2[0]) * 60 + (+p2[1]);
+      if (timelineMin === null) timelineMin = m1;
+      else { while (m1 < timelineMin - 60) m1 += 1440; }
+      while (m2 < m1) m2 += 1440;
+      var dMin = m2 - m1;
+      timelineMin = m2;
+      if (dMin > 0) {
+        totalBindMin += dMin;
+        if (s[0] !== "휴게") nightWorkMin += nightOverlap(m1, m2);
+        if (!byKind[s[0]]) { byKind[s[0]] = 0; kindOrder.push(s[0]); }
+        byKind[s[0]] += dMin;
+      }
+    });
+    var parts = kindOrder.map(function (k) { return k + " " + fmtMinHM(byKind[k]); });
+    var matched = DATA.find(function (x) { return x.dia === dia; });
+    var restMin = byKind["휴게"] || 0;
+    var workMin = totalBindMin - restMin;
+    var extra = [];
+    var kmVal = (matched && matched.km != null) ? matched.km : calcKmFromSteps(dia);
+    extra.push("사업 " + ((matched && matched.hrs) ? matched.hrs : fmtMinHM(workMin)));
+    extra.push("휴게 " + fmtMinHM(restMin));
+    extra.push("구속 " + fmtMinHM(totalBindMin));
+    extra.push("야간 " + fmtMinHM(nightWorkMin));
+    if (kmVal != null) extra.push("거리 " + Number(kmVal).toFixed(1) + "km");
+    if (!parts.length && !extra.length) return null;
+    return { hd: extra.join(" · "), bd: parts.length ? parts.join(" · ") : "-" };
+  }
+
+  function openDiaModal(dia, dNum, dstr) {
+    var steps = DIA_STEPS[dia];
+    diaCtx = { dia: dia, d: dNum, dstr: dstr || null };
+    var altBtn = document.getElementById("m-to-diagram");
+    if (altBtn) altBtn.style.display = steps ? "inline-flex" : "none";
+    var mm = String(dNum).padStart(2, "0");
+    var sumEl = document.getElementById("m-sum");
+    if (!steps) {
+      document.getElementById("m-sub").textContent = diaDateLabel(dNum, dstr) + " · " + dia;
+      document.getElementById("mtbl").innerHTML = '<tbody><tr><td colspan="7" style="text-align:center;padding:20px 8px;color:#8a8a8a;">이 다이아는 XRois에 상세 스텝이 없어요.</td></tr></tbody>';
+      sumEl.style.display = "none";
+      modalBg.classList.add("on");
+      return;
+    }
+    document.getElementById("m-sub").textContent = diaDateLabel(dNum, dstr) + " · " + dia;
+    var rows = "<thead><tr><th>No</th><th>구분</th><th>열차번호</th><th>출발역</th><th>출발시각</th><th>도착역</th><th>도착시각</th></tr></thead><tbody>";
+    steps.forEach(function (s, idx) {
+      var isDrv = (s[0] === "운전" || s[0] === "편승" || s[0] === "입환" || s[0] === "비상");
+      var trn = s[1] || "";
+      var trnCell = (trn && window.TRAIN_STOPS && window.TRAIN_STOPS[trn])
+        ? '<button type="button" class="trn-lnk" data-trn="' + trn + '" data-from="' + (s[2] || "") + '" data-to="' + (s[4] || "") + '">' + trn + '</button>'
+        : trn;
+      rows += '<tr class="' + (isDrv ? "drv" : "") + '"><td>' + (idx + 1) + '</td><td class="knd">' + s[0] + '</td><td>' + trnCell + '</td><td>' + (s[2] || "") + '</td><td>' + s[3] + '</td><td>' + (s[4] || "") + '</td><td>' + s[5] + '</td></tr>';
+    });
+    rows += "</tbody>";
+    document.getElementById("mtbl").innerHTML = rows;
+    var sum = diaSumOf(dia);
+    if (sum) {
+      sumEl.innerHTML = '<div class="dia-sum-hd">' + sum.hd + '</div>' +
+        '<div class="dia-sum-bd">' + sum.bd + '</div>';
+      sumEl.style.display = "block";
+    } else {
+      sumEl.style.display = "none";
+    }
+    modalBg.classList.add("on");
+  }
+
+  /* ══════════ 기본승무원행로표(동력차) ══════════ */
+  var dgBg = document.getElementById("diagram-modal");
+  var dgCur = null;
+  var DG_MOVE = { "운전": 1, "편승": 1, "출고운전": 1, "입고운전": 1, "승무지도": 1, "운용": 1 };
+
+  function dgEsc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function dgMin(t) {
+    var p = String(t || "").split(":");
+    if (p.length < 2 || p[0] === "" || p[1] === "") return NaN;
+    return (+p[0]) * 60 + (+p[1]);
+  }
+  function dgSpan(t1, t2) {
+    var a = dgMin(t1), b = dgMin(t2);
+    if (isNaN(a) || isNaN(b)) return 0;
+    var d = b - a;
+    while (d < 0) d += 1440;
+    return d;
+  }
+  function dgHM(m) {
+    m = Math.max(0, Math.round(m || 0));
+    return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+  }
+  function dgNight(startMin, dur) {
+    var tot = 0;
+    for (var i = 0; i < dur; i++) {
+      var m = (startMin + i) % 1440;
+      if (m < 0) m += 1440;
+      if (m >= 1320 || m < 360) tot++;
+    }
+    return tot;
+  }
+
+  /* 스텝 → 이동(역과 역 사이) + 대기(한 역에 머무는 일)로 나눈다 */
+  function dgModel(steps) {
+    var moves = [], segs = [[]], cur = "";
+    (steps || []).forEach(function (s) {
+      var kind = s[0], train = s[1] || "", from = s[2] || "", to = s[4] || "", t1 = s[3] || "", t2 = s[5] || "";
+      if (DG_MOVE[kind] && from && to && from !== to) {
+        moves.push({ kind: kind, train: train, from: from, to: to, t1: t1, t2: t2 });
+        segs.push([]);
+        cur = to;
+        return;
+      }
+      segs[moves.length].push({ kind: kind, train: train, station: from || to || cur, t1: t1, t2: t2 });
+      if (to) cur = to; else if (from) cur = from;
+    });
+    return { moves: moves, segs: segs };
+  }
+
+  /* 역을 선로 순서대로 늘어놓는다 (첫 역에서 그래프 탐색) */
+  function dgStations(model) {
+    var adj = {}, seen = {}, order = [];
+    function node(st) { if (st && !adj[st]) adj[st] = []; }
+    model.moves.forEach(function (m) {
+      node(m.from); node(m.to);
+      if (m.from && m.to) {
+        if (adj[m.from].indexOf(m.to) < 0) adj[m.from].push(m.to);
+        if (adj[m.to].indexOf(m.from) < 0) adj[m.to].push(m.from);
+      }
+    });
+    model.segs.forEach(function (g) { g.forEach(function (e) { node(e.station); }); });
+    var start = model.moves.length ? model.moves[0].from : "";
+    if (!start || !adj[start]) return Object.keys(adj);
+    var q = [start];
+    seen[start] = 1;
+    order.push(start);
+    while (q.length) {
+      var v = q.shift();
+      adj[v].forEach(function (w) { if (!seen[w]) { seen[w] = 1; order.push(w); q.push(w); } });
+    }
+    Object.keys(adj).forEach(function (k) { if (!seen[k]) order.push(k); });
+    return order;
+  }
+
+  function dgMarker(kind, x, y) {
+    if (kind === "입환")
+      return '<g class="dg-mk"><circle cx="' + x + '" cy="' + y + '" r="6.5"/><path d="M' + (x - 4) + " " + (y - 4) + "L" + (x + 4) + " " + (y + 4) + "M" + (x + 4) + " " + (y - 4) + "L" + (x - 4) + " " + (y + 4) + '"/></g>';
+    if (kind === "감시") return '<g class="dg-mk"><circle class="on" cx="' + x + '" cy="' + y + '" r="4.5"/></g>';
+    if (kind === "비상") return '<g class="dg-mk"><rect x="' + (x - 5) + '" y="' + (y - 5) + '" width="10" height="10" rx="2"/></g>';
+    return "";
+  }
+
+  /* 승무행로 다이어그램 (SVG) */
+  function dgSVG(steps) {
+    var model = dgModel(steps);
+    var stations = dgStations(model);
+    var moves = model.moves, segs = model.segs;
+    var n = Math.max(1, stations.length);
+    var PAD_L = 34, PAD_R = 40, TOP = 28, ROW = 46, BOT = 30;
+    var innerW = Math.max(238, (n - 1) * 104);
+    var W = innerW + PAD_L + PAD_R;
+    var xs = {};
+    if (n === 1) xs[stations[0] || ""] = PAD_L + innerW / 2;
+    else stations.forEach(function (st, i) { xs[st] = PAD_L + innerW * i / (n - 1); });
+    var g = [];
+    stations.forEach(function (st, i) {
+      var anchor = n === 1 ? "middle" : (i === 0 ? "start" : (i === n - 1 ? "end" : "middle"));
+      g.push('<text class="dg-st" x="' + xs[st] + '" y="14" text-anchor="' + anchor + '">' + dgEsc(st || "부산") + "</text>");
+    });
+
+    /* 한 역 안에서만 움직인 다이아(입환·비상 대기) — 세로 시간선 */
+    if (!moves.length) {
+      var evs = [];
+      segs.forEach(function (sg) { sg.forEach(function (e) { if (e.t1 && e.t2) evs.push(e); }); });
+      if (!evs.length) return '<svg class="dg-svg" viewBox="0 0 ' + W + ' 76" width="' + W + '" height="76">' + g.join("") + "</svg>";
+      var y = TOP, H0 = TOP;
+      var cx = xs[stations[0] || ""] != null ? xs[stations[0] || ""] : PAD_L + innerW / 2;
+      evs.forEach(function (e) {
+        var y1 = y, y2 = y + 42;
+        var x = (xs[e.station] != null) ? xs[e.station] : cx;
+        g.push('<line class="dg-c" x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + y2 + '"/>');
+        g.push('<line class="dg-tick" x1="' + (x - 8) + '" y1="' + y1 + '" x2="' + (x + 8) + '" y2="' + y1 + '"/>');
+        g.push('<line class="dg-tick" x1="' + (x - 8) + '" y1="' + y2 + '" x2="' + (x + 8) + '" y2="' + y2 + '"/>');
+        var mk = dgMarker(e.kind, x, (y1 + y2) / 2);
+        if (mk) g.push(mk);
+        var timesLeft = (x - 74) >= 0;
+        var tx = timesLeft ? (x - 17) : (x + 17);
+        var tanc = timesLeft ? "end" : "start";
+        var kx = timesLeft ? (x + 17) : (x - 17);
+        var kanc = timesLeft ? "start" : "end";
+        var kw = 0;
+        for (var ci = 0; ci < e.kind.length; ci++) kw += (e.kind.charCodeAt(ci) < 128 ? 6 : 10.5);
+        if (kanc === "start" && kx + kw > W - 4) { kx = W - 4; kanc = "end"; }
+        g.push('<text class="dg-tm" x="' + tx + '" y="' + (y1 + 3) + '" text-anchor="' + tanc + '">' + dgEsc(e.t1) + "</text>");
+        g.push('<text class="dg-tm" x="' + tx + '" y="' + (y2 + 3) + '" text-anchor="' + tanc + '">' + dgEsc(e.t2) + "</text>");
+        g.push('<text class="dg-kd" x="' + kx + '" y="' + ((y1 + y2) / 2 + 4) + '" text-anchor="' + kanc + '">' + dgEsc(e.kind) + "</text>");
+        y = y2 + 18;
+        H0 = y;
+      });
+      var H1 = H0 + BOT;
+      return '<svg class="dg-svg" viewBox="0 0 ' + W + ' ' + H1 + '" width="' + W + '" height="' + H1 + '" role="img" aria-label="승무행로 다이어그램">' + g.join("") + "</svg>";
+    }
+
+    var ys = [];
+    moves.forEach(function (m, i) {
+      if (i === 0) { ys.push(TOP); return; }
+      var wait = dgSpan(moves[i - 1].t2, m.t1);
+      ys.push(ys[i - 1] + ROW + 14 + Math.min(46, Math.max(0, wait) * 0.4));
+    });
+
+    moves.forEach(function (m, i) {
+      var y = ys[i], x1 = xs[m.from], x2 = xs[m.to];
+      if (x1 == null || x2 == null) return;
+      var dir = x2 >= x1 ? 1 : -1;
+      if (m.kind === "편승") {
+        g.push('<line class="dgl" x1="' + x1 + '" y1="' + (y - 2.6) + '" x2="' + x2 + '" y2="' + (y - 2.6) + '"/>');
+        g.push('<line class="dgl" x1="' + x1 + '" y1="' + (y + 2.6) + '" x2="' + x2 + '" y2="' + (y + 2.6) + '"/>');
+      } else {
+        g.push('<line class="dgl' + ((m.kind === "입고운전" || m.kind === "출고운전" || m.kind === "승무지도") ? " dash" : "") + '" x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '"/>');
+      }
+      var lbl = (m.kind === "편승") ? "(" + m.train + ")" : m.train;
+      if (lbl && lbl !== "()") g.push('<text class="dg-tn" x="' + ((x1 + x2) / 2) + '" y="' + (y - 8) + '" text-anchor="middle">' + dgEsc(lbl) + "</text>");
+      g.push('<text class="dg-tm" x="' + (x1 + dir * 4) + '" y="' + (y + 14) + '" text-anchor="' + (dir > 0 ? "start" : "end") + '">' + dgEsc(m.t1) + "</text>");
+      g.push('<text class="dg-tm" x="' + (x2 - dir * 4) + '" y="' + (y + 14) + '" text-anchor="' + (dir > 0 ? "end" : "start") + '">' + dgEsc(m.t2) + "</text>");
+      g.push('<line class="dg-tick" x1="' + x1 + '" y1="' + (y - 5) + '" x2="' + x1 + '" y2="' + (y + 5) + '"/>');
+      g.push('<line class="dg-tick" x1="' + x2 + '" y1="' + (y - 5) + '" x2="' + x2 + '" y2="' + (y + 5) + '"/>');
+    });
+
+    for (var i = 1; i < moves.length; i++) {
+      var p = moves[i - 1], c = moves[i];
+      var xa = xs[p.to], xb = xs[c.from], ya = ys[i - 1], yb = ys[i];
+      if (xa === xb) {
+        g.push('<line class="dg-c" x1="' + xa + '" y1="' + (ya + 5) + '" x2="' + xa + '" y2="' + (yb - 6) + '"/>');
+      } else {
+        var ym = ya + (yb - ya) * 0.55;
+        g.push('<path class="dg-c" d="M' + xa + " " + (ya + 5) + "V" + ym + "H" + xb + "V" + (yb - 6) + '"/>');
+      }
+      var midY = (ya + yb) / 2;
+      var marked = [];
+      segs[i].forEach(function (e) {
+        if (e.kind !== "입환" && e.kind !== "감시" && e.kind !== "비상") return;
+        var mx = (xs[e.station] != null) ? xs[e.station] : xa;
+        if (marked.indexOf(mx) >= 0) return;
+        marked.push(mx);
+        g.push(dgMarker(e.kind, mx, midY));
+      });
+      var wmin = dgSpan(p.t2, c.t1);
+      if (wmin >= 25) {
+        var lx, anc;
+        if (xa === xb) {
+          if (xa > W - 64) { lx = xa - 9; anc = "end"; } else { lx = xa + 9; anc = "start"; }
+        } else { lx = (xa + xb) / 2; anc = "middle"; }
+        g.push('<text class="dg-wt" x="' + lx + '" y="' + (midY + 4) + '" text-anchor="' + anc + '">' + dgEsc("대기 " + dgHM(wmin)) + "</text>");
+      }
+    }
+
+    (segs[0] || []).forEach(function (e) {
+      if (e.kind !== "입환" && e.kind !== "감시" && e.kind !== "비상") return;
+      var x0 = (xs[e.station] != null) ? xs[e.station] : xs[moves[0].from];
+      g.push(dgMarker(e.kind, x0, ys[0] - 14));
+    });
+    var lastSeg = segs[moves.length] || [];
+    lastSeg.forEach(function (e) {
+      if (e.kind !== "입환" && e.kind !== "감시" && e.kind !== "비상") return;
+      var xl = (xs[e.station] != null) ? xs[e.station] : xs[moves[moves.length - 1].to];
+      g.push(dgMarker(e.kind, xl, ys[ys.length - 1] + 26));
+    });
+
+    var H = ys[ys.length - 1] + BOT + (lastSeg.length ? 10 : 0);
+    return '<svg class="dg-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="승무행로 다이어그램">' + g.join("") + "</svg>";
+  }
+
+  /* 다이아 사업거리 — 상세 스텝(승무지도 동승 포함)에서 계산 */
+  function dgKmOf(dia) {
+    if (window.DIA_KM_MAP && window.DIA_KM_MAP[dia] != null) return window.DIA_KM_MAP[dia];
+    var steps = DIA_STEPS[dia] || [];
+    var sum = 0;
+    steps.forEach(function (s) {
+      if (s[0] === "운전" || s[0] === "출고운전" || s[0] === "입고운전" || s[0] === "승무지도") sum += segKm(s[2], s[4]);
+    });
+    return Math.round(sum * 10) / 10;
+  }
+
+  /* 승무 / 비승무 / 근무·야간·거리 집계 (원본 행로표 산식) */
+  function dgTableHTML(dia, day) {
+    var steps = DIA_STEPS[dia] || [];
+    var acc = { drv: 0, pass: 0, watch: 0, pre: 0, post: 0 };
+    var night = 0, bind = 0, rest = 0;
+    steps.forEach(function (s) {
+      var a = dgMin(s[3]), b = dgMin(s[5]);
+      if (isNaN(a) || isNaN(b)) return;
+      var d = dgSpan(s[3], s[5]);
+      var k = s[0];
+      if (k === "휴게") { rest += d; return; }
+      bind += d;
+      night += dgNight(a, d);
+      if (k === "운전" || k === "입환" || k === "출고운전" || k === "입고운전") acc.drv += d;
+      else if (k === "편승" || k === "도보" || k === "승무지도") acc.pass += d;
+      else if (k === "감시") acc.watch += d;
+      else if (k === "준비" || k === "편승준비" || k === "출고준비") acc.pre += d;
+      else if (k === "정리" || k === "편승정리" || k === "입고정리") acc.post += d;
+    });
+    var workMin = (day && day.hrs) ? dgMin(day.hrs) : NaN;
+    if (isNaN(workMin)) workMin = bind;
+    var waitMin = Math.max(0, workMin - (acc.drv + acc.pass + acc.watch + acc.pre + acc.post));
+    var km = (day && day.km != null) ? day.km : dgKmOf(dia);
+    var cells = [
+      ["운전", acc.drv], ["편승계", acc.pass], ["감시계", acc.watch],
+      ["준비계", acc.pre], ["정리계", acc.post], ["승계대기", waitMin]
+    ];
+    var heads = ["운전", "편승<br>계", "감시<br>계", "준비<br>계", "정리<br>계", "승계<br>대기"];
+    var html = '<table class="dg-t"><thead><tr><th colspan="3" class="g1">승무</th><th colspan="3" class="g2">비승무</th></tr><tr>';
+    heads.forEach(function (h) { html += "<th>" + h + "</th>"; });
+    html += "</tr></thead><tbody><tr>";
+    cells.forEach(function (c) {
+      html += '<td' + (c[1] ? "" : ' class="dg0"') + ">" + dgHM(c[1]) + "</td>";
+    });
+    html += "</tr></tbody></table>";
+    html += '<div class="dg-pills">' +
+      '<span class="dg-pill"><span>근무</span>' + dgHM(workMin) + "</span>" +
+      '<span class="dg-pill"><span>야간</span>' + dgHM(night) + "</span>" +
+      '<span class="dg-pill"><span>거리</span>' + (km == null ? "-" : Number(km).toFixed(1) + " km") + "</span>" +
+      (rest ? '<span class="dg-pill"><span>휴게</span>' + dgHM(rest) + "</span>" : "") +
+      "</div>";
+    return html;
+  }
+
+  function dgRender() {
+    if (!dgCur) return;
+    var dia = dgCur.dia;
+    var steps = DIA_STEPS[dia] || [];
+    var day = null;
+    for (var i = 0; i < DATA.length; i++) { if (DATA[i].dia === dia) { day = DATA[i]; break; } }
+
+    var sub = "";
+    if (dgCur.d || dgCur.dstr) {
+      var wd = "";
+      if (dgCur.dstr && dgCur.dstr.length === 10) {
+        wd = " (" + WDAYS[new Date(+dgCur.dstr.slice(0, 4), +dgCur.dstr.slice(5, 7) - 1, +dgCur.dstr.slice(8, 10)).getDay()] + ")";
+      } else if (dgCur.d) {
+        wd = " (" + WDAYS[weekday(dgCur.d)] + ")";
+      }
+      sub += diaDateLabel(dgCur.d, dgCur.dstr) + wd + " · ";
+    }
+    sub += dia;
+    document.getElementById("dg-sub").textContent = sub;
+
+    var rows = [];
+    function frow(k, v) { return '<div class="dg-frow"><span>' + k + "</span><b>" + dgEsc(v) + "</b></div>"; }
+    rows.push(frow("다이아", dia));
+    rows.push(frow("승무사무소", "부고승소"));
+    rows.push(frow("지역사무소", "부산지역"));
+    rows.push(frow("승무대상", "기관사 1인승"));
+    if (day && day.st) rows.push(frow("출무", day.st));
+    if (day && day.en) rows.push(frow("퇴근", day.en + (hasNextDayEnd(day) ? " +1일" : "")));
+    document.getElementById("dg-form").innerHTML = rows.join("");
+
+    document.getElementById("dg-chart").innerHTML = steps.length
+      ? dgSVG(steps)
+      : '<p class="dg-empty">이 다이아는 XRois에 행로 스텝이 없어요.</p>';
+    document.getElementById("dg-table").innerHTML = steps.length ? dgTableHTML(dia, day) : "";
+  }
+
+  function dgOpen(dia, dNum, dstr) {
+    dgCur = { dia: dia, d: dNum || null, dstr: dstr || null };
+    dgRender();
+    dgBg.classList.add("on");
+  }
+  function dgClose() { dgBg.classList.remove("on"); }
+
+  document.getElementById("dg-close").addEventListener("click", dgClose);
+  dgBg.addEventListener("click", function (e) { if (e.target === dgBg) dgClose(); });
+  document.getElementById("dg-to-table").addEventListener("click", function () {
+    if (!dgCur) return;
+    var c = { dia: dgCur.dia, d: dgCur.d, dstr: dgCur.dstr };
+    dgClose();
+    openDiaModal(c.dia, c.d, c.dstr);
+  });
+  document.getElementById("m-to-diagram").addEventListener("click", function () {
+    if (!diaCtx) return;
+    var c = { dia: diaCtx.dia, d: diaCtx.d, dstr: diaCtx.dstr };
+    closeDiaModal();
+    dgOpen(c.dia, c.d, c.dstr);
+  });
+
+  var trnModalBg = document.getElementById("train-modal");
+  function parseSec(tm) {
+    var p = tm.split(":");
+    return (+p[0]) * 3600 + (+p[1]) * 60 + (+(p[2] || 0));
+  }
+  function openTrainModal(trn, fromSt, toSt) {
+    var info = window.TRAIN_STOPS && window.TRAIN_STOPS[trn];
+    if (!info) return;
+    document.getElementById("tm-title").textContent = "KTX " + trn + "열차 정차역";
+    document.getElementById("tm-sub").textContent = info.l + " · 총 " + info.s.length + "개 역 정차" + (fromSt && toSt ? " (" + fromSt + "→" + toSt + ")" : "");
+    var rows = "<thead><tr><th>순번</th><th>정차역</th><th>시각</th><th>구분</th></tr></thead><tbody>";
+    var inSeg = false;
+    info.s.forEach(function (pair, i) {
+      var st = pair[0], tm = pair[1];
+      if (fromSt && st === fromSt) inSeg = true;
+      var cls = inSeg ? "drv" : "";
+      if (toSt && st === toSt) inSeg = false;
+      var role = i === 0 ? "시발" : (i === info.s.length - 1 ? "종착" : "정차");
+      rows += '<tr class="' + cls + '"><td>' + (i + 1) + '</td><td class="knd">' + st + '</td><td>' + tm + '</td><td>' + role + '</td></tr>';
+    });
+    rows += "</tbody>";
+    document.getElementById("tmtbl").innerHTML = rows;
+    trnModalBg.classList.add("on");
+  }
+  function closeTrainModal() { trnModalBg.classList.remove("on"); }
+  document.getElementById("tm-close").addEventListener("click", closeTrainModal);
+  trnModalBg.addEventListener("click", function (e) { if (e.target === trnModalBg) closeTrainModal(); });
+  document.getElementById("mtbl").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-trn]");
+    if (b) openTrainModal(b.dataset.trn, b.dataset.from, b.dataset.to);
+  });
+
+  function closeDiaModal() { modalBg.classList.remove("on"); }
+  document.getElementById("m-close").addEventListener("click", closeDiaModal);
+  modalBg.addEventListener("click", function (e) { if (e.target === modalBg) closeDiaModal(); });
+
+  panel.addEventListener("click", function (e) {
+    var dg = e.target.closest("[data-open-diagram]");
+    if (dg) { dgOpen(dg.dataset.openDiagram, +dg.dataset.openD); return; }
+    var b = e.target.closest("[data-open-dia]");
+    if (b) openDiaModal(b.dataset.openDia, +b.dataset.openD);
+  });
+
+  function renderTable() {
+    var html = "<thead><tr><th>사업일자</th><th>다이아번호</th><th>대표열번1</th><th>대표열번2</th><th>출근시각</th><th>퇴근시각</th><th>휴일</th></tr></thead><tbody>";
+    var todayD = getKstDay();
+    DATA.forEach(function (day) {
+      var dow = (new Date(2026, 11, day.d)).getDay();
+      var dCls = dow === 6 ? "sat" : (dow === 0 ? "sun" : "");
+      var dTxt = "12." + String(day.d).padStart(2, "0") + "(" + WDAYS[dow] + ")";
+      var isHoliday = (day.t === "off" || !!day.sub || !!day.origOff);
+      var hyTxt = isHoliday ? "Y" : "N";
+      var hyCls = isHoliday ? "hy" : "hn";
+      var trCls = (day.d === todayD) ? "is-today" : "";
+
+      if (day.t === "leave") {
+        html += '<tr class="' + trCls + '"><td class="' + dCls + '">' + dTxt + '</td><td colspan="5" style="color:var(--lv-fg);font-weight:800">유급 가족돌봄휴가(추가1일)</td><td class="' + hyCls + '">' + hyTxt + '</td></tr>';
+        return;
+      }
+      var diaCell = "";
+      var t1 = "", t2 = "", st = "", en = "";
+      if (day.t === "work") {
+        diaCell = '<button type="button" class="dia-lnk" data-tdia="' + day.dia + '" data-td="' + day.d + '">' + day.dia + "</button>";
+        var trs = trainsOf(day);
+        t1 = trs[0] || "";
+        t2 = trs.length > 1 ? trs[trs.length - 1] : "";
+        st = day.st || "";
+        en = day.en || "";
+      } else if (day.t === "close") {
+        var prev = DATA[day.d - 2];
+        if (prev && prev.t === "work") {
+          diaCell = '<button type="button" class="dia-lnk" data-tdia="' + prev.dia + '" data-td="' + day.d + '">~(' + prev.dia + ")</button>";
+          var ptrs = trainsOf(prev);
+          t1 = ptrs[0] || "";
+          t2 = ptrs.length > 1 ? ptrs[ptrs.length - 1] : "";
+          st = prev.st || "";
+          en = prev.en || "";
+        } else {
+          diaCell = "~";
+        }
+      } else {
+        diaCell = "S";
+      }
+      html += '<tr class="' + trCls + '"><td class="' + dCls + '">' + dTxt + "</td><td>" + diaCell + "</td><td>" + t1 + "</td><td>" + t2 + "</td><td>" + st + "</td><td>" + en + '</td><td class="' + hyCls + '">' + hyTxt + "</td></tr>";
+    });
+    html += "</tbody>";
+    document.getElementById("ktbl").innerHTML = html;
+  }
+
+  /* 명세서: 실제 승무를 마친 근무만 집계 (한국시간 기준) */
+  function renderSpec() {
+    var totMin = 0, totKm = 0, holMin = 0, holCnt = 0, workDone = 0;
+    var kst = new Date(Date.now() + 9 * 3600 * 1000);
+    var nowY = kst.getUTCFullYear(), nowM = kst.getUTCMonth() + 1, nowD = kst.getUTCDate();
+    var nowMin = kst.getUTCHours() * 60 + kst.getUTCMinutes();
+    var curYm = nowY * 100 + nowM, viewYm = YEAR * 100 + MONTH;
+    var toMin = function (t) { var p = String(t || "").split(":"); return (+p[0] || 0) * 60 + (+p[1] || 0); };
+    var isDone = function (day) {
+      if (day.t !== "work") return false;
+      if (viewYm < curYm) return true;
+      if (viewYm > curYm) return false;
+      var endsNext = hasNextDayEnd(day);
+      if (day.d < nowD) {
+        if (!endsNext) return true;
+        if (nowD > day.d + 1) return true;
+        if (nowD === day.d + 1) return nowMin >= toMin(day.en);
+        return false;
+      }
+      if (day.d > nowD) return false;
+      if (endsNext) return false;
+      return nowMin >= toMin(day.en);
+    };
+    var rows = "<thead><tr><th>사업일자</th><th>다이아번호</th><th>시간</th><th>거리</th><th>휴일</th></tr></thead><tbody>";
+    DATA.forEach(function (day) {
+      var dTxt = "12." + String(day.d).padStart(2, "0");
+      var isHolRow = (day.t === "off" || !!day.sub);
+      var trCls = isHolRow ? "is-hol" : "";
+      if (day.t === "leave") {
+        rows += '<tr><td>' + dTxt + '</td><td style="color:var(--lv-fg);font-weight:800">유급 가족돌봄휴가(추가1일)</td><td></td><td>0</td><td></td></tr>';
+        return;
+      }
+      if (day.t === "work") {
+        var done = isDone(day);
+        var diaLbl = (day.sub ? "휴 " : "") + day.dia;
+        var diaBtn = '<button type="button" class="dia-lnk" data-tdia="' + day.dia + '" data-td="' + day.d + '">' + diaLbl + "</button>";
+        if (done) {
+          var p = day.hrs.split(":");
+          var m = (+p[0]) * 60 + (+p[1]);
+          totMin += m;
+          totKm += day.km;
+          workDone++;
+          if (day.sub) { holMin += m; holCnt++; }
+          var kmStr = day.km > 0 ? day.km.toFixed(1) : "0";
+          var holStr = day.sub ? day.hrs : "";
+          rows += '<tr class="' + trCls + '"><td>' + dTxt + "</td><td>" + diaBtn + "</td><td>" + day.hrs + "</td><td>" + kmStr + "</td><td>" + holStr + "</td></tr>";
+        } else {
+          rows += '<tr class="' + trCls + '"><td>' + dTxt + "</td><td>" + diaBtn + "</td><td></td><td>0</td><td></td></tr>";
+        }
+      } else if (day.t === "close") {
+        rows += '<tr><td>' + dTxt + '</td><td>~</td><td></td><td>0</td><td></td></tr>';
+      } else {
+        rows += '<tr class="is-hol"><td>' + dTxt + '</td><td>S</td><td></td><td>0</td><td></td></tr>';
+      }
+    });
+    var fmtMin = function (t) { return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+    rows += "</tbody><tfoot><tr><td>합계</td><td>사업 " + workDone + "일</td><td>" + fmtMin(totMin) + "</td><td>" + totKm.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "</td><td>" + fmtMin(holMin) + "</td></tr></tfoot>";
+    document.getElementById("stbl").innerHTML = rows;
+    document.getElementById("spec-head").innerHTML = '<span>개인근무명세서 · 부고승소</span><span>휴일근무 <b>' + holCnt + '일 (' + fmtMin(holMin) + ')</b></span>';
+  }
+
+  function bindDiaClick(el) {
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-tdia]");
+      if (b) openDiaModal(b.dataset.tdia, +b.dataset.td);
+    });
+  }
+  bindDiaClick(document.getElementById("ktbl"));
+  bindDiaClick(document.getElementById("stbl"));
+
+  /* ══════════ 승무표 (부고승소 전체 승무근무표 · 동료검색) ══════════ */
+  var R = window.ROSTER || { days: {}, crews: [] };
+  var ROSTER_COLORS = ["#22c55e", "#f97316", "#a855f7", "#ec4899", "#14b8a6", "#eab308"];
+  var MAX_PICK = 6;
+  var K_COLS = "roster_cols_2026_12", K_DAY = "roster_day_2026_12";
+  var rosterView = document.getElementById("roster-view");
+  var rtBody = document.getElementById("rt-body");
+  var rtChips = document.getElementById("rt-chips");
+  var rtDayBtn = document.getElementById("rt-day");
+  var rtDayTx = rtDayBtn.querySelector(".rt-tx");
+  var rtSrc = document.getElementById("rt-src");
+  var calModal = document.getElementById("cal-modal");
+  var calGrid = document.getElementById("cal-grid");
+  var calYmEl = document.getElementById("cal-ym");
+  var calPrev = document.getElementById("cal-prev");
+  var calNext = document.getElementById("cal-next");
+  var crewModal = document.getElementById("crew-modal");
+  var picked = [];
+  var R_BASE_MONTH = (R && R.month) ? String(R.month) : "2026-12";
+  var rtDay = R_BASE_MONTH + "-04";
+  var calYm = R_BASE_MONTH;
+
+  function crewInfo(key) {
+    var list = R.crews || [];
+    for (var i = 0; i < list.length; i++) if (list[i][0] === key) return { key: list[i][0], sub: list[i][1], n: list[i][2] };
+    return null;
+  }
+  function crewLabel(key) { return crewDisplay(key); }
+  function rowKey(dia, name) { return name; }
+  function monthKeys() {
+    var out = [R_BASE_MONTH];
+    var hist = R.history || {};
+    Object.keys(hist).forEach(function (m) { if (out.indexOf(m) < 0) out.push(m); });
+    out.sort();
+    return out;
+  }
+  function daysOf(ym) {
+    if (ym === R_BASE_MONTH) return (R.days || {});
+    return ((R.history || {})[ym]) || {};
+  }
+  function hasDay(dstr) {
+    if (!dstr || dstr.length !== 10 || dstr.charAt(4) !== "-") return false;
+    return !!daysOf(dstr.slice(0, 7))[dstr.slice(8, 10)];
+  }
+  function allDayKeys() {
+    var arr = [];
+    monthKeys().forEach(function (ym) {
+      var dd = daysOf(ym);
+      Object.keys(dd).forEach(function (k) { if (dd[k]) arr.push(ym + "-" + k); });
+    });
+    arr.sort();
+    return arr;
+  }
+  function parseRows(d) {
+    var s = "";
+    if (typeof d === "string" && d.length === 10 && d.charAt(4) === "-") {
+      s = hasDay(d) ? daysOf(d.slice(0, 7))[d.slice(8, 10)] : "";
+    } else {
+      s = (R.days || {})[d] || "";
+    }
+    if (!s) return [];
+    return s.split(";").map(function (row) {
+      var p = row.split(",");
+      return { dia: p[0] || "", t1: p[1] || "", t2: p[2] || "", st: p[3] || "", en: p[4] || "", names: (p[5] || "").split(" ").filter(Boolean) };
+    });
+  }
+  function hhmm(v) { return (v && v.length === 4) ? (v.slice(0, 2) + ":" + v.slice(2)) : (v || "–"); }
+  function hexRgb(h) {
+    var n = parseInt(h.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function tint(h, a) { var c = hexRgb(h); return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
+  function pickIndex(key) { for (var i = 0; i < picked.length; i++) if (picked[i] === key) return i; return -1; }
+
+  function loadRosterPrefs() {
+    try {
+      var raw = localStorage.getItem(K_COLS);
+      var gm = R.givenMap || {};
+      if (raw) {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          var next = [];
+          arr.forEach(function (k) {
+            if (typeof k !== "string") return;
+            var mk = gm[k] || k;
+            if (crewInfo(mk) && next.indexOf(mk) < 0) next.push(mk);
+          });
+          picked = next.slice(0, MAX_PICK);
+        }
+      }
+    } catch (e) { picked = []; }
+    try {
+      var sd = localStorage.getItem(K_DAY);
+      if (sd && /^\d{4}-\d{2}-\d{2}$/.test(sd) && hasDay(sd)) rtDay = sd;
+      else if (sd && /^\d{1,2}$/.test(sd)) {
+        var lg = R_BASE_MONTH + "-" + (sd.length < 2 ? "0" + sd : sd);
+        if (hasDay(lg)) rtDay = lg;
+      }
+    } catch (e) {}
+  }
+  function savePicked() { try { localStorage.setItem(K_COLS, JSON.stringify(picked)); } catch (e) {} }
+  function saveDay() { try { localStorage.setItem(K_DAY, rtDay); } catch (e) {} }
+
+  function renderChips() {
+    var html = picked.map(function (k) {
+      var idx = pickIndex(k), c = ROSTER_COLORS[idx] || ROSTER_COLORS[0];
+      return '<span class="rt-chip" style="border-color:' + c + ';color:' + c + '"><b>' + crewLabel(k) + '</b>' +
+             '<button type="button" data-unpick="' + k + '" aria-label="' + k + ' 삭제">✕</button></span>';
+    }).join("");
+    if (!picked.length) html = '<span style="font-size:11px;font-weight:700;color:var(--tx3)">동료검색으로 최대 6명까지 색으로 표시할 수 있어요</span>';
+    html += '<span class="rt-count">최대 6명 (' + picked.length + '/6)</span>';
+    rtChips.innerHTML = html;
+  }
+
+  function pickIdxFor(nm) {
+    var i = pickIndex(nm);
+    if (i >= 0) return i;
+    if (nm.charAt(0) === "*" && nm.length > 1) {
+      var base = nm.slice(1);
+      for (var j = 0; j < picked.length; j++) {
+        var p = picked[j];
+        if (p.length > base.length && p.slice(-base.length) === base) return j;
+      }
+    }
+    return -1;
+  }
+  function isMeName(nm) { return matchName(activePerson, nm); }
+  function renderRoster() {
+    var rows = parseRows(rtDay);
+    var html = "";
+    rows.forEach(function (r) {
+      var me = r.names.some(isMeName);
+      var hit = null, hitIdx = -1;
+      r.names.forEach(function (n) {
+        var i = pickIdxFor(n);
+        if (i >= 0 && hitIdx < 0) { hit = n; hitIdx = i; }
+      });
+      var c = hitIdx >= 0 ? ROSTER_COLORS[hitIdx] : "";
+      var st = me ? ' style="--rc:#2563eb"' : (c ? ' style="--rc:' + c + ';background:' + tint(c, 0.12) + '"' : "");
+      var cls = "rt-row" + (me ? " me" : (c ? " pick" : ""));
+      var hasStep = !!(DIA_STEPS && DIA_STEPS[r.dia]);
+      var crewHtml = r.names.map(function (n) {
+        var i = pickIdxFor(n);
+        if (i >= 0) return '<span class="nm pill" style="background:' + ROSTER_COLORS[i] + '">' + n + '</span>';
+        return '<span class="nm">' + n + '</span>';
+      }).join("");
+      function rtTrCell(tr) {
+        if (!tr) return "–";
+        if (window.TRAIN_STOPS && window.TRAIN_STOPS[tr]) return '<button type="button" class="rt-trn" data-rtr="' + tr + '">' + tr + '</button>';
+        return tr;
+      }
+      html += '<div class="' + cls + '"' + st + '>' +
+                '<button type="button" class="dia' + (hasStep ? " link" : "") + '" data-rdia="' + r.dia + '">' + r.dia + '</button>' +
+                '<i>' + rtTrCell(r.t1) + '</i>' +
+                '<i class="tm">' + hhmm(r.st) + '</i>' +
+                '<i>' + rtTrCell(r.t2) + '</i>' +
+                '<i class="tm">' + hhmm(r.en) + '</i>' +
+                '<span class="crew">' + crewHtml + '</span>' +
+              '</div>';
+    });
+    rtBody.innerHTML = html || '<div class="rt-empty">이 날짜의 승무근무표가 없습니다.</div>';
+    document.getElementById("rt-total").textContent = "총 " + rows.length + "건";
+    rtSrc.textContent = "XRois 승무근무표현황 · " + rtDay.slice(0, 4) + "." + rtDay.slice(5, 7);
+    renderChips();
+  }
+
+  function fmtDayTx(d) { return d.slice(2, 4) + "." + d.slice(5, 7) + "." + d.slice(8, 10); }
+  function updateArrows() {
+    var arr = allDayKeys(), i = arr.indexOf(rtDay);
+    document.getElementById("rt-prev").disabled = (i <= 0);
+    document.getElementById("rt-next").disabled = (i < 0 || i >= arr.length - 1);
+  }
+  function setDay(dstr) {
+    if (!hasDay(dstr)) return;
+    rtDay = dstr;
+    rtDayTx.textContent = fmtDayTx(dstr);
+    saveDay();
+    renderRoster();
+    updateArrows();
+  }
+  function stepDay(delta) {
+    var arr = allDayKeys();
+    var i = arr.indexOf(rtDay);
+    if (i < 0) { if (arr.length) setDay(arr[arr.length - 1]); return; }
+    var j = i + delta;
+    if (j < 0 || j >= arr.length) return;
+    setDay(arr[j]);
+  }
+
+  function renderCal() {
+    var ms = monthKeys(), i = ms.indexOf(calYm);
+    if (i < 0) { calYm = ms[0]; i = 0; }
+    calYmEl.textContent = calYm.slice(0, 4) + "년 " + parseInt(calYm.slice(5, 7), 10) + "월";
+    calPrev.disabled = (i <= 0);
+    calNext.disabled = (i >= ms.length - 1);
+    var y = +calYm.slice(0, 4), m = +calYm.slice(5, 7);
+    var first = new Date(y, m - 1, 1).getDay(), last = new Date(y, m, 0).getDate();
+    var html = "";
+    ["일", "월", "화", "수", "목", "금", "토"].forEach(function (w, wi) {
+      html += '<div class="cal-wd' + (wi === 0 ? " sun" : (wi === 6 ? " sat" : "")) + '">' + w + "</div>";
+    });
+    for (var b = 0; b < first; b++) html += '<div class="cal-d out"></div>';
+    var dd = daysOf(calYm);
+    for (var d = 1; d <= last; d++) {
+      var k = (d < 10 ? "0" + d : "" + d);
+      var ds = calYm + "-" + k;
+      var ok = !!dd[k];
+      var dow = new Date(y, m - 1, d).getDay();
+      html += '<div class="cal-d' + (ok ? " has" : "") + (dow === 0 ? " sun" : (dow === 6 ? " sat" : "")) +
+              (ds === rtDay ? " sel" : "") + '" data-cal="' + ds + '"' + (ok ? ' role="button" tabindex="0"' : "") + '>' + d + "</div>";
+    }
+    calGrid.innerHTML = html;
+  }
+  function openCal() { calYm = rtDay.slice(0, 7); renderCal(); calModal.classList.add("on"); }
+  function closeCal() { calModal.classList.remove("on"); }
+  function shiftCal(n) {
+    var ms = monthKeys(), i = ms.indexOf(calYm) + n;
+    if (i < 0 || i >= ms.length) return;
+    calYm = ms[i];
+    renderCal();
+  }
+
+  var cmQuery = "";
+  function renderCrewModal() {
+    var q = cmQuery.trim();
+    var list = (R.crews || []).filter(function (c) { return !q || c[0].indexOf(q) >= 0 || (c[1] || "").indexOf(q) >= 0; });
+    document.getElementById("c-sub").textContent = "부고승소 승무원 · 선택 " + picked.length + "/6";
+    document.getElementById("c-list").innerHTML = list.map(function (c) {
+      var key = c[0], i = pickIndex(key);
+      var col = i >= 0 ? ROSTER_COLORS[i] : "transparent";
+      return '<button type="button" class="cm-item' + (i >= 0 ? " on" : "") + '" data-crew="' + key + '">' +
+               '<span class="cm-dot" style="background:' + (i >= 0 ? col : "transparent") + ';border-color:' + (i >= 0 ? col : "var(--line)") + '"></span>' +
+               '<span class="cm-nm">' + key + '</span>' +
+               (c[1] ? '<span class="cm-sub">' + c[1] + '</span>' : '') +
+             '</button>';
+    }).join("") || '<div class="rt-empty">해당 이름이 없습니다.</div>';
+    document.getElementById("c-note").textContent = (window.__uyNote || "") +
+      "선택한 동료는 승무표에서 각자 다른 색으로 표시되고, 최대 6명까지 저장돼 다시 열어도 유지됩니다.";
+  }
+  function togglePick(key) {
+    var i = pickIndex(key);
+    var warn = document.getElementById("c-warn");
+    if (i >= 0) { picked.splice(i, 1); warn.classList.remove("on"); }
+    else {
+      if (picked.length >= MAX_PICK) { warn.classList.add("on"); return; }
+      picked.push(key); warn.classList.remove("on");
+    }
+    savePicked(); renderCrewModal(); renderRoster();
+  }
+  function openCrewModal() { cmQuery = ""; document.getElementById("c-q").value = ""; document.getElementById("c-warn").classList.remove("on"); renderCrewModal(); crewModal.classList.add("on"); }
+  function closeCrewModal() { crewModal.classList.remove("on"); }
+
+  loadRosterPrefs();
+  rtDayTx.textContent = fmtDayTx(rtDay);
+  updateArrows();
+  (function initUyNote() {
+    var uy = crewInfo("장우영");
+    window.__uyNote = uy ? "우영은 장우영(본소)만 검색됩니다 — 대구사업조 손우영은 검색 목록에서 제외했습니다. " : "";
+  })();
+
+  document.getElementById("rt-prev").addEventListener("click", function () { stepDay(-1); });
+  document.getElementById("rt-next").addEventListener("click", function () { stepDay(1); });
+  rtDayBtn.addEventListener("click", openCal);
+  document.getElementById("cal-close").addEventListener("click", closeCal);
+  calModal.addEventListener("click", function (e) { if (e.target === calModal) closeCal(); });
+  calPrev.addEventListener("click", function () { shiftCal(-1); });
+  calNext.addEventListener("click", function () { shiftCal(1); });
+  calGrid.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-cal]");
+    if (c && c.classList.contains("has")) { setDay(c.dataset.cal); closeCal(); }
+  });
+  document.getElementById("rt-open").addEventListener("click", openCrewModal);
+  document.getElementById("c-close").addEventListener("click", closeCrewModal);
+  crewModal.addEventListener("click", function (e) { if (e.target === crewModal) closeCrewModal(); });
+  document.getElementById("c-q").addEventListener("input", function (e) { cmQuery = e.target.value; renderCrewModal(); });
+  document.getElementById("c-list").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-crew]");
+    if (b) togglePick(b.dataset.crew);
+  });
+  rtChips.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-unpick]");
+    if (b) { togglePick(b.dataset.unpick); }
+  });
+  rtBody.addEventListener("click", function (e) {
+    var trb = e.target.closest("[data-rtr]");
+    if (trb && typeof openTrainModal === "function") { openTrainModal(trb.dataset.rtr, "", ""); return; }
+    var b = e.target.closest("[data-rdia]");
+    if (b && DIA_STEPS && DIA_STEPS[b.dataset.rdia]) openDiaModal(b.dataset.rdia, parseInt(rtDay.slice(8, 10), 10), rtDay);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".mode-sw button"), function (btn) {
+    btn.addEventListener("click", function () {
+      curMode = btn.dataset.mode;
+      Array.prototype.forEach.call(document.querySelectorAll(".mode-sw button"), function (b) {
+        b.classList.toggle("on", b === btn);
+      });
+      calLayout.style.display = (curMode === "cal") ? "" : "none";
+      if (chipsBar) chipsBar.style.display = (curMode === "cal") ? "" : "none";
+      tableView.classList.toggle("on", curMode === "tbl");
+      specView.classList.toggle("on", curMode === "spec");
+      rosterView.classList.toggle("on", curMode === "roster");
+      if (curMode === "tbl") renderTable();
+      if (curMode === "spec") renderSpec();
+      if (curMode === "roster") renderRoster();
+    });
+  });
+
+  /* ══════════ 공용: 승무원 선택 · 내 교번표 자동 생성 ══════════ */
+  var DEFAULT_CREW = "박상재";
+  var K_CREW = "bugo_selected_crew";
+  var activePerson = DEFAULT_CREW;
+
+  /* 다이아 사업거리 (XRois 값 우선, 없으면 행로 스텝에서 계산) */
+  var DIA_KM_MAP = {
+    "K5001": 834.8, "K5013": 834.8, "K5018": 834.8, "K5027": 372.6,
+    "K5028": 561.3, "K5036": 332.0, "K5039": 414.5, "K5101": 306.8,
+    "K5106": 834.8, "K5808": 184.2, "K5802": 108.0, "K5806": 96.0
+  };
+  var SEG_KM = {
+    "부산|서울": 417.4, "부산|S수서": 399.9, "부산|동대구": 124.2, "서울|동대구": 293.2,
+    "S수서|동대구": 275.7, "동대구|진주": 156.5, "동대구|마산": 103.9, "부전|영주": 244.8,
+    "동대구|포항": 78.0, "포항|부전": 135.0, "부산|부전": 10.0, "부산|가야": 5.0,
+    "가야|부전": 5.0, "동대구|울산기지": 104.1, "동대구|망양": 90.0, "망양|울산기지": 14.1,
+    "부산|광명": 395.4, "대전|오송": 35.1, "마산|대전": 240.0, "마산|진주": 52.5,
+    "서울|포항": 371.2, "오송|부산": 288.0, "강릉|포항": 190.0, "부산|부산기지": 11.0,
+    "부전|울산기지": 65.0, "가야|울산기지": 70.0, "부산기지|오송": 299.0
+  };
+  function segKm(a, b) {
+    if (!a || !b || a === b) return 0;
+    return SEG_KM[a + "|" + b] || SEG_KM[b + "|" + a] || 0;
+  }
+  function calcKmFromSteps(dia) {
+    if (window.DIA_KM_MAP && window.DIA_KM_MAP[dia] != null) return window.DIA_KM_MAP[dia];
+    if (DIA_KM_MAP[dia] != null) return DIA_KM_MAP[dia];
+    var steps = (typeof DIA_STEPS !== "undefined" && DIA_STEPS[dia]) ? DIA_STEPS[dia] : [];
+    var sum = 0;
+    steps.forEach(function (s) {
+      if (s[0] === "운전" || s[0] === "출고운전" || s[0] === "입고운전") sum += segKm(s[2], s[4]);
+    });
+    return Math.round(sum * 10) / 10;
+  }
+
+  function toMin(hhmm) {
+    if (!hhmm || String(hhmm).indexOf(":") < 0) return -1;
+    var sp = String(hhmm).split(":");
+    return (+sp[0]) * 60 + (+sp[1]);
+  }
+  function fmtHHMM(v) {
+    var s = String(v == null ? "" : v);
+    if (s.indexOf(":") >= 0) return s;
+    if (s.length === 4) return s.slice(0, 2) + ":" + s.slice(2);
+    return s;
+  }
+  function calcHrsFromSteps(dia, st, en) {
+    var steps = (typeof DIA_STEPS !== "undefined" && DIA_STEPS[dia]) ? DIA_STEPS[dia] : [];
+    var tot = 0;
+    steps.forEach(function (s) {
+      if (s[0] === "휴게") return;
+      var a = toMin(s[3]), b = toMin(s[5]);
+      if (a >= 0 && b >= 0) {
+        var df = b - a;
+        if (df < 0) df += 1440;
+        tot += df;
+      }
+    });
+    if (tot > 0) return String(Math.floor(tot / 60)).padStart(2, "0") + ":" + String(tot % 60).padStart(2, "0");
+    var sa = toMin(st), sb = toMin(en);
+    if (sa >= 0 && sb >= 0) {
+      var df2 = sb - sa;
+      if (df2 < 0) df2 += 1440;
+      return String(Math.floor(df2 / 60)).padStart(2, "0") + ":" + String(df2 % 60).padStart(2, "0");
+    }
+    return "00:00";
+  }
+
+  /* ── 이름 ── */
+  function cleanName(v) {
+    var s = String(v == null ? "" : v).trim();
+    return s.charAt(0) === "*" ? s.slice(1) : s;
+  }
+  function crewDisplay(key) { return cleanName(key); }
+  /* 승무표는 풀네임('박상재') 또는 성 없는 등재('*상현')로 적힌다 — 둘 다 같은 사람으로 본다 */
+  function matchName(sel, rownm) {
+    var n = String(rownm == null ? "" : rownm).trim();
+    var s = String(sel == null ? "" : sel).trim();
+    if (!n || !s) return false;
+    if (n === s) return true;
+    var nb = n.charAt(0) === "*" ? n.slice(1) : n;
+    var sb = s.charAt(0) === "*" ? s.slice(1) : s;
+    if (nb === sb && (n.charAt(0) === "*" || s.charAt(0) === "*")) return true;
+    return false;
+  }
+  function crewInfoOf(key) {
+    var list = (R && R.crews) || [];
+    for (var i = 0; i < list.length; i++) if (list[i][0] === key) return { key: list[i][0], sub: list[i][1], n: list[i][2] };
+    return null;
+  }
+  function allCrewKeys() {
+    var list = (R && R.crews) || [], seen = {}, out = [];
+    list.forEach(function (c) { if (c && c[0] && !seen[c[0]]) { seen[c[0]] = 1; out.push(c[0]); } });
+    out.sort(function (a, b) {
+      var d = crewDisplay(a).localeCompare(crewDisplay(b), "ko");
+      return d !== 0 ? d : (a < b ? -1 : 1);
+    });
+    return out;
+  }
+  function resolveCrew(q) {
+    var s = String(q == null ? "" : q).trim();
+    if (!s) return "";
+    var keys = allCrewKeys(), i;
+    for (i = 0; i < keys.length; i++) if (keys[i] === s) return keys[i];
+    for (i = 0; i < keys.length; i++) if (crewDisplay(keys[i]) === cleanName(s)) return keys[i];
+    for (i = 0; i < keys.length; i++) if (crewDisplay(keys[i]).indexOf(cleanName(s)) >= 0) return keys[i];
+    return "";
+  }
+
+  /* ── 승무표 행 → 다이아 상세(구간·열번) ── */
+  function segsOfSteps(steps) {
+    var trains = [], segs = [], extra = [];
+    (steps || []).forEach(function (s) {
+      var k = s[0], tr = s[1] || "", a = s[2] || "", b = s[4] || "", t1 = s[3] || "", t2 = s[5] || "";
+      if (k === "운전" || k === "편승") {
+        if (tr && tr !== "BUS" && trains.indexOf(tr) < 0) trains.push(tr);
+        segs.push(k + " " + tr + " · " + a + " " + t1 + "→" + b + " " + t2);
+      } else if (k === "입환") {
+        if (extra.indexOf("입환") < 0) extra.push("입환");
+        segs.push("입환 · " + (a || b) + " " + t1 + "~" + t2);
+      } else if (k === "비상" && (a || b)) {
+        if (extra.indexOf("비상") < 0) extra.push("비상");
+        segs.push("비상 대기 · " + (a || b) + " " + t1 + "~" + t2);
+      }
+    });
+    if (!trains.length) trains = extra.slice();
+    return { trains: trains, segs: segs };
+  }
+
+  function findMyRow(dstr) {
+    var rows = parseRows(dstr);
+    for (var i = 0; i < rows.length; i++) {
+      var names = rows[i].names || [];
+      for (var j = 0; j < names.length; j++) if (matchName(activePerson, names[j])) return rows[i];
+    }
+    return null;
+  }
+  function prevYm(ym) {
+    var y = +String(ym).slice(0, 4), m = +String(ym).slice(5, 7);
+    if (m === 1) { y--; m = 12; } else { m--; }
+    return y + "-" + (m < 10 ? "0" : "") + m;
+  }
+  /* 12/1이 박사업(~)이면 전달 마지막 근무에서 이어진다 */
+  function lastMonthNight() {
+    var ym = prevYm(R_BASE_MONTH);
+    var dd = (R.history || {})[ym];
+    if (!dd) return null;
+    var keys = Object.keys(dd).map(Number).filter(function (n) { return n > 0; }).sort(function (a, b) { return a - b; });
+    if (!keys.length) return null;
+    var last = String(keys[keys.length - 1]).padStart(2, "0");
+    var row = findMyRow(ym + "-" + last);
+    if (!row) return null;
+    var st = fmtHHMM(row.st), en = fmtHHMM(row.en);
+    var a = toMin(st), b = toMin(en);
+    if (a < 0 || b < 0 || b >= a) return null;
+    return { dia: row.dia || "", en: en, label: (+ym.slice(5, 7)) + "/" + (+last) + (row.dia ? " " + row.dia : "") };
+  }
+
+  function buildCrewData(name) {
+    if (name) activePerson = String(name).trim();
+    var days = (R && R.days) || {};
+    var out = [];
+    var carry = lastMonthNight();   // 전날(전달) 박사업 → 1일은 ~
+    for (var d = 1; d <= 31; d++) {
+      var dk = String(d).padStart(2, "0");
+      var hit = (days[dk] !== undefined) ? findMyRow(dk) : null;
+      if (hit && (hit.dia || hit.st || hit.en)) {
+        var dia = hit.dia || "";
+        var st = fmtHHMM(hit.st), en = fmtHHMM(hit.en);
+        var a = toMin(st), b = toMin(en);
+        var night = (a >= 0 && b >= 0 && b < a);
+        var sg = segsOfSteps((typeof DIA_STEPS !== "undefined" && DIA_STEPS[dia]) ? DIA_STEPS[dia] : []);
+        var trs = sg.trains.slice();
+        if (!trs.length) {
+          if (hit.t1) trs.push(hit.t1);
+          if (hit.t2 && hit.t2 !== hit.t1) trs.push(hit.t2);
+        }
+        out.push({
+          d: d, t: "work", cls: night ? 2 : 1, dia: dia,
+          hrs: calcHrsFromSteps(dia, st, en), st: st, en: en,
+          km: calcKmFromSteps(dia), trains: trs, segs: sg.segs
+        });
+        carry = night ? { dia: dia, en: en } : null;
+      } else if (carry) {
+        var closed = { d: d, t: "close" };
+        if (d === 1) { closed.pe = carry.en; closed.pn = carry.label; }
+        out.push(closed);
+        carry = null;
+      } else {
+        out.push({ d: d, t: "off" });
+        carry = null;
+      }
+    }
+    return out;
+  }
+
+  /* ── 선택 저장/불러오기 ── */
+  function savedCrew() {
+    try { return String(localStorage.getItem(K_CREW) || "").trim(); } catch (e) { return ""; }
+  }
+  function saveCrew(key) {
+    try { localStorage.setItem(K_CREW, key); } catch (e) {}
+  }
+  function queryCrew() {
+    var q = "";
+    try { q = String(window.location.search || ""); } catch (e) { return ""; }
+    var m = /[?&]crew=([^&#]*)/.exec(q);
+    if (!m) return "";
+    try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return m[1]; }
+  }
+
+  function setCrew(key, opts) {
+    var k = resolveCrew(key) || DEFAULT_CREW;
+    activePerson = k;
+    DATA = buildCrewData(k);
+    saveCrew(k);
+    var dn = crewDisplay(k);
+    document.title = "부고승소 12월 교번표 · " + dn;
+    var ht = document.getElementById("hero-title");
+    if (ht) ht.textContent = "12월 교번표 · " + dn;
+    var cn = document.getElementById("crew-name");
+    if (cn) cn.textContent = dn;
+    var fn = document.getElementById("fine-name");
+    if (fn) fn.textContent = dn;
+    try {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", "?crew=" + encodeURIComponent(k) + (window.location.hash || ""));
+      }
+    } catch (e) {}
+    renderStats();
+    renderGrid();
+    applyFilter();
+    if (curMode === "tbl") renderTable();
+    if (curMode === "spec") renderSpec();
+    if (curMode === "roster") renderRoster();
+    if (current) select(current, false);
+  }
+
+  /* ── 승무원 선택 모달 ── */
+  var whoBg = document.getElementById("who-modal");
+  var whoQuery = "";
+  function whoMatches(key, q) {
+    if (!q) return true;
+    var nm = crewDisplay(key);
+    if (nm.indexOf(q) >= 0) return true;
+    var info = crewInfoOf(key);
+    return !!(info && info.sub && info.sub.indexOf(q) >= 0);
+  }
+  function renderWho() {
+    var q = String(whoQuery || "").trim();
+    var list = allCrewKeys().filter(function (k) { return whoMatches(k, q); });
+    var html = list.map(function (k) {
+      var info = crewInfoOf(k);
+      var on = (k === activePerson);
+      return '<button type="button" class="cm-item' + (on ? " on" : "") + '" data-who="' + k + '">' +
+               '<span class="cm-dot" style="background:' + (on ? "var(--wk-fg)" : "transparent") + ';border-color:' + (on ? "var(--wk-fg)" : "var(--line)") + '"></span>' +
+               '<span class="cm-nm">' + crewDisplay(k) + '</span>' +
+               '<span class="cm-side">' +
+                 (on ? '<span class="cm-on">선택됨</span>' : '') +
+                 (info && info.sub ? '<span class="cm-sub">' + info.sub + '</span>' : '') +
+               '</span>' +
+             '</button>';
+    }).join("");
+    document.getElementById("who-list").innerHTML = html || '<div class="rt-empty">해당 이름이 없습니다.</div>';
+    document.getElementById("who-sub").textContent = "부고승소 " + allCrewKeys().length + "명 · 검색 " + list.length + "명 · 지금 " + crewDisplay(activePerson);
+  }
+  function openWho(first) {
+    whoQuery = "";
+    var q = document.getElementById("who-q");
+    if (q) q.value = "";
+    var note = document.getElementById("who-note");
+    if (note) note.textContent = first
+      ? "본인 이름을 골라 주세요. 선택한 이름은 이 기기에 저장돼 다음에 열어도 그대로예요."
+      : "선택한 이름은 이 기기에 저장돼 다음에 열어도 그대로예요.";
+    renderWho();
+    if (whoBg) whoBg.classList.add("on");
+  }
+  function closeWho() { if (whoBg) whoBg.classList.remove("on"); }
+
+  function bindWho() {
+    var btn = document.getElementById("crew-btn");
+    if (btn) btn.addEventListener("click", function () { openWho(false); });
+    var x = document.getElementById("who-close");
+    if (x) x.addEventListener("click", closeWho);
+    if (whoBg) whoBg.addEventListener("click", function (e) { if (e.target === whoBg) closeWho(); });
+    var q = document.getElementById("who-q");
+    if (q) q.addEventListener("input", function (e) { whoQuery = e.target.value; renderWho(); });
+    var list = document.getElementById("who-list");
+    if (list) list.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-who]");
+      if (!b) return;
+      setCrew(b.dataset.who);
+      closeWho();
+    });
+  }
+
+  (function boot() {
+    var q = queryCrew();
+    var saved = savedCrew();
+    var key = resolveCrew(q) || resolveCrew(saved) || DEFAULT_CREW;
+    bindWho();
+    setCrew(key);
+    select(getKstDay(), false);
+    if (!q && !saved) openWho(true);
+  })();
+
+})();
+</script>
+</body>
+</html>
