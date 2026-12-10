@@ -10,8 +10,14 @@
 <meta name="application-name" content="부고승소 교번표">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#243043">
+<meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23243043'/%3E%3Crect x='12' y='20' width='40' height='22' rx='5' fill='%23fff'/%3E%3Crect x='16' y='25' width='12' height='8' rx='2' fill='%232563eb'/%3E%3Ccircle cx='22' cy='48' r='4' fill='%23fff'/%3E%3Ccircle cx='42' cy='48' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<!-- 아이폰 '홈 화면에 추가' — iOS Safari는 SVG data URL 아이콘을 쓰지 못해서 PNG만 쓴다 -->
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <style>
   *,*::before,*::after{box-sizing:border-box}
   :root{
@@ -47,8 +53,10 @@
     background:var(--bg); color:var(--tx);
     font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
     -webkit-text-size-adjust:100%;
-    padding:16px 13px calc(26px + env(safe-area-inset-bottom));
+    padding:16px 13px 26px;
+    padding:calc(16px + env(safe-area-inset-top)) calc(13px + env(safe-area-inset-right)) calc(26px + env(safe-area-inset-bottom)) calc(13px + env(safe-area-inset-left));
     line-height:1.45;
+    -webkit-tap-highlight-color:transparent;
   }
   .wrap{max-width:1140px;margin:0 auto}
 
@@ -359,8 +367,8 @@
 
   /* ── 승무표 (전체 승무근무표 + 동료검색) ── */
   .mode-sw{margin-left:0}
-  .mode-sw button{font-size:14px;padding:7px 11px;letter-spacing:-.02em}
-  @media (max-width:400px){ .mode-sw button{font-size:13px;padding:6px 9px} }
+  .mode-sw button{font-size:13px;padding:6px 9px;letter-spacing:-.02em}
+  @media (max-width:400px){ .mode-sw button{font-size:11.5px;padding:6px 6px} }
   #roster-view{display:none}
   #roster-view.on{display:block}
   .rt-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 11px;box-shadow:var(--shadow);margin-bottom:9px}
@@ -454,6 +462,66 @@
   .ics-get:active{background:#1d4ed8}
   .ics-note{margin:2px 2px 0;font-size:11.5px;line-height:1.6;color:var(--tx3);font-weight:600;text-align:center}
   .ics-fine{margin:11px 2px 0;font-size:10.5px;line-height:1.55;color:var(--tx3);font-weight:600;text-align:center}
+
+  /* ── 명세서 우측 근무상세 13열 (합치면 18열) ── */
+  #stbl{min-width:820px}
+  #stbl th,#stbl td{padding:8px 3px;font-size:11px}
+  #stbl th:first-child,#stbl td:first-child{padding-left:6px;text-align:left}
+  #stbl th:nth-child(2),#stbl td:nth-child(2){text-align:left}
+
+  /* ── 휴일충당: 계획은 휴일(S)인데 실제 근무가 들어간 날 ── */
+  table.ktbl tr.is-sub .dia-lnk{background:#fee2e2;border-radius:5px;color:#b91c1c;text-decoration:none;box-shadow:inset 0 0 0 1px #dc2626}
+  table.ktbl tr.is-hol.is-sub td{color:#b91c1c;font-weight:700}
+  @media (prefers-color-scheme:dark){
+    table.ktbl tr.is-sub .dia-lnk{background:rgba(239,68,68,.24);color:#fca5a5;box-shadow:inset 0 0 0 1px #f87171}
+    table.ktbl tr.is-hol.is-sub td{color:#fca5a5}
+  }
+
+  /* ── 달력 팝업의 '오늘' 테두리 ── */
+  .cal-d.today{box-shadow:inset 0 0 0 1.5px var(--wk-fg)}
+
+  /* ── 🔔 알람 탭 (공용 웹 — 아이폰 캘린더 .ics) ── */
+  #alarm-view{display:none}
+  #alarm-view.on{display:block}
+  .al-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:var(--shadow);margin-bottom:10px}
+  .al-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .al-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto}
+  .al-ico.b{background:rgba(37,99,235,.14);color:#2563eb}
+  .al-ico.p{background:rgba(168,85,247,.14);color:#9333ea}
+  .al-ico.o{background:rgba(249,115,22,.14);color:#ea580c}
+  .al-ico.g{background:rgba(22,163,74,.14);color:#15803d}
+  .al-ttl{font-size:14px;font-weight:800;letter-spacing:-.01em}
+  .al-sub{font-size:11.5px;color:var(--tx2);font-weight:600;margin-top:1px;line-height:1.4}
+  .al-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+  .al-opt{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 9px;border-radius:11px;border:1px solid var(--line);background:var(--card2);font-size:11.5px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .al-opt span.lbl{min-width:0}
+  .al-opt small{display:block;font-size:9.5px;font-weight:700;color:var(--tx3);margin-top:1px}
+  .al-sw{position:relative;width:38px;height:21px;border-radius:999px;background:var(--line);border:none;cursor:pointer;flex:0 0 auto;padding:0;transition:background .15s}
+  .al-sw.on{background:#22c55e}
+  .al-sw::after{content:"";position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+  .al-sw.on::after{transform:translateX(17px)}
+  .al-apply{display:block;width:100%;text-align:center;padding:12px;border-radius:13px;background:#1656c0;color:#fff;font:inherit;font-size:13.5px;font-weight:800;margin-top:4px;border:0;cursor:pointer;box-shadow:0 3px 10px rgba(22,86,192,.28);-webkit-tap-highlight-color:transparent}
+  .al-apply:active{filter:brightness(.95)}
+  .al-note{font-size:11px;color:var(--tx3);text-align:center;margin-top:8px;line-height:1.5}
+  .al-status{min-height:17px;margin:9px 2px 0;font-size:11.5px;line-height:1.5;color:#1656c0;font-weight:800;text-align:center;white-space:pre-line}
+  .al-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card2);margin-top:7px}
+  .al-tag{font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:7px;background:var(--wk-soft);color:var(--wk-fg);white-space:nowrap;flex:0 0 auto}
+  .al-tag.p{background:var(--ng-soft);color:var(--ng-fg)}
+  .al-tag.o{background:var(--lv-soft);color:var(--lv-fg)}
+  .al-mid{flex:1;min-width:0}
+  .al-mid .t1{font-size:11.5px;color:var(--tx2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .al-mid .t2{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
+  .al-rule{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--tx2)}
+  .al-rule:last-child{border-bottom:0}
+  .al-rule b{font-size:12.5px;color:var(--tx);font-weight:800;white-space:nowrap}
+  .al-empty{padding:12px 6px;text-align:center;font-size:11.5px;color:var(--tx3);font-weight:700}
+  @media (prefers-color-scheme:dark){
+    .al-sw.on{background:#16a34a}
+    .al-apply{background:#1d4ed8;box-shadow:none}
+  }
+
+  /* ── iOS 스크롤 관성 ── */
+  .tbl-scroll,.modal-body,.cm-list{-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
@@ -478,6 +546,7 @@
         <button type="button" data-mode="tbl">표</button>
         <button type="button" data-mode="roster">승무표</button>
         <button type="button" data-mode="spec">명세서</button>
+        <button type="button" data-mode="alarm">알람</button>
       </div>
     </div>
     <div class="stats">
@@ -552,7 +621,8 @@
   <div class="foot">
     <p class="fine">
       2026년 12월 1일 ~ 31일 · 부고승소 <b id="fine-name">–</b> <b>XRois 승무근무표</b> 기준<br>
-      달력·표·승무표·명세서 모두 선택한 승무원 기준으로 자동 계산돼요
+      달력·표·승무표·명세서·알람 모두 선택한 승무원 기준으로 자동 계산돼요<br>
+      아이폰은 사파리 공유 버튼 → ‘홈 화면에 추가’로 앱처럼 쓸 수 있고, 알람은 캘린더(.ics)로 받아요
     </p>
   </div>
 
@@ -614,7 +684,7 @@
           </select>
         </div>
         <button type="button" class="ics-get" id="ics-get">📅 캘린더 파일(.ics) 받기</button>
-        <p class="ics-note">다운로드된 파일을 열면 삼성 캘린더·구글 캘린더에 모든 일정이 한 번에 들어가요.</p>
+        <p class="ics-note">다운로드된 파일을 열면 아이폰 캘린더·삼성 캘린더·구글 캘린더에 모든 일정이 한 번에 들어가요.</p>
       </div>
       <p class="ics-fine" id="ics-fine">근무 0일 · 휴일 0일</p>
     </div>
@@ -673,9 +743,18 @@
   var panel = document.getElementById("panel");
   var current = null;
   var filter = "all";
+  function kstNow() { return new Date(Date.now() + 9 * 3600000); }
+  function kstPad(n) { return (n < 10 ? "0" : "") + n; }
+  /* 화면에 보는 달(YEAR·MONTH)의 '오늘' 일자. 다른 달을 보는 중이면 1일 */
   function getKstDay() {
-    var nowKst = new Date(Date.now() + 9 * 3600000);
-    return (nowKst.getUTCFullYear() === 2026 && nowKst.getUTCMonth() === 11) ? nowKst.getUTCDate() : 1;
+    var t = kstNow();
+    if (t.getUTCFullYear() !== YEAR || (t.getUTCMonth() + 1) !== MONTH) return 1;
+    return t.getUTCDate();
+  }
+  /* 기기 날짜의 오늘 YYYY-MM-DD (한국시간) — 승무표·달력 기본 날짜에 쓴다 */
+  function kstTodayStr() {
+    var t = kstNow();
+    return t.getUTCFullYear() + "-" + kstPad(t.getUTCMonth() + 1) + "-" + kstPad(t.getUTCDate());
   }
 
   /* ── 저장 ── */
@@ -1106,6 +1185,60 @@
     if (kmVal != null) extra.push("거리 " + Number(kmVal).toFixed(1) + "km");
     if (!parts.length && !extra.length) return null;
     return { hd: extra.join(" · "), bd: parts.length ? parts.join(" · ") : "-" };
+  }
+
+  /* ══════════ 명세서 우측 근무상세 (코알람 개인근무명세서와 같은 열) ══════════
+     다이아 행로표(DIA_STEPS)를 구분별 분으로 나눠 HH:MM 으로 보여 준다.
+       · 운전 = 운전·입환·출고운전·입고운전      · 편승 = 편승·도보·승무지도
+       · 준비 = 준비·편승준비·출고준비           · 정리 = 정리·편승정리·입고정리
+       · 야간 = 22:00~06:00 에 실제로 걸친 근무(휴게 제외)
+       · 연장·지연·숙박·단절은 행로표에 그 구분이 있을 때만 채운다(없으면 빈 칸) */
+  var SPEC_DET_COLS = ["연장", "야간", "운전", "편승", "준비", "정리", "감시", "비상", "지연", "승계", "휴게", "숙박", "단절"];
+  var SPEC_COL_KINDS = {
+    "연장": ["연장"],
+    "운전": ["운전", "입환", "출고운전", "입고운전"],
+    "편승": ["편승", "도보", "승무지도"],
+    "준비": ["준비", "편승준비", "출고준비"],
+    "정리": ["정리", "편승정리", "입고정리"],
+    "감시": ["감시"],
+    "비상": ["비상"],
+    "지연": ["지연"],
+    "승계": ["승계"],
+    "휴게": ["휴게"],
+    "숙박": ["숙박"],
+    "단절": ["단절"]
+  };
+  function specNightMin(a, b) {
+    var tot = 0;
+    [[0, 360], [1320, 1800], [2760, 3240]].forEach(function (w) {
+      var s0 = Math.max(a, w[0]), e0 = Math.min(b, w[1]);
+      if (e0 > s0) tot += (e0 - s0);
+    });
+    return tot;
+  }
+  function specDetailOf(dia) {
+    var steps = (typeof DIA_STEPS !== "undefined" && DIA_STEPS && dia) ? DIA_STEPS[dia] : null;
+    if (!steps || !steps.length) return null;
+    var kindTo = {};
+    SPEC_DET_COLS.forEach(function (c) {
+      (SPEC_COL_KINDS[c] || []).forEach(function (k) { kindTo[k] = c; });
+    });
+    var out = {}, used = false, prevEnd = null;
+    SPEC_DET_COLS.forEach(function (c) { out[c] = 0; });
+    steps.forEach(function (s) {
+      var a = toMin(s[3]), b = toMin(s[5]);
+      if (a < 0 || b < 0) return;
+      if (prevEnd !== null) { while (a < prevEnd - 60) a += 1440; }
+      while (b < a) b += 1440;
+      var dMin = b - a;
+      prevEnd = b;
+      if (dMin <= 0) return;
+      used = true;
+      var col = kindTo[s[0]];
+      if (col) out[col] += dMin;
+      if (s[0] !== "휴게") out["야간"] += specNightMin(a, b);
+    });
+    return used ? out : null;
   }
 
   function openDiaModal(dia, dNum, dstr) {
@@ -1545,10 +1678,15 @@
       } else {
         diaCell = "S";
       }
-      html += '<tr class="' + trCls + '"><td class="' + dCls + '">' + dTxt + "</td><td>" + diaCell + "</td><td>" + t1 + "</td><td>" + t2 + "</td><td>" + st + "</td><td>" + en + '</td><td class="' + hyCls + '">' + hyTxt + "</td></tr>";
+      html += '<tr class="' + trCls + (day.sub ? " is-sub" : "") + '"><td class="' + dCls + '">' + dTxt + "</td><td>" + diaCell + "</td><td>" + t1 + "</td><td>" + t2 + "</td><td>" + st + "</td><td>" + en + '</td><td class="' + hyCls + '">' + hyTxt + "</td></tr>";
     });
     html += "</tbody>";
     document.getElementById("ktbl").innerHTML = html;
+    /* 표는 세로로 길어서, 열 때마다 오늘 행이 보이게 자리를 맞춘다 */
+    try {
+      var todayRow = document.querySelector("#ktbl tr.is-today");
+      if (todayRow && typeof todayRow.scrollIntoView === "function") todayRow.scrollIntoView({ block: "center" });
+    } catch (e) {}
   }
 
   /* 명세서: 실제 승무를 마친 근무만 집계 (한국시간 기준) */
@@ -1574,13 +1712,26 @@
       if (endsNext) return false;
       return nowMin >= toMin(day.en);
     };
-    var rows = "<thead><tr><th>사업일자</th><th>다이아번호</th><th>시간</th><th>거리</th><th>휴일</th></tr></thead><tbody>";
+    var detTot = {};
+    SPEC_DET_COLS.forEach(function (c) { detTot[c] = 0; });
+    /* 그 날 실제로 마친 근무만 상세를 채운다(시간·거리 열과 같은 기준) */
+    function detCells(dia, done) {
+      var d = done ? specDetailOf(dia) : null;
+      return SPEC_DET_COLS.map(function (c) {
+        var m = d ? (d[c] || 0) : 0;
+        if (m > 0) { detTot[c] += m; return "<td>" + fmtMinHM(m) + "</td>"; }
+        return "<td></td>";
+      }).join("");
+    }
+    var EMPTY_DET = SPEC_DET_COLS.map(function () { return "<td></td>"; }).join("");
+    var rows = "<thead><tr><th>사업일자</th><th>다이아번호</th><th>시간</th><th>거리</th><th>휴일</th>" +
+      SPEC_DET_COLS.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>";
     DATA.forEach(function (day) {
       var dTxt = "12." + String(day.d).padStart(2, "0");
       var isHolRow = (day.t === "off" || !!day.sub);
-      var trCls = isHolRow ? "is-hol" : "";
+      var trCls = (isHolRow ? "is-hol" : "") + (day.sub ? " is-sub" : "");
       if (day.t === "leave") {
-        rows += '<tr><td>' + dTxt + '</td><td style="color:var(--lv-fg);font-weight:800">유급 가족돌봄휴가(추가1일)</td><td></td><td>0</td><td></td></tr>';
+        rows += '<tr><td>' + dTxt + '</td><td style="color:var(--lv-fg);font-weight:800">유급 가족돌봄휴가(추가1일)</td><td></td><td>0</td><td></td>' + EMPTY_DET + '</tr>';
         return;
       }
       if (day.t === "work") {
@@ -1596,18 +1747,21 @@
           if (day.sub) { holMin += m; holCnt++; }
           var kmStr = day.km > 0 ? day.km.toFixed(1) : "0";
           var holStr = day.sub ? day.hrs : "";
-          rows += '<tr class="' + trCls + '"><td>' + dTxt + "</td><td>" + diaBtn + "</td><td>" + day.hrs + "</td><td>" + kmStr + "</td><td>" + holStr + "</td></tr>";
+          rows += '<tr class="' + trCls + '"><td>' + dTxt + "</td><td>" + diaBtn + "</td><td>" + day.hrs + "</td><td>" + kmStr + "</td><td>" + holStr + "</td>" + detCells(day.dia, true) + "</tr>";
         } else {
-          rows += '<tr class="' + trCls + '"><td>' + dTxt + "</td><td>" + diaBtn + "</td><td></td><td>0</td><td></td></tr>";
+          rows += '<tr class="' + trCls + '"><td>' + dTxt + "</td><td>" + diaBtn + "</td><td></td><td>0</td><td></td>" + EMPTY_DET + "</tr>";
         }
       } else if (day.t === "close") {
-        rows += '<tr><td>' + dTxt + '</td><td>~</td><td></td><td>0</td><td></td></tr>';
+        rows += '<tr><td>' + dTxt + '</td><td>~</td><td></td><td>0</td><td></td>' + EMPTY_DET + '</tr>';
       } else {
-        rows += '<tr class="is-hol"><td>' + dTxt + '</td><td>S</td><td></td><td>0</td><td></td></tr>';
+        rows += '<tr class="is-hol"><td>' + dTxt + '</td><td>S</td><td></td><td>0</td><td></td>' + EMPTY_DET + '</tr>';
       }
     });
     var fmtMin = function (t) { return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
-    rows += "</tbody><tfoot><tr><td>합계</td><td>사업 " + workDone + "일</td><td>" + fmtMin(totMin) + "</td><td>" + totKm.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "</td><td>" + fmtMin(holMin) + "</td></tr></tfoot>";
+    var detFoot = SPEC_DET_COLS.map(function (c) {
+      return "<td>" + (detTot[c] > 0 ? fmtMinHM(detTot[c]) : "") + "</td>";
+    }).join("");
+    rows += "</tbody><tfoot><tr><td>합계</td><td>사업 " + workDone + "일</td><td>" + fmtMin(totMin) + "</td><td>" + totKm.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "</td><td>" + fmtMin(holMin) + "</td>" + detFoot + "</tr></tfoot>";
     document.getElementById("stbl").innerHTML = rows;
     document.getElementById("spec-head").innerHTML = '<span>개인근무명세서 · 부고승소</span><span>휴일근무 <b>' + holCnt + '일 (' + fmtMin(holMin) + ')</b></span>';
   }
@@ -1640,7 +1794,7 @@
   var crewModal = document.getElementById("crew-modal");
   var picked = [];
   var R_BASE_MONTH = (R && R.month) ? String(R.month) : "2026-12";
-  var rtDay = R_BASE_MONTH + "-04";
+  var rtDay = R_BASE_MONTH + "-01";   /* 진짜 기본값은 기기 날짜의 '오늘' — defaultRosterDay()가 잡는다 */
   var calYm = R_BASE_MONTH;
 
   function crewInfo(key) {
@@ -1714,12 +1868,8 @@
     } catch (e) { picked = []; }
     try {
       var sd = localStorage.getItem(K_DAY);
-      if (sd && /^\d{4}-\d{2}-\d{2}$/.test(sd) && hasDay(sd)) rtDay = sd;
-      else if (sd && /^\d{1,2}$/.test(sd)) {
-        var lg = R_BASE_MONTH + "-" + (sd.length < 2 ? "0" + sd : sd);
-        if (hasDay(lg)) rtDay = lg;
-      }
-    } catch (e) {}
+      rtDay = defaultRosterDay(sd);
+    } catch (e) { rtDay = defaultRosterDay(null); }
   }
   function savePicked() { try { localStorage.setItem(K_COLS, JSON.stringify(picked)); } catch (e) {} }
   function saveDay() { try { localStorage.setItem(K_DAY, rtDay); } catch (e) {} }
@@ -1788,6 +1938,31 @@
   }
 
   function fmtDayTx(d) { return d.slice(2, 4) + "." + d.slice(5, 7) + "." + d.slice(8, 10); }
+  /* 승무표 기본 날짜 — 기기 날짜의 '오늘'이 먼저.
+     그 날 승무표가 없으면 오늘 이전 가장 가까운 날 → 저장해 둔 날 → 첫 날 */
+  function defaultRosterDay(saved) {
+    var t = kstTodayStr();
+    if (hasDay(t)) return t;
+    var arr = allDayKeys();
+    for (var i = arr.length - 1; i >= 0; i--) if (arr[i] <= t) return arr[i];
+    var sd = String(saved || "");
+    if (sd && /^\d{4}-\d{2}-\d{2}$/.test(sd) && hasDay(sd)) return sd;
+    if (sd && /^\d{1,2}$/.test(sd)) {
+      var lg = R_BASE_MONTH + "-" + (sd.length < 2 ? "0" + sd : sd);
+      if (hasDay(lg)) return lg;
+    }
+    return arr.length ? arr[0] : t;
+  }
+  /* 승무표 날짜를 오늘로 — 탭을 열 때마다 오늘 근무부터 보이게 */
+  function rosterToToday() {
+    var t = kstTodayStr();
+    var next = hasDay(t) ? t : R_BASE_MONTH + "-" + kstPad(getKstDay() || 1);
+    if (!hasDay(next)) return;
+    rtDay = next;
+    rtDayTx.textContent = fmtDayTx(rtDay);
+    saveDay();
+    updateArrows();
+  }
   function updateArrows() {
     var arr = allDayKeys(), i = arr.indexOf(rtDay);
     document.getElementById("rt-prev").disabled = (i <= 0);
@@ -1823,13 +1998,14 @@
       html += '<div class="cal-wd' + (wi === 0 ? " sun" : (wi === 6 ? " sat" : "")) + '">' + w + "</div>";
     });
     for (var b = 0; b < first; b++) html += '<div class="cal-d out"></div>';
-    var dd = daysOf(calYm);
+    var dd = daysOf(calYm), todayStr = kstTodayStr();
     for (var d = 1; d <= last; d++) {
       var k = (d < 10 ? "0" + d : "" + d);
       var ds = calYm + "-" + k;
       var ok = !!dd[k];
       var dow = new Date(y, m - 1, d).getDay();
       html += '<div class="cal-d' + (ok ? " has" : "") + (dow === 0 ? " sun" : (dow === 6 ? " sat" : "")) +
+              (ds === todayStr ? " today" : "") +
               (ds === rtDay ? " sel" : "") + '" data-cal="' + ds + '"' + (ok ? ' role="button" tabindex="0"' : "") + '>' + d + "</div>";
     }
     calGrid.innerHTML = html;
@@ -1846,15 +2022,19 @@
   var cmQuery = "";
   function renderCrewModal() {
     var q = cmQuery.trim();
-    var list = (R.crews || []).filter(function (c) { return !q || c[0].indexOf(q) >= 0 || (c[1] || "").indexOf(q) >= 0; });
+    var list = (R.crews || []).filter(function (c) {
+      if (isHiddenCrew(c[0])) return false;
+      return !q || c[0].indexOf(q) >= 0 || (c[1] || "").indexOf(q) >= 0;
+    });
     document.getElementById("c-sub").textContent = "부고승소 승무원 · 선택 " + picked.length + "/6";
     document.getElementById("c-list").innerHTML = list.map(function (c) {
       var key = c[0], i = pickIndex(key);
       var col = i >= 0 ? ROSTER_COLORS[i] : "transparent";
+      var note = crewNote(c[1]);
       return '<button type="button" class="cm-item' + (i >= 0 ? " on" : "") + '" data-crew="' + key + '">' +
                '<span class="cm-dot" style="background:' + (i >= 0 ? col : "transparent") + ';border-color:' + (i >= 0 ? col : "var(--line)") + '"></span>' +
                '<span class="cm-nm">' + key + '</span>' +
-               (c[1] ? '<span class="cm-sub">' + c[1] + '</span>' : '') +
+               (note ? '<span class="cm-sub">' + note + '</span>' : '') +
              '</button>';
     }).join("") || '<div class="rt-empty">해당 이름이 없습니다.</div>';
     document.getElementById("c-note").textContent = (window.__uyNote || "") +
@@ -1911,21 +2091,26 @@
     if (b && DIA_STEPS && DIA_STEPS[b.dataset.rdia]) openDiaModal(b.dataset.rdia, parseInt(rtDay.slice(8, 10), 10), rtDay);
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll(".mode-sw button"), function (btn) {
-    btn.addEventListener("click", function () {
-      curMode = btn.dataset.mode;
-      Array.prototype.forEach.call(document.querySelectorAll(".mode-sw button"), function (b) {
-        b.classList.toggle("on", b === btn);
-      });
-      calLayout.style.display = (curMode === "cal") ? "" : "none";
-      if (chipsBar) chipsBar.style.display = (curMode === "cal") ? "" : "none";
-      tableView.classList.toggle("on", curMode === "tbl");
-      specView.classList.toggle("on", curMode === "spec");
-      rosterView.classList.toggle("on", curMode === "roster");
-      if (curMode === "tbl") renderTable();
-      if (curMode === "spec") renderSpec();
-      if (curMode === "roster") renderRoster();
+  function setMode(mode) {
+    curMode = String(mode || "cal");
+    Array.prototype.forEach.call(document.querySelectorAll(".mode-sw button"), function (b) {
+      b.classList.toggle("on", b.dataset.mode === curMode);
     });
+    calLayout.style.display = (curMode === "cal") ? "" : "none";
+    if (chipsBar) chipsBar.style.display = (curMode === "cal") ? "" : "none";
+    tableView.classList.toggle("on", curMode === "tbl");
+    specView.classList.toggle("on", curMode === "spec");
+    rosterView.classList.toggle("on", curMode === "roster");
+    var alarmView = document.getElementById("alarm-view");
+    if (alarmView) alarmView.classList.toggle("on", curMode === "alarm");
+    if (curMode === "tbl") renderTable();
+    if (curMode === "spec") renderSpec();
+    if (curMode === "roster") { rosterToToday(); renderRoster(); }
+    if (curMode === "alarm") renderAlarm();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".mode-sw button"), function (btn) {
+    btn.addEventListener("click", function () { setMode(btn.dataset.mode); });
   });
 
   /* ══════════ 공용: 승무원 선택 · 내 교번표 자동 생성 ══════════ */
@@ -2018,9 +2203,26 @@
     for (var i = 0; i < list.length; i++) if (list[i][0] === key) return { key: list[i][0], sub: list[i][1], n: list[i][2] };
     return null;
   }
+  /* 동료검색 만족에서 빼는 이름 — 대구사업조 손우영(본소 장우영과 같은 '우영'이라 헷갈림) */
+  var HIDDEN_CREWS = ["손우영"];
+  function isHiddenCrew(key) {
+    var k = String(key == null ? "" : key);
+    if (!k) return false;
+    if (HIDDEN_CREWS.indexOf(k) >= 0) return true;
+    if (k.charAt(0) === "*") {
+      for (var i = 0; i < HIDDEN_CREWS.length; i++) if (HIDDEN_CREWS[i].slice(1) === k.slice(1)) return true;
+    }
+    return false;
+  }
+  /* 명단 비고 — '가교번 미등재' 같은 도장은 화면에 쓰지 않는다 */
+  function crewNote(sub) {
+    var s = String(sub == null ? "" : sub).trim();
+    if (!s || s === "가교번 미등재") return "";
+    return s;
+  }
   function allCrewKeys() {
     var list = (R && R.crews) || [], seen = {}, out = [];
-    list.forEach(function (c) { if (c && c[0] && !seen[c[0]]) { seen[c[0]] = 1; out.push(c[0]); } });
+    list.forEach(function (c) { if (c && c[0] && !seen[c[0]] && !isHiddenCrew(c[0])) { seen[c[0]] = 1; out.push(c[0]); } });
     out.sort(function (a, b) {
       var d = crewDisplay(a).localeCompare(crewDisplay(b), "ko");
       return d !== 0 ? d : (a < b ? -1 : 1);
@@ -2086,6 +2288,36 @@
     return { dia: row.dia || "", en: en, label: (+ym.slice(5, 7)) + "/" + (+last) + (row.dia ? " " + row.dia : "") };
   }
 
+  /* ── 휴일충당 판별 ──
+     계획근무(가교번)는 휴일(S)인데 실제 승무근무표에 근무가 들어간 날.
+     공용 웹은 앱에 함께 넣은 계획교번(roster.js의 plan)만 본다. */
+  function padDay(d) { return ("0" + d).slice(-2); }
+  function planSourceOf(name) {
+    var bp = (R && R.plan) || null;
+    var s = bp && bp.days ? bp.days[name] : null;
+    if (!s) return null;
+    if (bp.month && R_BASE_MONTH && String(bp.month) !== String(R_BASE_MONTH)) return null;
+    var row = {}, i;
+    if (typeof s === "string") {
+      for (i = 0; i < s.length; i++) row[padDay(i + 1)] = s.charAt(i);
+    } else { row = s; }
+    return { row: row, month: bp.month || R_BASE_MONTH };
+  }
+  function planCodeOf(name, d) {
+    var p = planSourceOf(name);
+    if (!p) return "";
+    return String(p.row[padDay(d)] || "").toUpperCase();
+  }
+  function markHolidaySub(list, name) {
+    var p = planSourceOf(name);
+    if (!p) return list;
+    list.forEach(function (day) {
+      if (day.t !== "work") return;
+      if (String(p.row[padDay(day.d)] || "").toUpperCase() === "S") day.sub = true;
+    });
+    return list;
+  }
+
   function buildCrewData(name) {
     if (name) activePerson = String(name).trim();
     var days = (R && R.days) || {};
@@ -2121,7 +2353,7 @@
         carry = null;
       }
     }
-    return out;
+    return markHolidaySub(out, name || activePerson);
   }
 
   /* ── 선택 저장/불러오기 ── */
@@ -2162,7 +2394,8 @@
     applyFilter();
     if (curMode === "tbl") renderTable();
     if (curMode === "spec") renderSpec();
-    if (curMode === "roster") renderRoster();
+    if (curMode === "roster") { rosterToToday(); renderRoster(); }
+    if (curMode === "alarm") renderAlarm();
     if (current) select(current, false);
   }
 
@@ -2174,7 +2407,7 @@
     var nm = crewDisplay(key);
     if (nm.indexOf(q) >= 0) return true;
     var info = crewInfoOf(key);
-    return !!(info && info.sub && info.sub.indexOf(q) >= 0);
+    return !!(info && crewNote(info.sub) && info.sub.indexOf(q) >= 0);
   }
   function renderWho() {
     var q = String(whoQuery || "").trim();
@@ -2187,7 +2420,7 @@
                '<span class="cm-nm">' + crewDisplay(k) + '</span>' +
                '<span class="cm-side">' +
                  (on ? '<span class="cm-on">선택됨</span>' : '') +
-                 (info && info.sub ? '<span class="cm-sub">' + info.sub + '</span>' : '') +
+                 ((info && crewNote(info.sub)) ? '<span class="cm-sub">' + crewNote(info.sub) + '</span>' : '') +
                '</span>' +
              '</button>';
     }).join("");
@@ -2279,6 +2512,7 @@
       out.push("사업시간: " + day.hrs);
     }
     if (day.km) out.push("사업거리: " + day.km + "km");
+    if (day.sub) out.push("휴일충당: 계획은 휴일(S)이었는데 근무가 들어간 날");
     var memo = String(icsMemoOf(person, day.d) || "").trim();
     if (memo) out.push("메모: " + memo);
     return out.join("\n");
@@ -2422,7 +2656,364 @@
     });
   }
 
+  /* ══════════ 🔔 알람 (공용 웹 — 아이폰 기본 캘린더 .ics) ══════════
+     아이폰 웹앱에는 폰 알람(알람관리자)이 없어서, 알람 시각을 캘린더 일정으로 만들어
+     아이폰 기본 캘린더의 알림으로 받는다. 시간 기준은 앱(APK)과 같다. */
+  var K_ALARM_WEB = "bugo_alarm_web_v1";
+  /* 2026-11 코레일 시간표 기준 행신역 시발 하행 KTX 열차번호
+     — 서울역을 지나가는 이 열차들은 '서울역 도착' 시각이 기준이다. */
+  var HAENGSIN_TRAINS = {"9": 1, "13": 1, "21": 1, "9021": 1, "23": 1, "41": 1, "47": 1, "65": 1, "73": 1, "79": 1,
+    "101": 1, "107": 1, "145": 1, "209": 1, "217": 1, "225": 1, "227": 1, "233": 1, "257": 1, "269": 1, "279": 1, "295": 1};
+  /* 역별 기준(분 전)
+     · 출무 30분 전 · 도중출무 준비 15분 전
+     · 중간출장 열차: 행신발 서울역 도착 30 · 수서발 발차 40 · 서울발·기타역 발차 50
+     · 편승 15분 전 · 부산발(운전) 25분 전 */
+  var AL_RULE = { duty: 30, dojung: 15, hs: 30, sr: 40, se: 50, other: 50, pass: 15, drv: 25 };
+  var AL_KINDS = [
+    { k: "duty", lbl: "출무", sub: "출무 30분 전", ico: "b" },
+    { k: "dojung", lbl: "도중출무", sub: "준비 15분 전", ico: "p" },
+    { k: "mid", lbl: "중간출장", sub: "역별 30·40·50분 전", ico: "o" },
+    { k: "train", lbl: "편승·부산발", sub: "편승 15 · 운전 25분 전", ico: "g" }
+  ];
+
+  function al2(n) { return (n < 10 ? "0" : "") + n; }
+  function alMinLabel(mins) {
+    if (mins < 60) return mins + "분 전";
+    var h = Math.floor(mins / 60), r = mins % 60;
+    return h + "시간" + (r ? " " + r + "분" : "") + " 전";
+  }
+  function alParts(ms) {
+    var t = new Date(ms + 9 * 3600000);
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), hh: t.getUTCHours(), mi: t.getUTCMinutes() };
+  }
+  function alHM(ms) { var p = alParts(ms); return al2(p.hh) + ":" + al2(p.mi); }
+  function alMDWD(ms) { var p = alParts(ms); return (p.m) + "/" + al2(p.d) + "(" + WD[new Date(p.y, p.m - 1, p.d).getDay()] + ")"; }
+  function alHourLabel(mins) { return mins < 60 ? mins + "분" : Math.floor(mins / 60) + "시간" + (mins % 60 ? " " + (mins % 60) + "분" : ""); }
+
+  function alarmCfg() {
+    var def = { duty: true, dojung: true, mid: true, train: true };
+    try {
+      var raw = localStorage.getItem(K_ALARM_WEB);
+      if (!raw) return def;
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== "object") return def;
+      AL_KINDS.forEach(function (x) { if (typeof p[x.k] === "boolean") def[x.k] = p[x.k]; });
+    } catch (e) {}
+    return def;
+  }
+  function alarmSave(cfg) {
+    try { localStorage.setItem(K_ALARM_WEB, JSON.stringify(cfg)); return true; } catch (e) { return false; }
+  }
+
+  /* ── 다이아 행로표 → 그 날 알람 후보 ── */
+  function alStepDayOffs(steps) {
+    var offs = [], off = 0, prev = -1;
+    (steps || []).forEach(function (s) {
+      var a = toMin(s && s[3]);
+      if (a < 0) { offs.push(off); return; }
+      if (prev >= 0 && a < prev) off += 1;   /* 시각이 뒤로 가면 다음 날 */
+      offs.push(off);
+      prev = a;
+    });
+    return offs;
+  }
+  function alIsRide(s) {
+    if (!s || (s[0] !== "운전" && s[0] !== "편승")) return false;
+    var tr = String(s[1] || "");
+    return !!tr && tr !== "9999" && tr !== "BUS";
+  }
+  function alIsPrep(s) { return !!s && (s[0] === "준비" || s[0] === "출고준비" || s[0] === "편승준비"); }
+  function alMidKind(s) {
+    var tr = String((s && s[1]) || "");
+    var st = String((s && s[2]) || "");
+    var bare = st.replace(/^S/, "");
+    if (!st || bare === "서울") return HAENGSIN_TRAINS[tr] ? "hs" : "se";
+    if (bare === "수서") return "sr";
+    return "other";
+  }
+  function alMidLabel(kind, s) {
+    if (kind === "hs") return "행신발";
+    if (kind === "se") return "서울발";
+    if (kind === "sr") return "수서발";
+    return String((s && s[2]) || "").replace(/^S/, "") + "발";
+  }
+  function alMidMins(kind) {
+    return kind === "hs" ? AL_RULE.hs : (kind === "sr" ? AL_RULE.sr : AL_RULE.se);
+  }
+  /* 그 준비(출무) 바로 뒤에 이어지는 승무 구간 — 운전·편승 첫 걸음, 없으면 null */
+  function alPrepRide(steps, i) {
+    for (var j = i + 1; j < steps.length; j++) {
+      if (steps[j][0] === "운전" || steps[j][0] === "편승") return { s: steps[j], idx: j };
+    }
+    return null;
+  }
+
+  /* 한 근무일의 알람 — 켜 둔 종류만. y·m을 안 주면 화면의 달(YEAR·MONTH) */
+  function alarmsOfDay(day, cfg, y, m) {
+    var out = [], slots = { duty: 0, dojung: 0, mid: 0, train: 0 };
+    cfg = cfg || alarmCfg();
+    if (!day || day.t !== "work" || !day.st || !day.d) return out;
+    var yy = y || YEAR, mm = m || MONTH;
+    var base = Date.UTC(yy, mm - 1, day.d) - 9 * 3600000;
+    var st = toMin(day.st);
+    if (st < 0) return out;
+    var dayLbl = mm + "월 " + day.d + "일";
+    var dutyLbl = (day.dia ? day.dia + " " : "") + day.st + " 출무" + (day.en ? " · 퇴근 " + day.en : "");
+
+    if (cfg.duty) {
+      slots.duty += 1;
+      out.push({
+        kind: "duty", slot: slots.duty, mins: AL_RULE.duty, tag: "출무",
+        at: base + st * 60000 - AL_RULE.duty * 60000,
+        label: dutyLbl, title: "출무 " + alMinLabel(AL_RULE.duty) + " · " + (day.dia || "근무"),
+        body: dayLbl + " " + day.st + " 출무" + (day.en ? " (퇴근 " + day.en + ")" : "")
+      });
+    }
+
+    var steps = (typeof DIA_STEPS !== "undefined" && DIA_STEPS[day.dia]) ? DIA_STEPS[day.dia] : [];
+    var offs = alStepDayOffs(steps);
+    var preps = [], midRide = {};
+    /* 0번 스텝(첫 출무 준비)을 빼고, 중간에 다시 준비하는 곳만 도중출무·중간출장 후보 */
+    steps.forEach(function (s, i) {
+      if (i === 0 || !alIsPrep(s)) return;
+      var hit = alPrepRide(steps, i);
+      if (!hit) return;
+      var isTrain = alIsRide(hit.s);
+      preps.push({ prep: s, prepIdx: i, ride: hit.s, idx: hit.idx, isTrain: isTrain });
+      if (isTrain) midRide[hit.idx] = true;
+    });
+
+    preps.forEach(function (p) {
+      var pr = toMin(p.prep[3]);
+      if (pr < 0) return;
+      var rideNo = String(p.ride[1] || "");
+      var rideLbl = rideNo === "BUS" ? "편승(BUS)" : (p.isTrain ? rideNo + "열차" : (p.ride[0] || ""));
+      var rideSt = String(p.ride[2] || "").replace(/^S/, "");
+      var where = p.prep[2] ? " " + p.prep[2] : (rideSt ? " " + rideSt : "");
+      if (cfg.dojung) {
+        slots.dojung += 1;
+        out.push({
+          kind: "dojung", slot: slots.dojung, mins: AL_RULE.dojung, tag: "도중출무",
+          at: base + ((offs[p.prepIdx] || 0) * 1440 + pr) * 60000 - AL_RULE.dojung * 60000,
+          label: p.prep[3] + where + " 준비" + (rideLbl ? " → " + rideLbl : ""),
+          title: "도중출무 " + alMinLabel(AL_RULE.dojung),
+          body: dayLbl + " " + p.prep[3] + where + " 준비 (출무 " + alMinLabel(AL_RULE.dojung) + ")"
+        });
+      }
+      if (!p.isTrain || !cfg.mid) return;
+      var s = p.ride, dep = toMin(s[3]);
+      if (dep < 0) return;
+      var kind = alMidKind(s), mins = alMidMins(kind), kLbl = alMidLabel(kind, s);
+      var stName = String(s[2] || "서울").replace(/^S/, "") + "역";
+      var trNo = String(s[1] || "");
+      var baseLbl = stName + (kind === "hs" ? " 도착 " : " 발차 ") + s[3];
+      slots.mid += 1;
+      out.push({
+        kind: "mid", slot: slots.mid, mins: mins, tag: kLbl, midKind: kind,
+        at: base + ((offs[p.idx] || 0) * 1440 + dep) * 60000 - mins * 60000,
+        label: (trNo ? trNo + "열차 · " : "") + baseLbl,
+        title: kLbl + " " + (trNo ? trNo + "열차 " : "") + alMinLabel(mins),
+        body: dayLbl + " " + baseLbl + " (" + (kind === "hs" ? "도착 " : "발차 ") + mins + "분 전)"
+      });
+    });
+
+    /* 편승 · 부산발 — 중간출장으로 빠지지 않은 열차만 */
+    steps.forEach(function (s, i) {
+      if (midRide[i] || !alIsRide(s) || !cfg.train) return;
+      var dep = toMin(s[3]);
+      if (dep < 0) return;
+      var isPass = (s[0] === "편승");
+      var mins = isPass ? AL_RULE.pass : AL_RULE.drv;
+      slots.train += 1;
+      out.push({
+        kind: "train", slot: slots.train, mins: mins, tag: isPass ? "편승" : "부산발",
+        at: base + ((offs[i] || 0) * 1440 + dep) * 60000 - mins * 60000,
+        label: (isPass ? "편승 " : "") + s[1] + "열차 · " + (s[2] || "") + " " + s[3] + "발" + (s[4] ? " → " + s[4] : ""),
+        title: (isPass ? "편승 " : "") + s[1] + "열차 " + alMinLabel(mins),
+        body: dayLbl + " " + (s[2] || "") + " " + s[3] + " → " + (s[4] || "") + " " + s[5]
+      });
+    });
+
+    out.sort(function (a, b) { return a.at - b.at; });
+    return out;
+  }
+
+  /* 이번 달 남은 알람 (지난 시각은 빼고 빠른 순서) */
+  function alarmList(days, cfg, nowMs) {
+    var out = [], now = nowMs == null ? Date.now() : +nowMs;
+    cfg = cfg || alarmCfg();
+    (days || DATA || []).forEach(function (day) {
+      alarmsOfDay(day, cfg).forEach(function (a) { if (a.at > now) out.push(a); });
+    });
+    out.sort(function (a, b) { return a.at - b.at; });
+    return out;
+  }
+
+  function alarmFileName(person) {
+    var nm = crewDisplay(person || activePerson).replace(/[\\/:*?"<>|]/g, "");
+    return "부고승소_12월_알람_" + nm + ".ics";
+  }
+
+  /* 알람 캘린더(.ics) — 알람 하나가 1분짜리 일정 하나 + 0분 알림 */
+  function buildAlarmICS(person, days, cfg, nowMs) {
+    var name = crewDisplay(person || activePerson);
+    var tag = icsHash(name);
+    var stamp = icsStamp();
+    var list = alarmList(days, cfg, nowMs);
+    var L = [];
+    L.push("BEGIN:VCALENDAR");
+    L.push("VERSION:2.0");
+    L.push("PRODID:-//BugoCrew//DutyAlarm//KO");
+    L.push("CALSCALE:GREGORIAN");
+    L.push("METHOD:PUBLISH");
+    L.push("X-WR-CALNAME:" + icsEsc("부고승소 12월 알람 (" + name + ")"));
+    L.push("X-WR-TIMEZONE:Asia/Seoul");
+    L.push("BEGIN:VTIMEZONE");
+    L.push("TZID:Asia/Seoul");
+    L.push("BEGIN:STANDARD");
+    L.push("DTSTART:19700101T000000");
+    L.push("TZOFFSETFROM:+0900");
+    L.push("TZOFFSETTO:+0900");
+    L.push("TZNAME:KST");
+    L.push("END:STANDARD");
+    L.push("END:VTIMEZONE");
+    list.forEach(function (a, i) {
+      var p = alParts(a.at), e = alParts(a.at + 60000);
+      L.push("BEGIN:VEVENT");
+      L.push("UID:bugo-alarm-" + tag + "-" + icsYmd(p.y, p.m, p.d) + "-" + a.kind + (a.slot || (i + 1)) + "@bugo-duty");
+      L.push("DTSTAMP:" + stamp);
+      L.push("DTSTART;TZID=Asia/Seoul:" + icsLocal(p.y, p.m, p.d, al2(p.hh) + ":" + al2(p.mi)));
+      L.push("DTEND;TZID=Asia/Seoul:" + icsLocal(e.y, e.m, e.d, al2(e.hh) + ":" + al2(e.mi)));
+      L.push("SUMMARY:" + icsEsc("🔔 " + a.title));
+      L.push("DESCRIPTION:" + icsEsc(a.body));
+      L.push("TRANSP:TRANSPARENT");
+      L.push("BEGIN:VALARM");
+      L.push("ACTION:DISPLAY");
+      L.push("TRIGGER:PT0M");
+      L.push("DESCRIPTION:" + icsEsc(a.title));
+      L.push("END:VALARM");
+      L.push("END:VEVENT");
+    });
+    L.push("END:VCALENDAR");
+    return L.join("\r\n") + "\r\n";
+  }
+
+  function downloadAlarmICS(person, days, cfg) {
+    var text = buildAlarmICS(person, days || DATA, cfg || alarmCfg());
+    var fname = alarmFileName(person);
+    try {
+      var blob = new Blob([text], { type: "text/calendar;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = fname; a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {}
+      }, 1500);
+      return true;
+    } catch (e) {
+      try {
+        window.open("data:text/calendar;charset=utf-8," + encodeURIComponent(text), "_blank");
+        return true;
+      } catch (e2) { return false; }
+    }
+  }
+
+  /* ── 알람 탭 화면 ── */
+  var alarmLastMsg = "";
+  function renderAlarm() {
+    var host = document.getElementById("alarm-view");
+    if (!host) return;
+    var cfg = alarmCfg();
+    var list = alarmList(DATA, cfg);
+    var sw = AL_KINDS.map(function (k) {
+      return '<div class="al-opt" data-al="' + k.k + '">' +
+               '<span class="lbl">' + k.lbl + '<small>' + k.sub + '</small></span>' +
+               '<button type="button" class="al-sw' + (cfg[k.k] ? " on" : "") + '" data-al="' + k.k + '" aria-label="' + k.lbl + ' 알람 ' + (cfg[k.k] ? "끄기" : "켜기") + '" aria-pressed="' + (cfg[k.k] ? "true" : "false") + '"></button>' +
+             '</div>';
+    }).join("");
+    var rows = list.map(function (a) {
+      return '<div class="al-row"><span class="al-tag">' + a.tag + '</span>' +
+               '<div class="al-mid"><div class="t1">' + a.label + '</div>' +
+               '<div class="t2">' + alHM(a.at) + '<small>' + alMDWD(a.at) + '</small></div></div></div>';
+    }).join("");
+    var html =
+      '<div class="al-card">' +
+        '<div class="al-hd"><div class="al-ico b">🔔</div><div style="flex:1;min-width:0"><div class="al-ttl">알람 캘린더</div>' +
+        '<div class="al-sub">아이폰은 앱 알람이 안 울려요. 아래 알람을 캘린더에 넣으면 잠금화면에 떠요.</div></div></div>' +
+        '<div class="al-grid">' + sw + '</div>' +
+        '<button type="button" class="al-apply" id="al-get">📅 알람 캘린더(.ics) 받기</button>' +
+        '<p class="al-note">' + crewDisplay(activePerson) + ' · ' + ICS_MONTH_LABEL + ' 남은 알람 <b>' + list.length + '건</b><br>받은 파일을 열고 ‘모두 추가’를 누르면 아이폰 기본 캘린더에 알람이 들어가요.</p>' +
+      '</div>' +
+      '<div class="al-card">' +
+        '<div class="al-hd"><div class="al-ico o">🚆</div><div><div class="al-ttl">역별 알람 기준</div>' +
+        '<div class="al-sub">중간에 다른 열차로 갈아타는 날만 해당돼요</div></div></div>' +
+        '<div class="al-rule"><span>행신발 · 서울역 도착</span><b>' + AL_RULE.hs + '분 전</b></div>' +
+        '<div class="al-rule"><span>수서발 · 발차</span><b>' + AL_RULE.sr + '분 전</b></div>' +
+        '<div class="al-rule"><span>서울발·기타역 · 발차</span><b>' + AL_RULE.se + '분 전</b></div>' +
+        '<div class="al-rule"><span>도중출무 · 준비 시각</span><b>' + AL_RULE.dojung + '분 전</b></div>' +
+        '<div class="al-rule"><span>편승 발차</span><b>' + AL_RULE.pass + '분 전</b></div>' +
+      '</div>' +
+      '<div class="al-card">' +
+        '<div class="al-hd"><div class="al-ico g">📆</div><div><div class="al-ttl">이번 달 남은 알람</div>' +
+        '<div class="al-sub">' + (list.length ? list.length + '건 · 빠른 순서' : '남은 알람이 없어요') + '</div></div></div>' +
+        (rows || '<div class="al-empty">이번 달 남은 알람이 없습니다.</div>') +
+        '<div class="al-status" id="al-status">' + (alarmLastMsg || "") + '</div>' +
+      '</div>';
+    host.innerHTML = html;
+  }
+
+  function bindAlarm() {
+    var host = document.getElementById("alarm-view");
+    if (!host || !host.addEventListener) return;
+    host.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest("[data-al],#al-get") : null;
+      if (!t) return;
+      if (t.id === "al-get") {
+        var n = alarmList(DATA, alarmCfg()).length;
+        if (!n) { alarmLastMsg = "이번 달 남은 알람이 없어서 파일을 만들지 않았어요."; renderAlarm(); return; }
+        var ok = downloadAlarmICS(activePerson, DATA, alarmCfg());
+        alarmLastMsg = ok ? (n + "건을 캘린더 파일로 만들었어요. 파일을 열고 ‘모두 추가’를 누르세요.")
+                          : "캘린더 파일을 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.";
+        renderAlarm();
+        return;
+      }
+      var k = t.getAttribute("data-al");
+      if (!k) return;
+      var cfg = alarmCfg();
+      cfg[k] = !cfg[k];
+      alarmSave(cfg);
+      var allOff = AL_KINDS.every(function (x) { return !cfg[x.k]; });
+      alarmLastMsg = allOff ? "알람을 모두 껐어요." : "";
+      renderAlarm();
+    });
+  }
+
   /* 공개 훅 — 다른 도구·검증에서 바로 쓸 수 있게 (화면 동작에는 영향 없음) */
+  window.BugoAlarm = {
+    rule: AL_RULE,
+    cfg: alarmCfg,
+    saveCfg: alarmSave,
+    ofDay: alarmsOfDay,
+    list: alarmList,
+    build: buildAlarmICS,
+    filename: alarmFileName,
+    download: downloadAlarmICS,
+    render: renderAlarm,
+    haengsin: HAENGSIN_TRAINS
+  };
+  window.BugoApp = {
+    setMode: setMode,
+    days: function () { return DATA; },
+    crew: function () { return activePerson; },
+    today: kstTodayStr,
+    rosterDay: function () { return rtDay; },
+    specCols: SPEC_DET_COLS,
+    hidden: HIDDEN_CREWS,
+    plan: planCodeOf
+  };
+
   window.BugoICS = {
     build: buildICS,
     filename: icsFileName,
@@ -2440,6 +3031,7 @@
     var key = resolveCrew(q) || resolveCrew(saved) || DEFAULT_CREW;
     bindWho();
     bindICS();
+    bindAlarm();
     setCrew(key);
     select(getKstDay(), false);
     if (!q && !saved) openWho(true);

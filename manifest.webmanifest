@@ -1,0 +1,19 @@
+{
+  "name": "부고승소 12월 교번표",
+  "short_name": "부고승소 교번",
+  "description": "부고승소 승무원 교번표 — 달력·표·승무표·명세서·알람(아이폰 캘린더)",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "browser"],
+  "orientation": "any",
+  "background_color": "#f1f3f7",
+  "theme_color": "#243043",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
