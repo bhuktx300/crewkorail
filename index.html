@@ -49,8 +49,12 @@
     }
   }
   html,body{margin:0}
+  /* 좁은 화면·큰 글씨에서 내용이 뷰포트보다 넓어져 페이지가 옆으로 밀리고 왼쪽이 잘리는 것 방지 */
+  html{width:100%;max-width:100%;overflow-x:hidden}
+  @supports (overflow-x:clip){ html,body{overflow-x:clip} }
   body{
     background:var(--bg); color:var(--tx);
+    width:100%;max-width:100%;
     font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
     -webkit-text-size-adjust:100%;
     padding:16px 13px 26px;
@@ -58,16 +62,17 @@
     line-height:1.45;
     -webkit-tap-highlight-color:transparent;
   }
-  .wrap{max-width:1140px;margin:0 auto}
+  .wrap{width:100%;max-width:1140px;min-width:0;margin:0 auto}
 
   /* ── 요약 배너 ── */
   .hero{
     position:relative;
+    max-width:100%;min-width:0;
     background:linear-gradient(155deg,var(--hero1),var(--hero2));
     color:#fff;border-radius:20px;padding:17px 17px 15px;
     box-shadow:0 10px 26px -16px rgba(10,20,40,.8);
   }
-  .hero-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .hero-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;max-width:100%;min-width:0}
   .hero-tools .mode-sw{margin-left:auto}
   .crew-btn{
     display:inline-flex;align-items:center;gap:6px;min-width:0;
@@ -80,13 +85,17 @@
   .crew-btn .cb-ic{font-size:13px;line-height:1;opacity:.9}
   .crew-btn b{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
   .crew-btn .cv{font-size:9px;opacity:.72;line-height:1}
+  /* 로그인한 본인 이름 표시 — 누를 수 없는 칩(동료 선택 없음) */
+  .crew-btn.me-chip{cursor:default;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
+  .crew-btn.me-chip:active{background:rgba(255,255,255,.07)}
   .cm-item .cm-on{font-size:10px;font-weight:800;color:var(--of-fg);margin-left:6px}
   .cm-side{margin-left:auto;display:flex;align-items:center;gap:6px}
-  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;max-width:100%;min-width:0}
+  .hero-top>div{min-width:0;max-width:100%}
   .eyebrow{font-size:11.5px;letter-spacing:.08em;color:rgba(255,255,255,.62);font-weight:600}
-  .hero h1{margin:2px 0 0;font-size:22px;font-weight:800;letter-spacing:-.02em}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
-  .stat{background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:9px 12px 10px}
+  .hero h1{margin:2px 0 0;font-size:22px;font-weight:800;letter-spacing:-.02em;max-width:100%;overflow-wrap:anywhere}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px;min-width:0;max-width:100%}
+  .stat{min-width:0;overflow:hidden;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:9px 12px 10px}
   .stat .k{display:block;font-size:11px;color:rgba(255,255,255,.66);font-weight:600;margin-bottom:1px}
   .stat b{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:19px;font-weight:600;letter-spacing:-.03em}
   .stat small{font-size:10.5px;font-weight:600;opacity:.65;margin-left:2px}
@@ -99,11 +108,11 @@
   .pill.lv{background:rgba(240,187,106,.2);color:#f4d39a}
 
   /* ── 필터 ── */
-  .chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:13px 1px 10px;padding:1px 0 3px}
+  .chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:13px 1px 10px;padding:1px 0 3px;min-width:0;max-width:100%}
   .chip{
-    display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:0;
+    display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:0;max-width:100%;overflow:hidden;
     border:1px solid var(--line);background:var(--card);color:var(--tx2);
-    font:inherit;font-size:11.5px;font-weight:700;padding:7px 1px;border-radius:10px;cursor:pointer;white-space:nowrap;
+    font:inherit;font-size:11.5px;font-weight:700;padding:7px 1px;border-radius:10px;cursor:pointer;white-space:normal;text-align:center;
     transition:background .15s,color .15s,border-color .15s;
   }
   .chip i{display:none}
@@ -113,8 +122,8 @@
   .chip[aria-pressed="true"] i{opacity:1}
 
   /* ── 달력 ── */
-  .layout{display:grid;gap:14px}
-  .cal-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 8px 8px;box-shadow:var(--shadow)}
+  .layout{display:grid;gap:14px;min-width:0;max-width:100%}
+  .cal-card{min-width:0;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px 8px 8px;box-shadow:var(--shadow)}
   .legend{display:flex;flex-wrap:wrap;gap:10px;padding:0 3px 9px;font-size:10.5px;color:var(--tx3);font-weight:600}
   .legend span{display:inline-flex;align-items:center;gap:5px}
   .legend i{width:8px;height:8px;border-radius:3px}
@@ -123,14 +132,15 @@
   .legend .l-of{background:var(--of-chip)}
   .legend .l-cl{background:var(--cl-chip)}
   .legend .l-lv{background:var(--lv-chip)}
-  .wday{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:0 0 6px}
+  .wday{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:0 0 6px;min-width:0}
   .wday span{text-align:center;font-size:11.5px;font-weight:700;color:var(--tx3)}
   .wday span:first-child{color:var(--red)}
   .wday span:last-child{color:var(--sat)}
-  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:0;max-width:100%}
 
   .cell{
     position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;
+    min-width:0;max-width:100%;overflow:hidden;
     min-height:76px;padding:5px 2px 6px;
     border:0;border-radius:11px;background:var(--card2);font:inherit;color:var(--tx2);
     cursor:pointer;-webkit-tap-highlight-color:transparent;
@@ -149,7 +159,7 @@
   .cell .dn.sun{color:var(--red)}
   .cell .dn.sat{color:var(--sat)}
   .lb{
-    max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap;
+    max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
     font-size:9px;font-weight:800;letter-spacing:-.04em;padding:2px 4px;border-radius:5px;
     font-family:"JetBrains Mono",ui-monospace,monospace;
   }
@@ -159,7 +169,7 @@
   .cell.off .sb{background:var(--of-chip);color:var(--of-fg)}
   .cell.close .sb{background:var(--cl-chip);color:var(--cl-fg)}
   .cell.leave .sb{background:var(--lv-chip);color:var(--lv-fg)}
-  .tm{max-width:100%;overflow:hidden;white-space:nowrap;font-size:9px;font-weight:600;color:var(--tx3);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .tm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:600;color:var(--tx3);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
   .dot{position:absolute;left:0;right:0;bottom:4px;text-align:center;pointer-events:none;white-space:nowrap;font-style:normal;font-size:11.5px;font-weight:900;line-height:1.1;letter-spacing:-0.8px;color:#dc2626}
   .dot::after{content:"소집교육"}
   .cell.work .dot,.cell.night .dot{top:3px;right:3px;bottom:auto;left:auto;text-align:right;font-size:8px;letter-spacing:-0.5px}
@@ -191,11 +201,11 @@
   .badge.off{background:var(--of-chip);color:var(--of-fg)}
   .badge.close{background:var(--cl-chip);color:var(--cl-fg)}
   .badge.leave{background:var(--lv-chip);color:var(--lv-fg)}
-  dl.kv{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:13px 0 0}
+  dl.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:13px 0 0;min-width:0}
   dl.kv>div{background:var(--card2);border-radius:10px;padding:7px 10px 8px}
   dl.kv>div.full{grid-column:1/-1}
   dl.kv dt{font-size:10.5px;font-weight:700;color:var(--tx3);margin:0 0 1px}
-  dl.kv dd{margin:0;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  dl.kv dd{margin:0;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere}
   .plus{font-size:10px;font-weight:700;color:var(--tx3);margin-left:3px;vertical-align:1px}
   .note{margin:11px 0 0;font-size:12px;color:var(--tx3);line-height:1.6}
 
@@ -268,7 +278,7 @@
   @media (prefers-color-scheme:dark){.cell .dest{color:#f8fafc}}
   .cell .tm.km-mode{font-size:9.5px;font-weight:800;color:var(--tx);letter-spacing:-0.3px}
   .dist-bar{display:none;flex-direction:column;gap:4px;margin:0 2px 8px;padding:9px 11px;border-radius:10px;background:var(--wk-soft);color:var(--tx);font-size:12px;font-weight:700}
-  .dist-row{display:flex;justify-content:space-between;align-items:center}
+  .dist-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 8px;min-width:0}
   .dist-bar.on{display:flex}
   .dist-bar b{color:var(--wk-fg);font-variant-numeric:tabular-nums}
   @media (prefers-color-scheme:dark){.dist-bar b{color:#7eb6ff}}
@@ -314,7 +324,7 @@
   @media (prefers-color-scheme:dark){ #diagram-modal{--dg-ink:#e6ecf5;--dg-soft:#9aa4b2;--dg-tm:#c3cbd6;--dg-sheet:#12161c} }
   .dg-box{max-width:540px}
   .dg-body{padding:9px 12px 14px;overflow-y:auto;overflow-x:hidden}
-  .dg-form{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-bottom:9px;font-size:11.5px}
+  .dg-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;margin-bottom:9px;font-size:11.5px;min-width:0}
   .dg-frow{display:flex;gap:6px;align-items:baseline;border-bottom:1px dotted var(--line);padding:3px 0;min-width:0}
   .dg-frow span{color:var(--tx3);font-weight:700;font-size:10px;white-space:nowrap}
   .dg-frow b{font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -356,8 +366,9 @@
   }
 
 
-  .mode-sw{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px;margin-left:6px}
-  .mode-sw button{border:none;background:transparent;color:var(--tx2);font:inherit;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .mode-sw{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px;margin-left:6px;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .mode-sw::-webkit-scrollbar{display:none}
+  .mode-sw button{flex:0 0 auto;min-width:0;border:none;background:transparent;color:var(--tx2);font:inherit;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
   .mode-sw button.on{background:#16a34a;color:#fff;box-shadow:0 1px 4px rgba(22,163,74,.28)}
   .spec-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--wk-soft);border-bottom:1px solid var(--line);font-size:12px;font-weight:800;color:var(--tx)}
   .spec-head span b{color:#dc2626}
@@ -383,7 +394,7 @@
   .cal-hd2 b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
   .cal-nav{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:0}
   .cal-nav[disabled]{opacity:.3;cursor:default}
-  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:2px 12px 14px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:2px 12px 14px;min-width:0}
   .cal-wd{text-align:center;font-size:10.5px;font-weight:800;color:var(--tx3);padding:3px 0 5px}
   .cal-wd.sun{color:#dc2626}
   .cal-wd.sat{color:#2563eb}
@@ -403,8 +414,9 @@
   .rt-chip b{font-weight:800}
   .rt-chip button{border:none;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:900;cursor:pointer;line-height:1;padding:0 2px;opacity:.75}
   .rt-count{font-size:11px;font-weight:800;color:var(--tx3);margin-left:auto;white-space:nowrap}
-  .rt-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:7px 8px 9px;box-shadow:var(--shadow)}
-  .rt-row,.rt-head{display:grid;grid-template-columns:58px 38px 44px 38px 44px minmax(0,1fr);gap:3px;align-items:center}
+  .rt-card{min-width:0;max-width:100%;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:7px 8px 9px;box-shadow:var(--shadow)}
+  .rt-row,.rt-head{display:grid;grid-template-columns:58px 38px 44px 38px 44px minmax(0,1fr);gap:3px;align-items:center;min-width:0;overflow:hidden}
+  .rt-row>*,.rt-head>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rt-head{padding:4px 7px 6px;font-size:10.5px;font-weight:800;color:var(--tx3);letter-spacing:-.02em}
   .rt-head span:nth-child(3),.rt-head span:nth-child(5){color:var(--tx2)}
   .rt-row{position:relative;padding:8px 7px;border-radius:9px;background:var(--card2);margin-bottom:3px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--tx)}
@@ -492,7 +504,7 @@
   .al-ico.g{background:rgba(22,163,74,.14);color:#15803d}
   .al-ttl{font-size:14px;font-weight:800;letter-spacing:-.01em}
   .al-sub{font-size:11.5px;color:var(--tx2);font-weight:600;margin-top:1px;line-height:1.4}
-  .al-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+  .al-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px;min-width:0}
   .al-opt{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 9px;border-radius:11px;border:1px solid var(--line);background:var(--card2);font-size:11.5px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .al-opt span.lbl{min-width:0}
   .al-opt small{display:block;font-size:9.5px;font-weight:700;color:var(--tx3);margin-top:1px}
@@ -520,23 +532,126 @@
     .al-apply{background:#1d4ed8;box-shadow:none}
   }
 
+  /* ── 첫 화면: 사번 + 이름 로그인 게이트 ──
+     이 기기에 로그인한 승무원이 없을 때는 교번표를 그리지 않고 이 화면만 보여 준다.
+     (박상재 교번이 첫 화면에 먼저 뜨지 않도록 .wrap 자체를 숨긴다) */
+  body.gate-lock{overflow:hidden}
+  body.gate-lock .wrap{display:none}
+  .gate{
+    display:none;position:fixed;inset:0;z-index:1100;
+    background:var(--bg);color:var(--tx);
+    padding:calc(14px + env(safe-area-inset-top)) calc(13px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(13px + env(safe-area-inset-left));
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  .gate.on{display:flex;flex-direction:column;align-items:center}
+  .gate-box{
+    width:100%;max-width:420px;min-width:0;margin:auto 0;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:13px 12px 13px;
+  }
+  .gate-hero{
+    max-width:100%;min-width:0;
+    background:linear-gradient(155deg,var(--hero1),var(--hero2));
+    color:#fff;border-radius:15px;padding:14px 15px 15px;margin-bottom:13px;
+  }
+  .gate-eyebrow{font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.62);font-weight:600}
+  .gate-hero h1{margin:3px 0 0;font-size:21px;font-weight:800;letter-spacing:-.02em;max-width:100%;overflow-wrap:anywhere}
+  .gate-lead{margin:8px 0 0;font-size:12px;line-height:1.55;font-weight:600;color:rgba(255,255,255,.84);max-width:100%;overflow-wrap:anywhere}
+  .gate-form{display:flex;flex-direction:column;min-width:0}
+  .gate-lb{margin:2px 2px 5px;font-size:11.5px;font-weight:800;color:var(--tx2)}
+  .gate-in{
+    width:100%;min-width:0;padding:12px 12px;margin-bottom:10px;
+    border:1px solid var(--line);border-radius:11px;background:var(--card2);color:var(--tx);
+    font:inherit;font-size:16px;font-weight:700;outline:none;
+    -webkit-appearance:none;appearance:none;
+  }
+  .gate-in::placeholder{font-weight:600;color:var(--tx3)}
+  .gate-in:focus{border-color:var(--wk-fg);box-shadow:0 0 0 3px rgba(22,86,192,.14)}
+  .gate-go{
+    width:100%;margin-top:2px;padding:13px;border:0;border-radius:12px;
+    background:#1656c0;color:#fff;font:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .gate-go:active{background:#12459c}
+  .gate-err{min-height:17px;margin:8px 2px 0;font-size:12px;line-height:1.45;font-weight:800;color:var(--red);text-align:center}
+  .gate-note{padding:8px 4px 0;font-size:10.5px;line-height:1.6;color:var(--tx3);font-weight:600;text-align:center}
+  @media (prefers-color-scheme:dark){ .gate-go{background:#1d4ed8} .gate-go:active{background:#1e40af} }
+  .out-btn{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.065)}
+
   /* ── iOS 스크롤 관성 ── */
   .tbl-scroll,.modal-body,.cm-list{-webkit-overflow-scrolling:touch}
+
+  /* ── 비실동(휴가·병가) 탭 ── */
+  #nonatul-view{display:none}
+  #nonatul-view.on{display:block}
+  .na-wrap{padding:12px 12px 14px}
+  .na-top{display:flex;align-items:center;gap:6px;margin:0 2px 10px}
+  .na-top b{font-size:15px;letter-spacing:-.02em}
+  .na-yr{width:26px;height:26px;border:1px solid var(--line);background:var(--bg);color:var(--tx2);border-radius:9px;font:inherit;font-size:15px;font-weight:800;line-height:1;cursor:pointer;padding:0}
+  .na-src{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--tx3)}
+  .na-sum{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 11px;border:1px solid var(--line);border-radius:13px;background:var(--bg)}
+  .na-sum-k{display:flex;align-items:baseline;gap:3px;font-size:11px;font-weight:700;color:var(--tx3)}
+  .na-sum-k b{font-size:16px;font-weight:900;color:var(--tx);letter-spacing:-.02em}
+  .na-sum-k i{font-style:normal;font-size:11px;color:var(--tx3)}
+  .na-pills{display:flex;flex-wrap:wrap;gap:5px;width:100%}
+  .na-pill{padding:3px 8px;border-radius:999px;background:var(--lv-soft);color:var(--lv-fg);font-size:10.5px;font-weight:800}
+  .na-pill b{font-weight:800}
+  .na-bar{display:flex;align-items:center;gap:8px;margin:12px 2px 6px}
+  .na-who{font-size:11.5px;font-weight:800;color:var(--tx2)}
+  .na-sorts{margin-left:auto;display:flex;gap:4px}
+  .na-sorts button{border:1px solid var(--line);background:var(--card);color:var(--tx3);font:inherit;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;cursor:pointer}
+  .na-sorts button.on{background:#16a34a;border-color:#16a34a;color:#fff}
+  .na-list{display:flex;flex-direction:column;gap:7px}
+  .na-row{padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  .na-row-top{display:flex;align-items:center;gap:8px}
+  .na-row-top b{font-size:12.5px;font-weight:800;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .na-days{margin-left:auto;font-size:11px;font-weight:800;color:var(--lv-fg);background:var(--lv-soft);border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .na-row-bot{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:11px;color:var(--tx3);font-weight:600}
+  .na-dt{font-variant-numeric:tabular-nums}
+  .na-rs{color:var(--tx2);min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .na-empty{text-align:center;padding:26px 10px 22px;color:var(--tx3)}
+  .na-empty b{display:block;font-size:13px;color:var(--tx2);margin-bottom:6px}
+  .na-empty p{margin:0;font-size:11.5px;line-height:1.6}
+  .na-cell{color:var(--lv-fg);font-weight:800}
+  .na-cell .na-rs{color:var(--tx3);font-weight:600;font-size:11px}
 </style>
 </head>
 <body>
+<!-- 첫 화면: 사번 + 이름 로그인 — 이 기기에 로그인한 승무원이 없을 때만 뜬다. -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-box">
+    <div class="gate-hero">
+      <div class="gate-eyebrow">2026 · DECEMBER · 부고승소</div>
+      <h1 id="gate-title">사번 로그인</h1>
+      <p class="gate-lead">부고승소 교번표 · 본인 사번과 이름을 넣으면 내 교번이 열립니다. 다음부터는 이 기기에 기억돼 바로 열려요.</p>
+    </div>
+    <form class="gate-form" id="gate-form" novalidate autocomplete="on">
+      <label class="gate-lb" for="gate-emp">사번</label>
+      <input class="gate-in" id="gate-emp" name="emp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="username" placeholder="사번 6자리">
+      <label class="gate-lb" for="gate-name">이름</label>
+      <input class="gate-in" id="gate-name" name="name" type="text" autocomplete="name" placeholder="이름">
+      <button type="submit" class="gate-go" id="gate-go">로그인</button>
+      <p class="gate-err" id="gate-err" role="alert"></p>
+    </form>
+    <p class="gate-note">사번과 이름이 명단과 같아야 들어갈 수 있어요.<br>로그인하면 본인 교번표만 볼 수 있습니다.</p>
+  </div>
+</div>
+
 <div class="wrap">
 
   <header class="hero">
     <div class="hero-top">
       <div>
         <div class="eyebrow">2026 · DECEMBER · 부고승소</div>
-        <h1 id="hero-title">12월 교번표</h1>
+        <h1 id="hero-title">12월</h1>
       </div>
     </div>
     <div class="hero-tools">
-      <button type="button" class="crew-btn" id="crew-btn" aria-haspopup="dialog" aria-label="승무원 선택">
-        <span class="cb-ic" aria-hidden="true">👤</span><b id="crew-name">–</b><span class="cv" aria-hidden="true">▾</span>
+      <span class="crew-btn me-chip" id="me-chip" aria-label="내 교번표">
+        <span class="cb-ic" aria-hidden="true">👤</span><b id="crew-name">–</b>
+      </span>
+      <button type="button" class="crew-btn out-btn" id="logout-btn" aria-label="로그아웃">
+        <span class="cb-ic" aria-hidden="true">🔒</span><b id="logout-label">로그아웃</b>
       </button>
       <button type="button" class="crew-btn ics-btn" id="ics-btn" aria-haspopup="dialog" aria-label="폰 달력에 저장">
         <span class="cb-ic" aria-hidden="true">📅</span><b>달력 저장</b>
@@ -547,6 +662,7 @@
         <button type="button" data-mode="roster">승무표</button>
         <button type="button" data-mode="spec">명세서</button>
         <button type="button" data-mode="alarm">알람</button>
+        <button type="button" data-mode="nonatul">비실동</button>
       </div>
     </div>
     <div class="stats">
@@ -574,6 +690,7 @@
   <section class="tbl-wrap" id="table-view"><div class="tbl-scroll"><table class="ktbl" id="ktbl"></table></div></section>
   <section class="tbl-wrap" id="spec-view"><div class="spec-head" id="spec-head"></div><div class="tbl-scroll"><table class="ktbl" id="stbl"></table></div></section>
   <section id="alarm-view"></section>
+  <section class="tbl-wrap" id="nonatul-view"></section>
 
   <section id="roster-view">
     <div class="rt-bar">
@@ -600,7 +717,6 @@
         <span><i class="l-ng"></i>박사업</span>
         <span><i class="l-of"></i>휴일 S</span>
         <span><i class="l-cl"></i>박사업 ~</span>
-        <span><i class="l-lv"></i>돌봄휴가</span>
         <span><i class="l-sub"></i>휴일충당 S</span>
       </div>
       <div class="dist-bar" id="dist-bar"><div class="dist-row"><span>총 사업거리 <b id="db-total">–</b></span><span id="db-avg" style="font-size:11px;color:var(--tx3)"></span></div><div class="dist-row"><span>휴일충당 제외 <b id="db-base">–</b></span><span id="db-sub" style="font-size:11px;color:var(--tx3)"></span></div></div>
@@ -647,18 +763,6 @@
     <div class="cal-hd2"><button type="button" class="cal-nav" id="cal-prev" aria-label="이전 달">◀</button><b id="cal-ym"></b><button type="button" class="cal-nav" id="cal-next" aria-label="다음 달">▶</button></div>
     <div class="cal-grid" id="cal-grid"></div>
     <p class="cal-note">진한 날짜만 승무표가 있어요. 화살표로는 하루씩 넘기고, 가운데 날짜를 누르면 달력에서 골라요.</p>
-  </div>
-</div>
-
-<div class="modal-bg" id="who-modal" role="dialog" aria-modal="true" aria-labelledby="who-title">
-  <div class="modal-box">
-    <div class="modal-hd"><h2 id="who-title">승무원 선택</h2><button type="button" class="modal-x" id="who-close" aria-label="닫기">✕</button></div>
-    <div class="modal-sub" id="who-sub">부고승소 · 내 이름을 고르면 내 교번표로 바뀝니다</div>
-    <div class="modal-body">
-      <input type="search" class="cm-search" id="who-q" placeholder="이름으로 검색 (예: 박상재, 양해용, 김용구)" autocomplete="off">
-      <div class="cm-list" id="who-list"></div>
-      <p class="cm-note" id="who-note">선택한 이름은 이 기기에 저장돼 다음에 열어도 그대로예요.</p>
-    </div>
   </div>
 </div>
 
@@ -779,7 +883,7 @@
   function typeLabel(day) {
     if (day.t === "work") return day.cls === 2 ? "박사업" : "주간사업";
     if (day.t === "close") return "박사업";
-    if (day.t === "leave") return "유급휴가";
+    if (day.t === "leave") return leaveLabel(day);
     return "휴일";
   }
   function hasNextDayEnd(day) {
@@ -908,7 +1012,11 @@
         var closeTm = day.pe || ((prev && prev.t === "work") ? prev.en : "박사업");
         inner = '<span class="sb">~</span><span class="tm">' + closeTm + '</span>';
       } else if (day.t === "leave") {
-        inner = '<span class="sb">휴가</span><span class="tm">돌봄</span>';
+        var lvS = leaveShort(day.lv && day.lv.name);
+        var lvR = (day.lv && day.lv.reason) ? day.lv.reason : "돌봄";
+        aria += (day.lv && day.lv.reason ? ", " + day.lv.reason : "") +
+                (day.lv && day.lv.days > 1 ? ", " + day.lv.days + "일" : "");
+        inner = '<span class="sb">' + naEsc(lvS || "휴가") + '</span><span class="tm">' + naEsc(lvR) + '</span>';
       } else {
         inner = '<span class="sb">S</span><span class="tm">휴일</span>';
       }
@@ -1038,8 +1146,13 @@
                 '<p class="note">전날 박사업을 마치고 쉬는 날이에요.</p>';
       }
     } else if (day.t === "leave") {
-      html += '<dl class="kv"><div class="full"><dt>구분</dt><dd>유급 가족돌봄휴가 (추가 1일)</dd></div></dl>' +
-              '<p class="note">근무 없이 유급으로 쉬는 날이에요.</p>';
+      var lv = day.lv || null;
+      html += '<dl class="kv"><div class="full"><dt>구분</dt><dd>' + naEsc(leaveName(day)) + '</dd></div>' +
+                (lv && lv.reason ? '<div class="full"><dt>사유</dt><dd>' + naEsc(lv.reason) + '</dd></div>' : "") +
+                (lv && lv.days > 1 ? '<div><dt>일수</dt><dd>' + lv.days + "일</dd></div>" : "") +
+                (lv && lv.st && lv.en && lv.st !== lv.en ? '<div><dt>기간</dt><dd>' + naDay(lv.st) + " ~ " + naDay(lv.en) + "</dd></div>" : "") +
+              "</dl>" +
+              '<p class="note">근무 없이 쉬는 날이에요.' + (lv ? " XRois 비실동현황에 올라온 내역이에요." : "") + '</p>';
     } else {
       html += '<dl class="kv"><div class="full"><dt>구분</dt><dd>휴일 (S)</dd></div></dl>' +
               '<p class="note">근무가 없는 휴일이에요.</p>';
@@ -1125,6 +1238,7 @@
   var specView = document.getElementById("spec-view");
   var calLayout = document.getElementById("cal-layout");
   var chipsBar = document.querySelector(".chips");
+  var nonatulView = document.getElementById("nonatul-view");
   var modalBg = document.getElementById("dia-modal");
   var diaCtx = null;
   var WDAYS = ["일","월","화","수","목","금","토"];
@@ -1362,6 +1476,42 @@
     return "";
   }
 
+  /* 구간(첫 열차 앞·열차 사이·마지막 열차 뒤)의 비승무 단계를 구분별로 묶는다
+     — 같은 구분(승계·휴게 등)이 여러 번 나오면 그 구간 안에서 시간을 더한다 */
+  function dgGapItems(seg) {
+    var out = [], idx = {};
+    (seg || []).forEach(function (e) {
+      var d = dgSpan(e.t1, e.t2);
+      if (!e.kind || !(d > 0)) return;
+      if (idx[e.kind] == null) { idx[e.kind] = out.length; out.push({ kind: e.kind, min: 0 }); }
+      out[idx[e.kind]].min += d;
+    });
+    return out;
+  }
+  /* 글자 폭 어림값 (한글 9.6px · 영문/숫자 5.3px, .dg-wt 9.5px 기준) */
+  function dgTextW(s) {
+    var w = 0;
+    for (var i = 0; i < s.length; i++) w += (s.charCodeAt(i) < 128 ? 5.3 : 9.6);
+    return w;
+  }
+  /* "정리 00:10 · 휴게 01:00" — 구간 폭에 맞춰 줄을 나눈다 */
+  function dgGapLines(items, gapMin, maxW) {
+    var parts = (items || []).map(function (it) { return it.kind + " " + dgHM(it.min); });
+    if (!parts.length) return [];
+    var sum = 0;
+    (items || []).forEach(function (it) { sum += it.min; });
+    var rest = Math.round(gapMin - sum);
+    if (rest >= 5) parts.push("대기 " + dgHM(rest));   /* 단계에 안 잡히는 남은 시간 */
+    var lines = [], line = "";
+    parts.forEach(function (p) {
+      var t = line ? line + " · " + p : p;
+      if (line && dgTextW(t) > maxW) { lines.push(line); line = p; }
+      else line = t;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
   /* 승무행로 다이어그램 (SVG) */
   function dgSVG(steps) {
     var model = dgModel(steps);
@@ -1413,11 +1563,30 @@
       return '<svg class="dg-svg" viewBox="0 0 ' + W + ' ' + H1 + '" width="' + W + '" height="' + H1 + '" role="img" aria-label="승무행로 다이어그램">' + g.join("") + "</svg>";
     }
 
+    /* 열차 사이 구간의 비승무 단계 — 글자 줄 수만큼 세로 간격을 넓힌다 */
+    var gapInfo = [];
+    for (var gi = 1; gi < moves.length; gi++) {
+      var gp = moves[gi - 1], gc = moves[gi];
+      var gxa = xs[gp.to], gxb = xs[gc.from];
+      var gwait = dgSpan(gp.t2, gc.t1);
+      var gleft = false, gmax = 60;
+      if (gxa != null && gxb != null) {
+        if (gxa === gxb) {
+          gleft = gxa > W * 0.55;
+          gmax = gleft ? (gxa - 13) : (W - gxa - 13);
+        } else {
+          gmax = Math.max(60, Math.abs(gxb - gxa) - 10);
+        }
+      }
+      gapInfo[gi] = { wait: gwait, left: gleft, lines: dgGapLines(dgGapItems(segs[gi]), gwait, gmax) };
+    }
     var ys = [];
     moves.forEach(function (m, i) {
       if (i === 0) { ys.push(TOP); return; }
       var wait = dgSpan(moves[i - 1].t2, m.t1);
-      ys.push(ys[i - 1] + ROW + 14 + Math.min(46, Math.max(0, wait) * 0.4));
+      var need = (gapInfo[i] && gapInfo[i].lines.length) || 0;
+      var gap = Math.max(14 + Math.min(46, Math.max(0, wait) * 0.4), need ? need * 11.4 + 8 : 0);
+      ys.push(ys[i - 1] + ROW + gap);
     });
 
     moves.forEach(function (m, i) {
@@ -1457,12 +1626,18 @@
         g.push(dgMarker(e.kind, mx, midY));
       });
       var wmin = dgSpan(p.t2, c.t1);
-      if (wmin >= 25) {
+      var info = gapInfo[i];
+      var wl = (info && info.lines.length) ? info.lines : (wmin >= 25 ? ["대기 " + dgHM(wmin)] : []);
+      if (wl.length) {
         var lx, anc;
         if (xa === xb) {
-          if (xa > W - 64) { lx = xa - 9; anc = "end"; } else { lx = xa + 9; anc = "start"; }
+          if (info && info.left) { lx = xa - 9; anc = "end"; } else { lx = xa + 9; anc = "start"; }
         } else { lx = (xa + xb) / 2; anc = "middle"; }
-        g.push('<text class="dg-wt" x="' + lx + '" y="' + (midY + 4) + '" text-anchor="' + anc + '">' + dgEsc("대기 " + dgHM(wmin)) + "</text>");
+        var ly0 = (xa === xb) ? (midY - (wl.length - 1) * 5.7 + 3.4)
+                              : (midY - 8 - (wl.length - 1) * 5.7 + 3.4);
+        wl.forEach(function (t, li) {
+          g.push('<text class="dg-wt" x="' + lx + '" y="' + (ly0 + li * 11.4) + '" text-anchor="' + anc + '">' + dgEsc(t) + "</text>");
+        });
       }
     }
 
@@ -1478,9 +1653,44 @@
       g.push(dgMarker(e.kind, xl, ys[ys.length - 1] + 26));
     });
 
-    var H = ys[ys.length - 1] + BOT + (lastSeg.length ? 10 : 0);
+    /* 첫 열차 앞(출무~) · 마지막 열차 뒤(~퇴근) 구간의 비승무 단계 */
+    var preItems = dgGapItems(segs[0]);
+    var postItems = dgGapItems(segs[moves.length]);
+    var postMk = (segs[moves.length] || []).some(function (e) {
+      return e.kind === "입환" || e.kind === "감시" || e.kind === "비상";
+    });
+    var preX = xs[moves[0].from], postX = xs[moves[moves.length - 1].to];
+    var preSide = (preX != null && preX > W * 0.55) ? "end" : "start";
+    var postSide = (postX != null && postX > W * 0.55) ? "end" : "start";
+    var preMaxW = preX == null ? 0 : (preSide === "end" ? (preX - 8) : (W - preX - 8));
+    var postMaxW = postX == null ? 0 : (postSide === "end" ? (postX - 8) : (W - postX - 8));
+    var preLines = preItems.length ? dgGapLines(preItems, 0, Math.max(60, preMaxW)) : [];
+    var postLines = postItems.length ? dgGapLines(postItems, 0, Math.max(60, postMaxW)) : [];
+    function dgEdge(lines, x, y, side) {
+      if (!lines.length || x == null) return;
+      var ea = side === "end" ? "end" : "start";
+      var ex = side === "end" ? x - 2 : x + 2;
+      lines.forEach(function (t, ii) {
+        g.push('<text class="dg-wt" x="' + ex + '" y="' + (y + 26 + ii * 11.4) + '" text-anchor="' + ea + '">' + dgEsc(t) + "</text>");
+      });
+    }
+    dgEdge(preLines, preX, ys[0], preSide);
+    var postBase = ys[ys.length - 1] + (postMk ? 14 : 0);
+    dgEdge(postLines, postX, postBase, postSide);
+    var edgeBottom = BOT;
+    if (postLines.length) {
+      edgeBottom = Math.max(edgeBottom, (postMk ? 14 : 0) + 26 + (postLines.length - 1) * 11.4 + 12);
+    }
+    var H = ys[ys.length - 1] + edgeBottom + (lastSeg.length ? 10 : 0);
     return '<svg class="dg-svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="승무행로 다이어그램">' + g.join("") + "</svg>";
   }
+
+  /* 검증 스크립트용 창구 — 행로표 다이어그램(SVG) */
+  window.BugoDuty = {
+    dias: function () { return Object.keys(DIA_STEPS); },
+    steps: function (dia) { return DIA_STEPS[dia] || null; },
+    svg: function (dia) { return dgSVG(DIA_STEPS[dia] || []); }
+  };
 
   /* 다이아 사업거리 — 상세 스텝(승무지도 동승 포함)에서 계산 */
   function dgKmOf(dia) {
@@ -1651,7 +1861,10 @@
       var trCls = (day.d === todayD) ? "is-today" : "";
 
       if (day.t === "leave") {
-        html += '<tr class="' + trCls + '"><td class="' + dCls + '">' + dTxt + '</td><td colspan="5" style="color:var(--lv-fg);font-weight:800">유급 가족돌봄휴가(추가1일)</td><td class="' + hyCls + '">' + hyTxt + '</td></tr>';
+        if (day.t === "leave") {
+          html += '<tr class="' + trCls + '"><td class="' + dCls + '">' + dTxt + '</td><td colspan="5" class="na-cell">' + naEsc(leaveName(day)) + (day.lv && day.lv.reason ? '<span class="na-rs"> · ' + naEsc(day.lv.reason) + '</span>' : "") + '</td><td class="' + hyCls + '">' + hyTxt + '</td></tr>';
+          return;
+        }
         return;
       }
       var diaCell = "";
@@ -1685,7 +1898,7 @@
     /* 표는 세로로 길어서, 열 때마다 오늘 행이 보이게 자리를 맞춘다 */
     try {
       var todayRow = document.querySelector("#ktbl tr.is-today");
-      if (todayRow && typeof todayRow.scrollIntoView === "function") todayRow.scrollIntoView({ block: "center" });
+      if (todayRow && typeof todayRow.scrollIntoView === "function") todayRow.scrollIntoView({ block: "center", inline: "nearest" });
     } catch (e) {}
   }
 
@@ -1731,7 +1944,10 @@
       var isHolRow = (day.t === "off" || !!day.sub);
       var trCls = (isHolRow ? "is-hol" : "") + (day.sub ? " is-sub" : "");
       if (day.t === "leave") {
-        rows += '<tr><td>' + dTxt + '</td><td style="color:var(--lv-fg);font-weight:800">유급 가족돌봄휴가(추가1일)</td><td></td><td>0</td><td></td>' + EMPTY_DET + '</tr>';
+        if (day.t === "leave") {
+          rows += '<tr><td>' + dTxt + '</td><td class="na-cell">' + naEsc(leaveName(day)) + (day.lv && day.lv.reason ? '<span class="na-rs"> · ' + naEsc(day.lv.reason) + '</span>' : "") + '</td><td></td><td>0</td><td></td>' + EMPTY_DET + '</tr>';
+          return;
+        }
         return;
       }
       if (day.t === "work") {
@@ -2103,10 +2319,12 @@
     rosterView.classList.toggle("on", curMode === "roster");
     var alarmView = document.getElementById("alarm-view");
     if (alarmView) alarmView.classList.toggle("on", curMode === "alarm");
+    nonatulView.classList.toggle("on", curMode === "nonatul");
     if (curMode === "tbl") renderTable();
     if (curMode === "spec") renderSpec();
     if (curMode === "roster") { rosterToToday(); renderRoster(); }
     if (curMode === "alarm") renderAlarm();
+    if (curMode === "nonatul") renderNonatul();
   }
 
   Array.prototype.forEach.call(document.querySelectorAll(".mode-sw button"), function (btn) {
@@ -2116,7 +2334,161 @@
   /* ══════════ 공용: 승무원 선택 · 내 교번표 자동 생성 ══════════ */
   var DEFAULT_CREW = "박상재";
   var K_CREW = "bugo_selected_crew";
+  var K_LOGIN = "bugo_login";            /* {"emp":"205371","name":"박상재"} — 사번+이름 로그인 확인본 */
   var activePerson = DEFAULT_CREW;
+
+  /* ── 사번 → 이름 (2026-12월 가교번 엑셀 3시트: 본소·대구·지원기장조에서 추출) ──
+     로그인은 이 표에 있는 사번과 이름이 정확히 맞을 때만 된다. 12월 승무표(ROSTER)에 없는
+     이름은 넣지 않았다. 사번이 빠진 승무원은 여기에 한 줄 더 넣으면 바로 로그인된다. */
+  var EMP_MAP = {
+    "202844":"강구필",
+    "201138":"강석규",
+    "206072":"강정훈",
+    "870048":"강주식",
+    "205176":"강현묵",
+    "205246":"강형탁",
+    "960096":"곽태호",
+    "860254":"권두현",
+    "941286":"권문평",
+    "970095":"권상학",
+    "950490":"권영민",
+    "205192":"권영인",
+    "980372":"권혁대",
+    "991831":"권형배",
+    "200310":"길윤종",
+    "850261":"김갑성",
+    "202414":"김광영",
+    "941380":"김규민",
+    "205881":"김덕률",
+    "900675":"김동현",
+    "941385":"김명동",
+    "941470":"김명훈",
+    "206229":"김성수",
+    "201203":"김성희",
+    "201241":"김승철",
+    "941381":"김시영",
+    "920047":"김영권",
+    "960093":"김영삼",
+    "991777":"김영수",
+    "205250":"김영철",
+    "205362":"김오곤",
+    "205194":"김용구",
+    "201246":"김원기",
+    "981358":"김원조",
+    "980357":"김재구",
+    "980026":"김재형",
+    "950052":"김정규",
+    "206412":"김정홍",
+    "981360":"김준수",
+    "981291":"김지훈",
+    "960298":"김진영",
+    "911090":"김진환",
+    "941384":"김창호",
+    "201649":"김태건",
+    "921251":"김태명",
+    "205365":"김택현",
+    "981392":"김헌수",
+    "990955":"김현기",
+    "930315":"김후동",
+    "205367":"김희주",
+    "920077":"노윤우",
+    "206400":"문영철",
+    "205249":"박강영",
+    "941240":"박규태",
+    "205368":"박남용",
+    "205201":"박대영",
+    "132822":"박상영",
+    "205371":"박상재",
+    "850997":"박선영",
+    "202778":"박세진",
+    "910203":"박재성",
+    "931356":"박정권",
+    "206667":"박정호",
+    "991470":"박진수",
+    "980667":"박태상",
+    "205206":"박현우",
+    "990739":"배병욱",
+    "205374":"백상민",
+    "920207":"백승달",
+    "206398":"백승철",
+    "991826":"백인기",
+    "205375":"서강민",
+    "205376":"서원기",
+    "910885":"석윤진",
+    "910856":"석지훈",
+    "890140":"소영민",
+    "950122":"손병기",
+    "205211":"신동우",
+    "850181":"신병주",
+    "941373":"신종화",
+    "205379":"신진성",
+    "201272":"심영수",
+    "941282":"안동관",
+    "980389":"양기영",
+    "960223":"양기창",
+    "950009":"양수형",
+    "205237":"양해용",
+    "206320":"양희진",
+    "206247":"오경근",
+    "130683":"오두현",
+    "991941":"오봉교",
+    "205214":"오상경",
+    "941299":"우남열",
+    "980004":"우동하",
+    "970163":"유태영",
+    "980397":"윤경섭",
+    "205215":"윤옥현",
+    "952078":"윤재권",
+    "205380":"이경수",
+    "206394":"이광희",
+    "207785":"이규석",
+    "981382":"이상덕",
+    "991773":"이상화",
+    "205075":"이세웅",
+    "950053":"이승제",
+    "931629":"이우경",
+    "931303":"이웅희",
+    "980840":"이윤수",
+    "205217":"이장민",
+    "205384":"이장식",
+    "130757":"이재현",
+    "206201":"이재호",
+    "910821":"이중규",
+    "981375":"이해성",
+    "950060":"임대규",
+    "950353":"임재규",
+    "840996":"장남식",
+    "970293":"장성환",
+    "980371":"장우영",
+    "139028":"전진섭",
+    "940284":"정경철",
+    "991298":"정광희",
+    "201286":"정삼락",
+    "980373":"정영래",
+    "930636":"정진후",
+    "981387":"정하덕",
+    "970040":"조덕상",
+    "206340":"조민철",
+    "200801":"조병구",
+    "205401":"조성훈",
+    "900749":"조영규",
+    "201444":"조재열",
+    "205220":"조준현",
+    "901122":"조찬규",
+    "205188":"진성호",
+    "981281":"진승기",
+    "931625":"차수원",
+    "205405":"최원식",
+    "206664":"최정훈",
+    "921204":"최종호",
+    "206289":"최현석",
+    "941724":"표재현",
+    "205406":"하승한",
+    "205410":"한정훈",
+    "980674":"함유인",
+    "981362":"황병희"
+  };
+  var K_EMP = "bugo_login_emp";
 
   /* 다이아 사업거리 (XRois 값 우선, 없으면 행로 스텝에서 계산) */
   var DIA_KM_MAP = {
@@ -2318,6 +2690,237 @@
     return list;
   }
 
+  /* ── 비실동(휴가·병가) 내역 ────────────────────────────────────────────────
+     XRois 「비실동현황」은 **로그인한 본인 것만** 나온다(사번 파라미터가 없다).
+       · 내장 window.NONATUL  — 이 앱을 쓰는 박상재 본인 것만
+       · bugo_cache_nonatul_v1 — 앱에서 XRois 로그인해 받아 온 '그 사번' 본인 것만
+     다른 사번으로 로그인했거나, 이름을 바꿔 다른 승무원을 보는 중이면 어느 쪽도 쓰지 않는다.
+     (남의 비실동이 내 달력·표에 붙는 일이 없게 하는 것이 이 블록의 첫 번째 규칙이다) */
+  var K_NONATUL = "bugo_cache_nonatul_v1";
+  var NONATUL_EMP = "205371";          /* 내장 NONATUL 의 주인 — 박상재 */
+  var NONATUL_NAME = "박상재";
+  var naYear = 0, naSort = "desc";
+
+  function naSelfEmp() {     try { var n = normEmp(localStorage.getItem(K_EMP) || ""); if (n) return n; } catch (e) {}
+    var lg = savedLogin();
+    return lg ? String(lg.emp || "") : ""; }
+  function naSelfName() {     var lg = savedLogin();
+    return lg ? String(lg.name || "") : ""; }
+  function naYm() {     var r = (typeof R !== "undefined" && R && R.month) ? String(R.month) : "";
+    return /^\d{4}-\d{2}$/.test(r) ? r : "2026-12"; }
+
+  function naCurYear() { return new Date(Date.now() + 9 * 3600000).getUTCFullYear(); }
+  function naPad2(n) { return (n < 10 ? "0" : "") + n; }
+  function naDisp(v) { var s = String(v == null ? "" : v).trim(); return s.charAt(0) === "*" ? s.slice(1) : s; }
+  function naSame(a, b) {
+    var x = String(a == null ? "" : a).trim(), y = String(b == null ? "" : b).trim();
+    if (!x || !y) return false;
+    if (x === y) return true;
+    var xb = x.charAt(0) === "*" ? x.slice(1) : x, yb = y.charAt(0) === "*" ? y.slice(1) : y;
+    return xb === yb && (x.charAt(0) === "*" || y.charAt(0) === "*");
+  }
+  function naEsc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function naCacheRead() {
+    try { var raw = localStorage.getItem(K_NONATUL); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  function naBuiltinYears() {
+    var src = (typeof window !== "undefined" && window.NONATUL) ? window.NONATUL : null;
+    if (!src || typeof src !== "object") return null;
+    var years = {}, has = false;
+    Object.keys(src).forEach(function (k) {
+      if (/^\d{4}$/.test(k) && Object.prototype.toString.call(src[k]) === "[object Array]") {
+        years[k] = src[k]; has = true;
+      }
+    });
+    return has ? years : null;
+  }
+  /* 지금 화면의 이 사람에게 붙일 비실동 자료 — 없으면 null */
+  function nonatulFor(person) {
+    var who = String(person == null ? activePerson : person).trim();
+    if (!who) return null;
+    var emp = String(naSelfEmp() || "").trim(), meName = String(naSelfName() || "").trim();
+    var viewingOther = !!(meName && !naSame(who, meName));   /* 로그인한 본인이 아닌 사람을 보는 중 */
+    var cache = naCacheRead();
+    if (cache && cache.years && !viewingOther) {
+      var cEmp = String(cache.empNo || "").trim(), cName = String(cache.name || "").trim();
+      var empOk = !!cEmp && (!emp || cEmp === emp);
+      var nameOk = !cName || naSame(who, cName);
+      if (empOk && nameOk) return { years: cache.years, src: "xrois", at: String(cache.syncedAt || "") };
+    }
+    var years = naBuiltinYears();
+    if (years && naSame(who, NONATUL_NAME) && !viewingOther) {
+      if (!emp || emp === NONATUL_EMP) return { years: years, src: "builtin", at: "" };
+    }
+    return null;
+  }
+  function naIso(v) {
+    var s = String(v == null ? "" : v).replace(/[^0-9]/g, "");
+    return s.length === 8 ? s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8) : "";
+  }
+  /* XRois 원본(nonAtulStDt…)과 앱에 넣은 짧은 형식(st·en·days…) 둘 다 받는다 */
+  function nonatulNorm(it) {
+    if (!it || typeof it !== "object") return null;
+    var st = naIso(it.st || it.nonAtulStDt);
+    if (!st) return null;
+    var en = naIso(it.en || it.nonAtulClsDt) || st;
+    var d = parseInt(it.days != null ? it.days : it.nonAtulDno, 10);
+    if (!(d > 0)) d = 1;
+    var nm = String(it.name || it.nonAtulClsfCdNm || "").replace(/\s+/g, " ").trim();
+    var rs = String(it.reason != null ? it.reason : it.nonAtulRsnCont || "").replace(/\s+/g, " ").trim();
+    var cd = String(it.code || it.nonAtulClsfCd || "").trim();
+    return { st: st, en: en, days: d, name: nm || "휴가", reason: rs, code: cd };
+  }
+  function naDay(iso) { return String(iso || "").replace(/-/g, "."); }
+  function leaveShort(name) {
+    var s = String(name == null ? "" : name).trim();
+    if (!s) return "";
+    if (s.indexOf("가족돌봄") >= 0) return "돌봄";
+    if (s.indexOf("병가") >= 0) return "병가";
+    if (s.indexOf("연차") >= 0) return "연차";
+    if (s.indexOf("공가") >= 0) return "공가";
+    if (s.indexOf("특별") >= 0) return "특별";
+    return s.length > 4 ? s.slice(0, 4) : s;
+  }
+  function leaveLabel(day) {
+    var s = String((day && day.lv && day.lv.name) || "");
+    if (!s) return "유급휴가";
+    if (s.indexOf("가족돌봄") >= 0) return "돌봄휴가";
+    if (s.indexOf("연차") >= 0) return "연차";
+    if (s.indexOf("병가") >= 0) return "병가";
+    if (s.indexOf("공가") >= 0) return "공가";
+    return s.length > 6 ? s.slice(0, 6) : s;
+  }
+  function leaveName(day) {
+    return (day && day.lv && day.lv.name) ? String(day.lv.name) : "유급 가족돌봄휴가(추가 1일)";
+  }
+  /* 그 달 날짜(YYYY-MM-DD)별 비실동 1건 — 여러 날 기록도 날마다 편다 */
+  function nonatulDayMap(vm, name) {
+    var out = {}, got = naItems(name, String(vm || naYm()).slice(0, 4));
+    got.items.forEach(function (it) {
+      var a = new Date(it.st + "T00:00:00Z"), b = new Date((it.en || it.st) + "T00:00:00Z");
+      if (isNaN(a.getTime()) || isNaN(b.getTime())) return;
+      for (var t = a.getTime(); t <= b.getTime(); t += 86400000) {
+        var dd = new Date(t);
+        var ds = dd.getUTCFullYear() + "-" + naPad2(dd.getUTCMonth() + 1) + "-" + naPad2(dd.getUTCDate());
+        if (!out[ds]) out[ds] = it;
+      }
+    });
+    return out;
+  }
+  /* 교번표 날짜에 비실동을 얹는다 — 실제 근무가 잡힌 날은 근무가 우선(알람을 잃지 않게) */
+  function applyNonatul(list, vm, name) {
+    var map = nonatulDayMap(vm, name || activePerson);
+    if (!map) return list;
+    var ym = String(vm || naYm());
+    list.forEach(function (day) {
+      var it = map[ym + "-" + naPad2(day.d)];
+      if (!it) return;
+      if (day.t === "work") return;
+      day.t = "leave";
+      day.lv = it;
+    });
+    return list;
+  }
+  function naItems(person, year) {
+    var src = nonatulFor(person);
+    if (!src) return { items: [], src: null };
+    var raw = (src.years || {})[String(year)] || [];
+    var items = [];
+    raw.forEach(function (r) { var it = nonatulNorm(r); if (it) items.push(it); });
+    return { items: items, src: src };
+  }
+  function naYearsOf(src) {
+    var out = [];
+    if (!src) return out;
+    Object.keys(src.years || {}).forEach(function (y) { if (/^\d{4}$/.test(y)) out.push(+y); });
+    out.sort();
+    return out;
+  }
+  function naSorted(items) {
+    var arr = items.slice().sort(function (a, b) { return a.st < b.st ? -1 : (a.st > b.st ? 1 : 0); });
+    if (naSort === "desc") arr.reverse();
+    return arr;
+  }
+
+  /* ── 비실동 탭 ── */
+  function renderNonatul() {
+    var box = document.getElementById("nonatul-view");
+    if (!box) return;
+    var who = String(activePerson || "").trim();
+    var src = nonatulFor(who);
+    var years = naYearsOf(src);
+    if (!naYear) naYear = years.length ? years[years.length - 1] : (+YEAR || naCurYear());
+    var got = naItems(who, naYear);
+    var items = naSorted(got.items);
+    var totDays = 0, byName = {}, order = [];
+    items.forEach(function (it) {
+      totDays += it.days;
+      if (!byName[it.name]) { byName[it.name] = 0; order.push(it.name); }
+      byName[it.name] += it.days;
+    });
+    var h = '<div class="na-wrap">';
+    h += '<div class="na-top">' +
+           '<button type="button" class="na-yr" data-na-year="-1" aria-label="이전 해">‹</button>' +
+           '<b>' + naYear + '년</b>' +
+           '<button type="button" class="na-yr" data-na-year="1" aria-label="다음 해">›</button>' +
+           '<span class="na-src">' + (got.src ? (got.src.src === "xrois" ? "XRois 비실동현황 · 본인" : "앱에 넣은 내 비실동") : "") + '</span>' +
+         '</div>';
+    h += '<div class="na-sum">' +
+           '<div class="na-sum-k"><span>총 건수</span><b>' + items.length + '</b><i>건</i></div>' +
+           '<div class="na-sum-k"><span>총 일수</span><b>' + totDays + '</b><i>일</i></div>' +
+           (order.length
+             ? '<div class="na-pills">' + order.map(function (nm) {
+                 return '<span class="na-pill"><b>' + naEsc(nm) + '</b> ' + byName[nm] + '일</span>';
+               }).join("") + '</div>'
+             : "") +
+         '</div>';
+    if (got.src) {
+      h += '<div class="na-bar"><span class="na-who">' + naEsc(naDisp(who)) + ' · ' + naYear + '년</span>' +
+             '<span class="na-sorts">' +
+               '<button type="button" data-na-sort="asc" class="' + (naSort === "asc" ? "on" : "") + '">날짜순</button>' +
+               '<button type="button" data-na-sort="desc" class="' + (naSort === "desc" ? "on" : "") + '">최신순</button>' +
+             '</span></div>';
+    }
+    if (!items.length) {
+      h += '<div class="na-empty"><b>비실동 내역이 없습니다</b><p>' +
+             (got.src
+               ? naYear + '년에 올라온 휴가·병가 내역이 없어요.'
+               : 'XRois 「비실동현황」은 로그인한 본인 것만 조회돼요. 앱에서 본인 사번으로 로그인해 동기화하면 여기에 채워집니다.') +
+           '</p></div>';
+    } else {
+      h += '<div class="na-list">' + items.map(function (it) {
+        var range = naDay(it.st) + (it.en && it.en !== it.st ? " ~ " + naDay(it.en) : "");
+        return '<div class="na-row">' +
+                 '<div class="na-row-top"><b>' + naEsc(it.name) + '</b><span class="na-days">' + it.days + '일</span></div>' +
+                 '<div class="na-row-bot"><span class="na-dt">' + range + '</span>' +
+                   (it.reason ? '<span class="na-rs">' + naEsc(it.reason) + '</span>' : "") +
+                 '</div>' +
+               '</div>';
+      }).join("") + '</div>';
+    }
+    h += '</div>';
+    box.innerHTML = h;
+  }
+  (function bindNonatulView() {
+    var box = document.getElementById("nonatul-view");
+    if (!box) return;
+    box.addEventListener("click", function (e) {
+      var y = e.target.closest("[data-na-year]");
+      if (y) {
+        var n = naYear + (parseInt(y.dataset.naYear, 10) || 0);
+        if (n < 2015 || n > naCurYear() + 1) return;
+        naYear = n;
+        renderNonatul();
+        return;
+      }
+      var s = e.target.closest("[data-na-sort]");
+      if (s) { naSort = (s.dataset.naSort === "asc") ? "asc" : "desc"; renderNonatul(); }
+    });
+  })();
+
   function buildCrewData(name) {
     if (name) activePerson = String(name).trim();
     var days = (R && R.days) || {};
@@ -2353,13 +2956,10 @@
         carry = null;
       }
     }
-    return markHolidaySub(out, name || activePerson);
+    return applyNonatul(markHolidaySub(out, name || activePerson), naYm(), name || activePerson);
   }
 
   /* ── 선택 저장/불러오기 ── */
-  function savedCrew() {
-    try { return String(localStorage.getItem(K_CREW) || "").trim(); } catch (e) { return ""; }
-  }
   function saveCrew(key) {
     try { localStorage.setItem(K_CREW, key); } catch (e) {}
   }
@@ -2371,22 +2971,155 @@
     try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return m[1]; }
   }
 
-  function setCrew(key, opts) {
-    var k = resolveCrew(key) || DEFAULT_CREW;
+  /* ── 사번 + 이름 로그인 (첫 화면 게이트) ──
+     명단(EMP_MAP)의 사번과 이름이 정확히 맞을 때만 로그인으로 보고, 확인한 값을 이 기기에 저장한다.
+     URL ?crew= 로 들어온 경우는 예전처럼 그 승무원의 교번표를 바로 보여 준다(공유 링크). */
+  function normEmp(v) { return String(v == null ? "" : v).replace(/[^0-9]/g, ""); }
+  function normName(v) { return String(v == null ? "" : v).replace(/\s+/g, ""); }
+  function loginCheck(emp, name) {
+    var num = normEmp(emp), nm = normName(name);
+    if (!/^\d{4,8}$/.test(num)) return "";
+    var want = EMP_MAP[num];
+    if (!want || want !== nm) return "";
+    return resolveCrew(want);   /* 12월 승무표에 없는 이름이면 "" — 교번표를 그릴 수 없다 */
+  }
+  function savedLogin() {
+    try {
+      var raw = localStorage.getItem(K_LOGIN);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.emp || !o.name) return null;
+      var key = loginCheck(o.emp, o.name);
+      return key ? { key: key, emp: normEmp(o.emp), name: crewDisplay(key) } : null;
+    } catch (e) { return null; }
+  }
+  function saveLogin(emp, key) {
+    var num = normEmp(emp);
+    try {
+      localStorage.setItem(K_LOGIN, JSON.stringify({ emp: num, name: crewDisplay(key) }));
+      localStorage.setItem(K_EMP, num);
+    } catch (e) {}
+  }
+  function clearLogin() {
+    try {
+      localStorage.removeItem(K_LOGIN);
+      localStorage.removeItem(K_EMP);
+      localStorage.removeItem(K_CREW);
+    } catch (e) {}
+  }
+
+  /* ── 로그인 게이트 화면 ── */
+  var gateEl = document.getElementById("gate");
+  function gateOpen() { return !!(gateEl && gateEl.classList && gateEl.classList.contains("on")); }
+  function gateError(msg) {
+    var e = document.getElementById("gate-err");
+    if (e) e.textContent = msg || "";
+  }
+  function setAuthBtn(loggedIn) {
+    var lb = document.getElementById("logout-label");
+    if (lb) lb.textContent = loggedIn ? "로그아웃" : "사번 로그인";
+    var btn = document.getElementById("logout-btn");
+    if (btn) btn.setAttribute("aria-label", loggedIn ? "로그아웃" : "사번 로그인");
+  }
+  function openGate() {
+    gateError("");
+    var a = document.getElementById("gate-emp");
+    if (a) a.value = "";
+    var b = document.getElementById("gate-name");
+    if (b) b.value = "";
+    try { if (document.body && document.body.classList) document.body.classList.add("gate-lock"); } catch (e) {}
+    if (gateEl) gateEl.classList.add("on");
+  }
+  function closeGate() {
+    gateError("");
+    try { if (document.body && document.body.classList) document.body.classList.remove("gate-lock"); } catch (e) {}
+    if (gateEl) gateEl.classList.remove("on");
+  }
+  /* 로그인 전에는 교번표를 그리지 않는다 — 화면에 남은 남의 교번도 지운다 */
+  function resetView() {
+    DATA = [];
+    activePerson = "";
+    current = null;
+    document.title = "부고승소 12월 교번표";
+    var put = function (id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; };
+    put("hero-title", "12월");
+    put("crew-name", "–");
+    put("fine-name", "–");
+    put("s-hours", "–");
+    put("s-km", "–");
+    var ids = ["grid", "panel", "ktbl", "stbl", "rt-body", "alarm-view"];
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.innerHTML = ""; });
+  }
+  /* 사번+이름이 맞으면 저장하고 그 승무원 교번표로 넘어간다. 틀리면 안내만 띄우고 그대로 둔다 */
+  function tryLogin() {
+    var a = document.getElementById("gate-emp"), b = document.getElementById("gate-name");
+    var emp = a ? a.value : "", nm = b ? b.value : "";
+    var key = loginCheck(emp, nm);
+    if (!key) { gateError("사번 또는 이름을 다시 확인해 주세요."); return false; }
+    gateError("");
+    saveLogin(emp, key);
+    setAuthBtn(true);
+    setCrew();
+    closeGate();
+    select(getKstDay(), false);
+    return true;
+  }
+  /* 로그아웃: 저장한 로그인·마지막으로 보던 승무원을 지우고 처음 로그인 화면으로 돌아간다 */
+  function logout(force) {
+    if (!force) {
+      var ok = true;
+      try { if (window.confirm) ok = window.confirm("로그아웃할까요? 사번과 이름을 다시 넣으면 들어올 수 있어요."); }
+      catch (e) { ok = true; }
+      if (!ok) return false;
+    }
+    clearLogin();
+    resetView();
+    setAuthBtn(false);
+    try {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", (window.location.pathname || "") + (window.location.hash || ""));
+      }
+    } catch (e) {}
+    openGate();
+    return true;
+  }
+  function bindGate() {
+    var form = document.getElementById("gate-form");
+    if (form) form.addEventListener("submit", function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      tryLogin();
+    });
+    ["gate-emp", "gate-name"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", function () { gateError(""); });
+    });
+    var out = document.getElementById("logout-btn");
+    if (out) out.addEventListener("click", function () {
+      if (savedLogin()) logout(false); else openGate();
+    });
+  }
+
+  /* ── 교번표 그리기 — 로그인한 본인 교번표만 구성된다 ──
+     동료 전환·?crew= 같은 우회 경로를 막기 위해, 로그인이 없으면 아무 교번표도 그리지 않는다. */
+  function setCrew() {
+    var own = savedLogin();
+    if (!own) { resetView(); return false; }
+    var k = own.key;
     activePerson = k;
+    naYear = 0;   /* 사람을 바꾸면 비실동 연도도 다시 고른다 */
     DATA = buildCrewData(k);
     saveCrew(k);
     var dn = crewDisplay(k);
     document.title = "부고승소 12월 교번표 · " + dn;
     var ht = document.getElementById("hero-title");
-    if (ht) ht.textContent = "12월 교번표 · " + dn;
+    if (ht) ht.textContent = "12월 · " + dn;
     var cn = document.getElementById("crew-name");
     if (cn) cn.textContent = dn;
     var fn = document.getElementById("fine-name");
     if (fn) fn.textContent = dn;
     try {
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", "?crew=" + encodeURIComponent(k) + (window.location.hash || ""));
+      if (window.history && window.history.replaceState && queryCrew()) {
+        window.history.replaceState(null, "", (window.location.pathname || "/") + (window.location.hash || ""));
       }
     } catch (e) {}
     renderStats();
@@ -2396,65 +3129,9 @@
     if (curMode === "spec") renderSpec();
     if (curMode === "roster") { rosterToToday(); renderRoster(); }
     if (curMode === "alarm") renderAlarm();
+    if (curMode === "nonatul") renderNonatul();
     if (current) select(current, false);
-  }
-
-  /* ── 승무원 선택 모달 ── */
-  var whoBg = document.getElementById("who-modal");
-  var whoQuery = "";
-  function whoMatches(key, q) {
-    if (!q) return true;
-    var nm = crewDisplay(key);
-    if (nm.indexOf(q) >= 0) return true;
-    var info = crewInfoOf(key);
-    return !!(info && crewNote(info.sub) && info.sub.indexOf(q) >= 0);
-  }
-  function renderWho() {
-    var q = String(whoQuery || "").trim();
-    var list = allCrewKeys().filter(function (k) { return whoMatches(k, q); });
-    var html = list.map(function (k) {
-      var info = crewInfoOf(k);
-      var on = (k === activePerson);
-      return '<button type="button" class="cm-item' + (on ? " on" : "") + '" data-who="' + k + '">' +
-               '<span class="cm-dot" style="background:' + (on ? "var(--wk-fg)" : "transparent") + ';border-color:' + (on ? "var(--wk-fg)" : "var(--line)") + '"></span>' +
-               '<span class="cm-nm">' + crewDisplay(k) + '</span>' +
-               '<span class="cm-side">' +
-                 (on ? '<span class="cm-on">선택됨</span>' : '') +
-                 ((info && crewNote(info.sub)) ? '<span class="cm-sub">' + crewNote(info.sub) + '</span>' : '') +
-               '</span>' +
-             '</button>';
-    }).join("");
-    document.getElementById("who-list").innerHTML = html || '<div class="rt-empty">해당 이름이 없습니다.</div>';
-    document.getElementById("who-sub").textContent = "부고승소 " + allCrewKeys().length + "명 · 검색 " + list.length + "명 · 지금 " + crewDisplay(activePerson);
-  }
-  function openWho(first) {
-    whoQuery = "";
-    var q = document.getElementById("who-q");
-    if (q) q.value = "";
-    var note = document.getElementById("who-note");
-    if (note) note.textContent = first
-      ? "본인 이름을 골라 주세요. 선택한 이름은 이 기기에 저장돼 다음에 열어도 그대로예요."
-      : "선택한 이름은 이 기기에 저장돼 다음에 열어도 그대로예요.";
-    renderWho();
-    if (whoBg) whoBg.classList.add("on");
-  }
-  function closeWho() { if (whoBg) whoBg.classList.remove("on"); }
-
-  function bindWho() {
-    var btn = document.getElementById("crew-btn");
-    if (btn) btn.addEventListener("click", function () { openWho(false); });
-    var x = document.getElementById("who-close");
-    if (x) x.addEventListener("click", closeWho);
-    if (whoBg) whoBg.addEventListener("click", function (e) { if (e.target === whoBg) closeWho(); });
-    var q = document.getElementById("who-q");
-    if (q) q.addEventListener("input", function (e) { whoQuery = e.target.value; renderWho(); });
-    var list = document.getElementById("who-list");
-    if (list) list.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-who]");
-      if (!b) return;
-      setCrew(b.dataset.who);
-      closeWho();
-    });
+    return true;
   }
 
   /* ══════════ 폰 달력(.ics) 내보내기 ══════════ */
@@ -3003,6 +3680,17 @@
     render: renderAlarm,
     haengsin: HAENGSIN_TRAINS
   };
+  window.BugoGate = {
+    open: openGate,
+    close: closeGate,
+    isOpen: gateOpen,
+    login: tryLogin,
+    check: loginCheck,
+    logout: logout,
+    saved: savedLogin,
+    reset: resetView,
+    empMap: EMP_MAP
+  };
   window.BugoApp = {
     setMode: setMode,
     days: function () { return DATA; },
@@ -3026,16 +3714,44 @@
   };
 
   (function boot() {
-    var q = queryCrew();
-    var saved = savedCrew();
-    var key = resolveCrew(q) || resolveCrew(saved) || DEFAULT_CREW;
-    bindWho();
+    bindGate();
     bindICS();
     bindAlarm();
-    setCrew(key);
-    select(getKstDay(), false);
-    if (!q && !saved) openWho(true);
+    /* ?crew= 같은 우회 주소는 무시하고 지운다 — 로그인한 본인 교번표만 보여 준다 */
+    if (queryCrew()) {
+      try {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", (window.location.pathname || "/") + (window.location.hash || ""));
+        }
+      } catch (e) {}
+    }
+    /* 이 기기에 사번으로 확인된 로그인이 있으면 바로 내 교번표 (재방문) */
+    var login = savedLogin();
+    if (login) {
+      setCrew();
+      select(getKstDay(), false);
+      setAuthBtn(true);
+      return;
+    }
+    /* 처음 켠 기기 — 사번·이름을 넣기 전에는 교번표를 그리지 않고 로그인 화면만 보여 준다 */
+    resetView();
+    setAuthBtn(false);
+    openGate();
   })();
+
+  /* 검증·다른 도구용 창구 — 비실동 */
+  window.BugoNonAtul = {
+    key: K_NONATUL,
+    for: nonatulFor,
+    items: naItems,
+    norm: nonatulNorm,
+    years: function (person) { return naYearsOf(nonatulFor(person)); },
+    year: function (v) { if (v !== undefined) { naYear = +v || 0; renderNonatul(); } return naYear; },
+    sort: function (v) { if (v) { naSort = (String(v) === "asc") ? "asc" : "desc"; renderNonatul(); } return naSort; },
+    render: renderNonatul,
+    html: function () { var b = document.getElementById("nonatul-view"); return b ? b.innerHTML : ""; },
+    apply: applyNonatul
+  };
 
 })();
 </script>
